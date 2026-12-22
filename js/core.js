@@ -1,5 +1,6 @@
 /* ============================================================
-   core.js — 全局状态 / 课程索引 / 经验与打卡 / 路由
+   core.js — 全局状态 / 三路线索引 / 经验与打卡 / 路由
+   完全兼容历史 aurum_academy_v1 与 aurum-sync 云端备份
    ============================================================ */
 "use strict";
 const $  = (s, r=document) => r.querySelector(s);
@@ -16,40 +17,89 @@ function mulberry32(seed){ return function(){ let t = seed += 0x6D2B79F5;
 const Store = {
   KEY: "aurum_academy_v1",
   def(){ return {
-    v:1, day:null, xpToday:0, xp:0,
-    lessons:{},            // id -> {done,best,att,mastery,last,stab}
-    exams:{},              // stageId -> {best,pass,att}
-    srs:{},                // cardId -> {ease,ivl,due,reps,lapses}
-    wrong:{},              // `${lesson}:${qi}` -> {lesson,qi,item,miss,add}
+    v:2, day:null, xpToday:0, xp:0,
+    track:"practical",       // practical(默认实战线) | sprint(14天速成) | classic(宏观全景)
+    readMode:"clean",        // clean(精简核心) | full(完整精读)
+    lessons:{},              // id -> {done,best,att,mastery,last,stab}
+    exams:{},                // stageId -> {best,pass,att}
+    srs:{},                  // cardId -> {ease,ivl,due,reps,lapses}
+    wrong:{},                // `${lesson}:${qi}` -> {lesson,qi}
+    actions:{},              // lessonId -> dateKey（本课现实微行动完成记录）
+    pretests:{},             // lessonId -> {pick, ok}
+    constitution:{},         // 7 问个人投资宪法
     journal:[], plans:[], checklist:{date:null,items:{}},
     streak:{n:0,best:0,last:null}, days:{},   // days: dateKey -> xp
+    lastLessonDay:null, lastReviewDay:null, lastActionDay:null,
     grad:false, free:false
   };},
   load(){ try{ const raw = localStorage.getItem(this.KEY);
-    if(raw){ return Object.assign(this.def(), JSON.parse(raw)); } }catch(e){}
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const merged = Object.assign(this.def(), parsed);
+      if(!merged.track || !["practical","sprint","classic"].includes(merged.track)) merged.track = "practical";
+      if(!merged.readMode || !["clean","full"].includes(merged.readMode)) merged.readMode = "clean";
+      if(!merged.actions) merged.actions = {};
+      if(!merged.pretests) merged.pretests = {};
+      if(!merged.constitution) merged.constitution = {};
+      return merged;
+    } }catch(e){}
     return this.def(); },
   save(){ try{ localStorage.setItem(this.KEY, JSON.stringify(S)); }catch(e){} }
 };
 let S = Store.load();
 const save = () => Store.save();
 
-/* ---------- 课程索引 ---------- */
+/* ---------- 课程索引与路线视图 ---------- */
 const STAGE = Object.create(null);
 const LESSON = Object.create(null);
 const ORDER = [];
-(CURRICULUM||[]).forEach(st => { st.num2 = (st.lessons||[]).length; STAGE[st.id]=st;
-  (st.lessons||[]).forEach((l,i) => { l.stage = st.id; l.order = i; LESSON[l.id]=l; ORDER.push(l.id); }); });
+(CURRICULUM||[]).forEach(st => {
+  st.num2 = (st.lessons||[]).length;
+  STAGE[st.id] = st;
+  (st.lessons||[]).forEach((l,i) => {
+    l.stage = st.id;
+    l.order = i;
+    LESSON[l.id] = l;
+    ORDER.push(l.id);
+  });
+});
+
+function activeTrack(){
+  return (window.TRACKS && window.TRACKS[S.track]) || (window.TRACKS && window.TRACKS.practical) || { id:"classic", name:"全部课程", stages:CURRICULUM.map(s=>s.id) };
+}
+function trackStageIds(){
+  const tr = activeTrack();
+  return (tr.stages || CURRICULUM.map(s=>s.id)).filter(id => STAGE[id]);
+}
+function trackStages(){
+  return trackStageIds().map(id => STAGE[id]);
+}
+function trackLessonOrder(){
+  const tr = activeTrack();
+  if(tr.lessons && tr.lessons.length) return tr.lessons.map(x => x.id).filter(id => LESSON[id]);
+  return trackStages().flatMap(st => st.lessons.map(l => l.id));
+}
+function setTrack(id){
+  if(!window.TRACKS || !window.TRACKS[id]) return;
+  S.track = id; save();
+}
 
 function LState(id){ return S.lessons[id] || (S.lessons[id] = {done:false,best:0,att:0,mastery:0,last:0,stab:1}); }
+
 function stageUnlocked(sid){
-  if(S.free || sid==="s0") return true;
-  const i = CURRICULUM.findIndex(s => s.id===sid);
+  if(S.free || sid === "s0" || sid === "sp") return true;
+  if(S.track === "sprint") return true;
+  const ids = trackStageIds();
+  const i = ids.indexOf(sid);
   if(i <= 0) return true;
-  const prev = CURRICULUM[i-1];
+  const prevId = ids[i-1];
+  const prev = STAGE[prevId];
+  if(!prev) return true;
   const allDone = prev.lessons.every(l => LState(l.id).done);
   const ex = S.exams[prev.id];
   return Boolean(allDone && ex && ex.pass);
 }
+
 function stageInfo(sid){
   const st = STAGE[sid];
   const ls = st.lessons.map(l => LState(l.id));
@@ -57,8 +107,33 @@ function stageInfo(sid){
   const mastery = Math.round(ls.reduce((a,x)=>a+(x.done?x.mastery:0),0) / Math.max(1,st.num2));
   return { done, total: st.num2, mastery, pct: Math.round(done/st.num2*100) };
 }
-function nextLessonId(){ return ORDER.find(id => !LState(id).done && stageUnlocked(LESSON[id].stage)) || null; }
-function totalPct(){ const d = ORDER.filter(id=>LState(id).done).length; return Math.round(d/ORDER.length*100); }
+function nextLessonId(){
+  const list = trackLessonOrder();
+  return list.find(id => !LState(id).done && stageUnlocked(LESSON[id].stage))
+      || list.find(id => !LState(id).done)
+      || ORDER.find(id => !LState(id).done)
+      || null;
+}
+function totalPct(){
+  const list = trackLessonOrder();
+  const d = list.filter(id => LState(id).done).length;
+  return Math.round(d / Math.max(1, list.length) * 100);
+}
+
+/* 今日微行动是否已达成 */
+function todayActionDone(){
+  const t = dayKey();
+  if(S.lastActionDay === t) return true;
+  const chkCnt = Object.values((S.checklist && S.checklist.date === t && S.checklist.items) || {}).filter(Boolean).length;
+  if(chkCnt >= 5) return true;
+  if((S.journal||[]).some(j => j.date === t)) return true;
+  if((S.plans||[]).some(p => p.date === t)) return true;
+  return false;
+}
+function markActionDone(){
+  S.lastActionDay = dayKey();
+  save();
+}
 
 /* ---------- 薄弱诊断：错题与低分课程的阶段聚合 ---------- */
 function stageWeakness(sid){
@@ -90,12 +165,11 @@ function checkin(){
   S.streak.last = t;
 }
 function award(n, reason){
-  const first = S.xpToday < 30;
   S.xp += n; S.xpToday += n;
   const t = dayKey(); S.days[t] = (S.days[t]||0) + n;
-  if(S.xpToday >= 30) checkin();
+  if(S.xpToday >= 25) checkin();
   save();
-  if(typeof UI!=="undefined" && UI.toast) UI.toast(`+${n} 经验 · ${reason}`, "gold");
+  if(typeof UI!=="undefined" && UI.toast) UI.toast(`+${n} XP · ${reason}`, "gold");
   App.navChips();
 }
 
@@ -114,48 +188,48 @@ function fmtDay(x){ return typeof x==="string" ? x : dayKey(new Date(x)); }
 function ensureDay(){
   const t = dayKey();
   if(S.day !== t){ S.day = t; S.xpToday = 0; decayAll(); save(); }
-  if(!S.checklist.date || S.checklist.date !== t){ S.checklist = {date:t, items:{}}; }
+  if(!S.checklist || !S.checklist.date || S.checklist.date !== t){ S.checklist = {date:t, items:{}}; }
 }
 
 /* ---------- 路由 ---------- */
 const VIEWS = {};
-/* ---------- 主题（夜读模式） ---------- */
-function applyTheme(){ document.documentElement.dataset.theme = (S.theme === "dark") ? "dark" : ""; }
-function cycleTheme(){
-  S.theme = (S.theme === "dark") ? "light" : "dark";
-  save(); applyTheme(); App.navChips();
-  UI.toast(S.theme === "dark" ? "夜读模式 · 黑金" : "日间模式 · 淡金", "");
-}
-
 const App = {
   boot(){
-    ensureDay(); SRS.buildCards(); applyTheme();
+    ensureDay(); SRS.buildCards();
+    document.documentElement.removeAttribute("data-theme");
     window.addEventListener("hashchange", () => App.route());
     App.route();
     App.navChips();
+  },
+  cleanupOverlays(){
+    $$(".modal-mask,.term-pop").forEach(n => n.remove());
+    const rp = $("#readProg"); if(rp) rp.remove();
+    const sb = $("#secBubble"); if(sb) sb.remove();
+    if(window.__revKey){ document.removeEventListener("keydown", window.__revKey); window.__revKey = null; }
+    document.body.classList.remove("drawer-open");
   },
   route(){
     const h = (location.hash || "#/home").replace(/^#\/?/, "");
     const [name, arg, arg2] = h.split("/");
     const view = VIEWS[name] || VIEWS.home;
-    /* 标签页标题随页面同步 */
-    const T = { home:"首页", map:"知识地图", review:"记忆复习", wrong:"错题本", dojo:"纪律工坊", stats:"数据统计", glossary:"词汇表", practice:"实操训练", daily:"每日一卷", stage:"阶段", lesson:"课程" };
+    const T = { home:"首页", map:"课程体系", review:"记忆复习", wrong:"错题本", dojo:"工具与纪律", stats:"学习数据", glossary:"金融词典", practice:"实操训练", daily:"每日一卷", playbook:"实战路由", mission:"实战大作业", stage:"阶段", lesson:"课程" };
     let t = T[name] || "知行金融学院";
     if(name==="stage" && STAGE[arg]) t = STAGE[arg].title;
     if(name==="lesson" && LESSON[arg]) t = LESSON[arg].title;
-    if(name==="quiz") t = "测验中";
+    if(name==="quiz") t = "核心检验";
     document.title = t + " · 知行金融学院";
+    this.cleanupOverlays();
     const app = $("#app");
-    /* 路由切换时清理残留的弹窗遮罩（退出测验/每日一卷等场景） */
-    $$(".modal-mask").forEach(n => n.remove());
     app.innerHTML = "";
     const el = view(arg, arg2) || document.createElement("div");
     el.classList.add("view", "view-in");
     app.appendChild(el);
     window.scrollTo({top:0, behavior:"instant"});
-    $$(".navlinks a, .botnav a").forEach(a=>{
+    $$(".navlinks a, .botnav a, .m-drawer a").forEach(a=>{
       const key = a.dataset.nav;
-      a.classList.toggle("on", key===name || (name==="stage"&&key==="map") || (name==="lesson"&&key==="map") || (name==="quiz"&&key==="map"));
+      const mapActive = (name==="stage"||name==="lesson"||name==="quiz"||name==="mission") && key==="map";
+      const revActive = (name==="wrong"||name==="daily") && key==="review";
+      a.classList.toggle("on", key===name || mapActive || (a.closest(".botnav") && revActive));
     });
   },
   go(path){ location.hash = path; },
@@ -163,12 +237,11 @@ const App = {
     const lv = levelInfo();
     const lc = $("#lvChip"); if(lc) lc.textContent = lv.name;
     const sc = $("#streakN"); if(sc) sc.textContent = S.streak.n;
-    const rc = $("#navDue"); if(rc){ const n = SRS.dueCount();
-      rc.style.display = n>0 ? "" : "none"; rc.textContent = n; }
-    const cf = $("#cfStreak"); if(cf){ cf.textContent = S.streak.n;
-      cf.style.display = S.streak.n > 0 ? "" : "none"; }
-    const tb = $("#themeBtn"); if(tb) tb.innerHTML = icon(S.theme === "dark" ? "sun" : "moon");
-    const mt = $("#mThemeBtn"); if(mt) mt.innerHTML = icon(S.theme === "dark" ? "sun" : "moon");
+    const n = SRS.dueCount();
+    $$("[data-due-badge]").forEach(rc => {
+      rc.style.display = n>0 ? "" : "none";
+      rc.textContent = n;
+    });
   }
 };
 const go = p => App.go(p);

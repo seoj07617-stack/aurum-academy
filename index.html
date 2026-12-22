@@ -1,83 +1,94 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="知行金融学院 · Aurum Academy — 从宏观到微观、从知识到纪律的金融学习闭环系统">
-<meta name="theme-color" content="#A8842C">
+<meta name="description" content="知行金融学院 · Aurum Academy — 先保底防坑、再稳健配置、再进阶研究的个人金融知识与实战训练系统">
+<meta name="theme-color" content="#4C1D95">
 <meta name="application-name" content="知行金融">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="知行金融">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234C1D95'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23E6D3A3' stroke-width='2.6'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<script>/* 防闪：渲染前恢复主题 */
-try{var __d=JSON.parse(localStorage.getItem("aurum_academy_v1"));if(__d&&__d.theme==="dark")document.documentElement.dataset.theme="dark";}catch(e){}
-</script>
 <title>知行金融学院 · Aurum Academy</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='f' cx='35%25' cy='28%25' r='95%25'%3E%3Cstop offset='0' stop-color='%233B352A'/%3E%3Cstop offset='.72' stop-color='%231E1A13'/%3E%3Cstop offset='1' stop-color='%230E0C08'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23f)' stroke='%23C9A227' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23E5CE8A' stroke-opacity='.4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2.5' fill='%23141210' stroke='%23C9A227' stroke-width='2.1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/jbm-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jbm-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/views.css">
-<link rel="stylesheet" href="css/ai.css">
 <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
 <div class="bg-orbs" aria-hidden="true">
-  <div class="orb orb-a"></div><div class="orb orb-b"></div>
-  <div class="orb orb-c"></div><div class="orb orb-d"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
 </div>
-<div class="grain" aria-hidden="true"></div>
-<div class="coin-sheen" aria-hidden="true"><i class="sh-a"></i><i class="sh-b"></i><i class="sh-c"></i></div>
 
-<nav class="topnav">
+<nav class="topnav" aria-label="主导航">
   <div class="inner">
     <a class="brand" href="#/home">
-      <span class="coin-mark"></span>
-      <span><b>知行金融学院</b><i>AURUM ACADEMY</i></span>
+      <span class="coin-mark" aria-hidden="true"></span>
+      <span class="brand-txt"><b>知行金融学院</b><i>AURUM ACADEMY</i></span>
     </a>
     <div class="navlinks">
       <a href="#/home" data-nav="home">首页</a>
-      <a href="#/map" data-nav="map">知识地图</a>
-      <a href="#/review" data-nav="review">记忆复习 <span id="navDue" class="tag" style="padding:1px 7px;font-size:10px;display:none"></span></a>
-      <a href="#/wrong" data-nav="wrong">错题本</a>
-      <a href="#/dojo/check" data-nav="dojo">纪律工坊</a>
+      <a href="#/map" data-nav="map">课程体系</a>
+      <a href="#/review" data-nav="review">记忆复习 <span class="nav-due" data-due-badge style="display:none"></span></a>
       <a href="#/practice/pattern" data-nav="practice">实操</a>
-      <a href="#/stats" data-nav="stats">数据</a>
+      <a href="#/dojo/calc" data-nav="dojo">工具与纪律</a>
+      <a href="#/playbook" data-nav="playbook">实战路由</a>
+      <a href="#/wrong" data-nav="wrong">错题本</a>
       <a href="#/glossary" data-nav="glossary">词典</a>
+      <a href="#/stats" data-nav="stats">数据</a>
     </div>
     <div class="nav-right">
-      <button class="icon-btn" id="themeBtn" title="切换日/夜模式" aria-label="切换日/夜模式"></button>
-      <span class="streak-chip"><span class="fl"></span><span id="streakN">0</span> 天</span>
+      <span class="streak-chip" title="连续学习打卡"><span class="fl"></span><span id="streakN">0</span> 天</span>
       <span class="lv-chip" id="lvChip">见习研究员</span>
+      <button class="nav-menu-btn" id="menuBtn" aria-label="更多功能" title="更多功能"></button>
     </div>
   </div>
 </nav>
 
-<nav class="botnav">
-  <a href="#/home" data-nav="home"><span class="icn" data-ic="home"></span>首页</a>
-  <a href="#/map" data-nav="map"><span class="icn" data-ic="map"></span>地图</a>
-  <a href="#/review" data-nav="review"><span class="icn" data-ic="zap"></span>复习</a>
-  <a href="#/wrong" data-nav="wrong"><span class="icn" data-ic="book"></span>错题</a>
-  <a href="#/dojo/check" data-nav="dojo"><span class="icn" data-ic="shield"></span>工坊</a>
-  <a href="#/practice/pattern" data-nav="practice"><span class="icn" data-ic="trend"></span>实操</a>
-  <a href="#/stats" data-nav="stats"><span class="icn" data-ic="chart"></span>数据</a>
-</nav>
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="m-drawer" id="mDrawer" aria-label="更多导航">
+  <div class="m-drawer-head">
+    <b>更多入口</b>
+    <button class="m-drawer-close" id="drawerClose" aria-label="关闭"></button>
+  </div>
+  <div class="m-drawer-links">
+    <a href="#/daily" data-nav="daily"><span class="icn" data-ic="target"></span>每日一卷（5 题混测）</a>
+    <a href="#/wrong" data-nav="wrong"><span class="icn" data-ic="book"></span>错题本与薄弱诊断</a>
+    <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由 · 24 个场景反查</a>
+    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（三层详解）</a>
+    <a href="#/stats" data-nav="stats"><span class="icn" data-ic="chart"></span>学习数据与云端同步</a>
+  </div>
+  <div class="m-drawer-foot">
+    <span>AURUM ACADEMY</span>
+    <span style="color:var(--gold);font-weight:600;letter-spacing:.16em">XJ</span>
+  </div>
+</aside>
 
-<button class="icon-btn m-theme" id="mThemeBtn" aria-label="切换日/夜模式"></button>
+<nav class="botnav" aria-label="移动端主导航">
+  <a href="#/home" data-nav="home"><span class="icn" data-ic="home"></span>首页</a>
+  <a href="#/map" data-nav="map"><span class="icn" data-ic="map"></span>课程</a>
+  <a href="#/review" data-nav="review"><span class="icn" data-ic="zap"></span>复习<span class="b-due" data-due-badge style="display:none"></span></a>
+  <a href="#/practice/pattern" data-nav="practice"><span class="icn" data-ic="trend"></span>实操</a>
+  <a href="#/dojo/calc" data-nav="dojo"><span class="icn" data-ic="shield"></span>工具</a>
+</nav>
 
 <main id="app" tabindex="-1"></main>
 <div id="toasts"></div>
 
 <footer class="footer-note">
-  <div class="foot-coin" aria-hidden="true"></div>
-  <div class="foot-motto">外圆内方 · 知行合一</div>
-  知行金融学院 · Aurum Academy — 学习内容仅用于金融知识教育，不构成任何投资建议。市场有风险，投资需谨慎。<br>
-  数据保存在本机浏览器中，可在「数据」页导出备份。
+  <div class="foot-mark"><span>知行金融学院</span><span class="sep"></span><span class="xj">XJ</span></div>
+  <div>学习内容仅用于金融认知与方法论训练，不构成任何具体投资建议。市场有风险，决策须审慎。</div>
+  <div>进度保存在本机浏览器，可在「数据」页导出备份或同步至私有仓库。</div>
 </footer>
 
 <script src="js/data/foundations.js"></script>
@@ -90,6 +101,7 @@ try{var __d=JSON.parse(localStorage.getItem("aurum_academy_v1"));if(__d&&__d.the
 <script src="js/data/discipline.js"></script>
 <script src="js/data/portfolio.js"></script>
 <script src="js/data/capstone.js"></script>
+<script src="js/data/learning.js"></script>
 <script src="js/data/practice.js"></script>
 <script src="js/data/chartdata.js"></script>
 <script src="js/data/cases.js"></script>
@@ -114,14 +126,14 @@ try{var __d=JSON.parse(localStorage.getItem("aurum_academy_v1"));if(__d&&__d.the
 <script src="js/deep_portfolio.js"></script>
 <script src="js/deep_models.js"></script>
 <script src="js/deep_capstone.js"></script>
+<script src="js/enrich.js"></script>
+<script src="js/data/personal.js"></script>
 <script src="js/core.js"></script>
 <script src="js/quizbank.js"></script>
-<script src="js/enrich.js"></script>
 <script src="js/terms.js"></script>
 <script src="js/srs.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/charts.js"></script>
-<script src="js/ai.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/views/home.js"></script>
 <script src="js/views/map.js"></script>
@@ -139,24 +151,23 @@ try{var __d=JSON.parse(localStorage.getItem("aurum_academy_v1"));if(__d&&__d.the
 <script src="js/views/daily.js"></script>
 <script src="js/fx.js"></script>
 <script>
-/* 顶部导航火苗 / 底部图标注入，铜钱徽标注入，然后启动 */
-document.querySelector(".streak-chip .fl").innerHTML =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 2.5c.8 3.4 4.6 4.6 4.6 9a4.6 4.6 0 0 1-9.2 0c0-2.4 1.6-3.5 1.6-6 1.2.9 2.4 1 3-3z"/></svg>';
-document.querySelectorAll(".botnav .icn").forEach(n=>{ n.innerHTML = (ICONS[n.dataset.ic]||""); n.classList.add("ic"); });
+document.querySelector(".streak-chip .fl").innerHTML = ICONS.flame;
+document.querySelectorAll(".botnav .icn, .m-drawer .icn").forEach(n => {
+  n.innerHTML = ICONS[n.dataset.ic] || "";
+  n.classList.add("ic");
+});
 document.querySelector(".coin-mark").innerHTML = coinEmblem();
-document.querySelector(".foot-coin").innerHTML = coinEmblem();
-/* AI 助教（沈知远）暂时下线：入口已摘除，代码保留，恢复时还原此块与悬浮铜钱即可
-const coinAi = e => { e.preventDefault(); e.stopPropagation(); Ai.open(); };
-const cm = document.querySelector(".coin-mark");
-cm.style.cursor = "pointer"; cm.title = "Auron · AI 研究员";
-cm.addEventListener("click", coinAi);
-const cf = document.querySelector(".coin-float");
-cf.style.cursor = "pointer"; cf.title = "Auron · AI 研究员";
-cf.addEventListener("click", coinAi);
-*/
+document.getElementById("menuBtn").innerHTML = icon("menu");
+document.getElementById("drawerClose").innerHTML = icon("x");
 document.body.insertAdjacentHTML("afterbegin", GOLD_DEFS);
-document.getElementById("themeBtn").addEventListener("click", cycleTheme);
-document.getElementById("mThemeBtn").addEventListener("click", cycleTheme);
+
+/* 移动端抽屉开关 */
+const toggleDrawer = on => document.body.classList.toggle("drawer-open", on);
+document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer(true));
+document.getElementById("drawerClose").addEventListener("click", () => toggleDrawer(false));
+document.getElementById("drawerMask").addEventListener("click", () => toggleDrawer(false));
+document.querySelectorAll(".m-drawer a").forEach(a => a.addEventListener("click", () => toggleDrawer(false)));
+
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").then(reg => {
@@ -165,7 +176,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if(!nw) return;
         nw.addEventListener("statechange", () => {
           if(nw.state === "installed" && navigator.serviceWorker.controller){
-            toast("✨ 新版本已就绪，刷新页面即可更新", "gold");
+            toast("新版本已就绪，刷新即可体验", "gold");
           }
         });
       });

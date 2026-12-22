@@ -13,10 +13,9 @@ function pracXP(ok){
 
 /* 统一答题渲染：把 q 渲染进 mount，判分后回调 cb(ok)
    视觉：题号章 + 金边选项卡 + 判卷印章 + 批注卡 + 深墨盘面卡 */
-const CNUM = ["壹","贰","叁","肆","伍","陆","柒","捌"];
-function stem(no, txt){ return `<div class="q-stem"><span class="no">${CNUM[no % 8]}</span><div class="txt">${txt}</div></div>`; }
+function stem(no, txt){ return `<div class="q-stem"><span class="no">${String(no+1).padStart(2,"0")}</span><div class="txt">${esc(txt)}</div></div>`; }
 function renderAnswer(mount, q, cb, noIdx = 0){
-  let host = null;   /* 判卷章与批注的容器 */
+  let host = null;
   function ensureHost(){
     if(!host){
       host = document.createElement("div");
@@ -28,24 +27,26 @@ function renderAnswer(mount, q, cb, noIdx = 0){
   function grade(ok, why){
     const h = ensureHost();
     h.insertAdjacentHTML("beforeend",
-      `<span class="stamp ${ok?"ok":"no"}">${ok?"正确":"再想"}</span>
-       <div class="anno"><span class="tagline">讲 评</span><p>${why || q.why || ""}</p></div>`);
-    pracXP(ok); if(ok && window.FX) FX.fly(h.querySelector(".stamp")); cb(ok); /* 答对：飞星反馈 */
+      `<span class="stamp ${ok?"ok":"no"}">${ok?"回答正确":"再核对"}</span>
+       <div class="anno"><span class="tagline">解 析</span><p>${esc(why || q.why || "")}</p></div>`);
+    pracXP(ok); if(ok && window.FX) FX.fly(h.querySelector(".stamp")); cb(ok);
   }
   const type = q.t || "mc";
   if(type === "mc"){
-    mount.innerHTML = stem(noIdx, q.q) + `<div style="margin-top:12px">${
-      q.opts.map((o,i)=>`<div class="prac-opt" data-i="${i}"><span class="key">${"ABCD"[i]}</span><span>${o}</span></div>`).join("")}</div>`;
+    /* 彻底消除「答案永远是 A」偏向：渲染前随机打乱选项 */
+    const sq = typeof shuffleQuizOpts === "function" ? shuffleQuizOpts(q) : q;
+    mount.innerHTML = stem(noIdx, sq.q) + `<div style="margin-top:12px">${
+      sq.opts.map((o,i)=>`<div class="prac-opt" data-i="${i}"><span class="key">${"ABCD"[i]}</span><span>${esc(o)}</span></div>`).join("")}</div>`;
     let done = false;
     $$(".prac-opt", mount).forEach(o => o.addEventListener("click", () => {
       if(done) return; done = true;
-      const i = +o.dataset.i, ok = i === q.a;
+      const i = +o.dataset.i, ok = i === sq.a;
       $$(".prac-opt", mount).forEach(x => {
-        if(+x.dataset.i === q.a) x.classList.add("right");
+        if(+x.dataset.i === sq.a) x.classList.add("right");
         else if(x === o) x.classList.add("wrong");
         else x.classList.add("dim");
       });
-      grade(ok, q.why);
+      grade(ok, sq.why);
     }));
   }
   else if(type === "tf"){
@@ -58,24 +59,25 @@ function renderAnswer(mount, q, cb, noIdx = 0){
     $$(".tfbtn", mount).forEach(b => b.addEventListener("click", () => {
       if(done) return; done = true;
       const ok = (!!+b.dataset.v) === !!q.a;
-      b.style.borderColor = ok ? "var(--down)" : "var(--rose)";
-      b.style.background = ok ? "rgba(42,122,104,.14)" : "rgba(180,91,82,.14)";
+      b.style.borderColor = ok ? "var(--purple)" : "var(--warn)";
+      b.style.background = ok ? "var(--ok-soft)" : "var(--warn-soft)";
+      b.style.color = ok ? "var(--purple)" : "var(--warn)";
       grade(ok, q.why);
     }));
   }
   else if(type === "num"){
     mount.innerHTML = stem(noIdx, q.q) + `
-      <div class="row" style="margin-top:12px">
+      <div class="row" style="margin-top:12px;flex-wrap:wrap">
         <input class="inp num" id="numIn" inputmode="decimal" placeholder="输入数值" style="max-width:180px;font-size:16px">
-        ${q.unit?`<span class="muted">${q.unit}</span>`:""}
-        <button class="btn btn-gold btn-sm" id="numGo">提交</button>
+        ${q.unit?`<span class="muted">${esc(q.unit)}</span>`:""}
+        <button class="btn btn-primary btn-sm" id="numGo">提交</button>
       </div>`;
     const check = () => {
       const v = parseFloat($("#numIn", mount).value);
       if(isNaN(v)){ toast("请输入数值"); return; }
       const ok = Math.abs(v - q.ans) <= (q.tol ?? 0.01);
       $("#numIn", mount).disabled = true; $("#numGo", mount).disabled = true;
-      $("#numIn", mount).style.borderColor = ok ? "var(--down)" : "var(--rose)";
+      $("#numIn", mount).style.borderColor = ok ? "var(--purple)" : "var(--warn)";
       grade(ok, q.why + (q.unit ? `（正确答案：${q.ans}${q.unit}）` : `（正确答案：${q.ans}）`));
     };
     $("#numGo", mount).addEventListener("click", check);
@@ -84,7 +86,7 @@ function renderAnswer(mount, q, cb, noIdx = 0){
   else if(type === "click"){
     mount.innerHTML = stem(noIdx, q.q) + `
       <div style="margin-top:12px" id="clickChart">
-        <div class="chart-card"><span class="cap">练习盘 · 点击 K 线作答</span>${klineSVG(q.cs)}</div>
+        <div class="chart-card"><span class="cap">练习盘 · 点击对应 K 线作答</span>${klineSVG(q.cs)}</div>
       </div>`;
     let done = false;
     const svg = $("svg", mount);
@@ -94,9 +96,9 @@ function renderAnswer(mount, q, cb, noIdx = 0){
       r.addEventListener("click", () => {
         if(done) return; done = true;
         const ok = i === q.a;
-        r.setAttribute("stroke", ok ? "#7BD3BC" : "#E9908A");
+        r.setAttribute("stroke", ok ? "#4C1D95" : "#9A6024");
         r.setAttribute("stroke-width", "3");
-        if(!ok){ candles[q.a].setAttribute("stroke", "#7BD3BC"); candles[q.a].setAttribute("stroke-width", "3"); }
+        if(!ok && candles[q.a]){ candles[q.a].setAttribute("stroke", "#4C1D95"); candles[q.a].setAttribute("stroke-width", "3"); }
         grade(ok, q.why);
       });
     });
@@ -120,9 +122,9 @@ function renderAnswer(mount, q, cb, noIdx = 0){
     $$(".clock-q", mount).forEach(z => z.addEventListener("click", () => {
       if(done) return; done = true;
       const ok = z.dataset.id === q.a;
-      z.style.borderColor = ok ? "var(--down)" : "var(--rose)";
-      z.style.background = ok ? "rgba(42,122,104,.14)" : "rgba(180,91,82,.14)";
-      $$(".clock-q", mount).forEach(x => { if(x.dataset.id === q.a && x !== z){ x.style.borderColor = "var(--down)"; x.style.background = "rgba(42,122,104,.14)"; } });
+      z.style.borderColor = ok ? "var(--purple)" : "var(--warn)";
+      z.style.background = ok ? "var(--ok-soft)" : "var(--warn-soft)";
+      $$(".clock-q", mount).forEach(x => { if(x.dataset.id === q.a && x !== z){ x.style.borderColor = "var(--purple)"; x.style.background = "var(--ok-soft)"; } });
       grade(ok, q.why);
     }));
   }
@@ -131,13 +133,13 @@ function renderAnswer(mount, q, cb, noIdx = 0){
     mount.innerHTML = stem(noIdx, q.q) + `
       <div class="row" style="flex-wrap:wrap;margin-top:12px" id="ordWrap">
         ${[...q.items].sort(() => Math.random()-.5).map(n =>
-          `<button class="btn btn-ghost btn-sm orditem" data-n="${n}"><span class="slot"></span>${n}</button>`).join("")}
+          `<button class="btn btn-ghost btn-sm orditem" data-n="${esc(n)}"><span class="slot"></span>${esc(n)}</button>`).join("")}
       </div>
-      <div class="tiny" style="margin-top:8px">已选：<span id="ordPicks" class="num">0/${q.items.length}</span> · 点击顺序即排序</div>`;
+      <div class="tiny" style="margin-top:8px">已选：<span id="ordPicks" class="num">0/${q.items.length}</span> · 依次点击完成排序</div>`;
     let done = false;
     $$(".orditem", mount).forEach(b => b.addEventListener("click", () => {
       if(done || b.disabled) return;
-      b.disabled = true; b.style.opacity = .45;
+      b.disabled = true; b.style.opacity = .52;
       const slot = $(".slot", b);
       if(slot) slot.textContent = picks.length + 1;
       picks.push(b.dataset.n);
@@ -146,10 +148,10 @@ function renderAnswer(mount, q, cb, noIdx = 0){
         done = true;
         const ok = picks.join("|") === q.correct.join("|");
         picks.forEach((n, i) => {
-          const b = $$(".orditem", mount).find(x => x.dataset.n === n && x.disabled);
+          const btn = $$(".orditem", mount).find(x => x.dataset.n === n && x.disabled);
           const want = q.correct[i];
-          if(n === want) b.style.borderColor = "var(--down)";
-          else { const rb = $$(".orditem", mount).find(x => x.dataset.n === want && x.disabled); if(rb) rb.style.borderColor = "var(--down)"; b.style.borderColor = "var(--rose)"; }
+          if(n === want) btn.style.borderColor = "var(--purple)";
+          else { const rb = $$(".orditem", mount).find(x => x.dataset.n === want && x.disabled); if(rb) rb.style.borderColor = "var(--purple)"; btn.style.borderColor = "var(--warn)"; }
         });
         grade(ok, q.why);
       }
@@ -448,12 +450,12 @@ VIEWS.practice = function(mode){
       const bars = upto? d.bars.slice(0, upto) : d.bars;
       try{
         kc = klinecharts.init(host, { styles: {
-          grid:{ vertLines:{ color:"rgba(201,162,39,.07)" }, horzLines:{ color:"rgba(201,162,39,.07)" } },
-          candle:{ bar:{ upColor:"#C0392B", downColor:"#1E8449", noChangeColor:"#8C8470" } },
-          xAxis:{ axisLine:{ color:"rgba(201,162,39,.25)" }, tickText:{ color:"#C9B57A", textSize:10 } },
-          yAxis:{ axisLine:{ color:"rgba(201,162,39,.25)" }, tickText:{ color:"#C9B57A", textSize:10 } },
-          separator:{ color:"rgba(201,162,39,.12)" },
-          crosshair:{ horizontal:{ line:{ color:"rgba(229,206,138,.4)" } }, vertical:{ line:{ color:"rgba(229,206,138,.4)" } } }
+          grid:{ vertLines:{ color:"rgba(76,29,149,.07)" }, horzLines:{ color:"rgba(76,29,149,.07)" } },
+          candle:{ bar:{ upColor:"#C4A259", downColor:"#4C1D95", noChangeColor:"#89849B", upBorderColor:"#A9863D", downBorderColor:"#4C1D95", upWickColor:"#A9863D", downWickColor:"#4C1D95" } },
+          xAxis:{ axisLine:{ color:"rgba(76,29,149,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
+          yAxis:{ axisLine:{ color:"rgba(76,29,149,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
+          separator:{ color:"rgba(76,29,149,.12)" },
+          crosshair:{ horizontal:{ line:{ color:"rgba(76,29,149,.35)" } }, vertical:{ line:{ color:"rgba(76,29,149,.35)" } } }
         }});
         kc.setSymbol({ ticker: d.sym, pricePrecision: 3, volumePrecision: 0 });
         kc.setPeriod({ span: 1, type: "day" });
@@ -469,8 +471,18 @@ VIEWS.practice = function(mode){
     }
 
     function syncChips(){
-      $$("#mkSyms .btn", body).forEach(b => { b.style.borderColor = b.dataset.s===curSym? "#C9A227" : ""; b.style.color = b.dataset.s===curSym? "#C9A227" : ""; });
-      $$("#mkInds .btn", body).forEach(b => { const on = !!ind[b.dataset.i]; b.style.borderColor = on? "#C9A227" : ""; b.style.color = on? "#C9A227" : ""; });
+      $$("#mkSyms .btn", body).forEach(b => {
+        const on = b.dataset.s === curSym;
+        b.style.borderColor = on ? "#4C1D95" : "";
+        b.style.background = on ? "rgba(76,29,149,.09)" : "";
+        b.style.color = on ? "#4C1D95" : "";
+      });
+      $$("#mkInds .btn", body).forEach(b => {
+        const on = !!ind[b.dataset.i];
+        b.style.borderColor = on ? "#4C1D95" : "";
+        b.style.background = on ? "rgba(76,29,149,.09)" : "";
+        b.style.color = on ? "#4C1D95" : "";
+      });
     }
 
     function startQuiz(){
@@ -496,12 +508,12 @@ VIEWS.practice = function(mode){
         drawChart(0);
         try{ if(kc) kc.scrollToDataIndex(cutIdx); }catch(e){}
         $("#mkDesc", body).innerHTML = '<span class="tagline">事后复盘</span> 出题日 '+qMeta.date+'（收盘 '+qMeta.close.toFixed(3)+'），之后 60 个交易日：区间涨跌 '+(chg>=0?"+":"")+chg.toFixed(1)+'%，期间最大回撤 '+mdd.toFixed(1)+'%。现在图已恢复全程——看看你当时看到的和后来发生的，差了多少是运气，差了多少是认知。';
-        $("#mkQ", body).innerHTML = '<div class="glass glass-pad" style="text-align:center;padding:20px"><div class="kicker" style="justify-content:center">本轮读图成绩</div><h2 style="font-family:var(--serif);font-size:24px;margin:8px 0">'+qScore+' / '+quiz.length+'</h2><p class="muted small">对错不重要——重要的是答完回头看行情时，你有没有更冷静一点。</p></div>';
-        $("#mkGo", body).innerHTML = '<button class="btn btn-gold" id="mkAgain">'+icon("refresh")+' 再来一题</button>';
+        $("#mkQ", body).innerHTML = '<div class="glass glass-pad" style="text-align:center;padding:20px"><div class="kicker" style="justify-content:center">本轮读图成绩</div><h2 style="font-size:24px;margin:8px 0">'+qScore+' / '+quiz.length+'</h2><p class="muted small">对错不重要——重要的是答完回头看行情时，你有没有更冷静一点。</p></div>';
+        $("#mkGo", body).innerHTML = '<button class="btn btn-primary" id="mkAgain">'+icon("refresh")+' 再来一题</button>';
         $("#mkAgain", body).addEventListener("click", ()=>{ startQuiz(); });
         return;
       }
-      $("#mkQ", body).innerHTML = '<div id="mkMount"></div><div class="between" style="margin-top:10px"><span class="tiny">第 '+(qi+1)+' 题 / 共 '+quiz.length+' 题</span><button class="btn btn-gold btn-sm" id="mkNext" style="visibility:hidden">下一题 '+icon("chevR")+'</button></div>';
+      $("#mkQ", body).innerHTML = '<div id="mkMount"></div><div class="between" style="margin-top:10px"><span class="tiny">第 '+(qi+1)+' 题 / 共 '+quiz.length+' 题</span><button class="btn btn-primary btn-sm" id="mkNext" style="visibility:hidden">下一题 '+icon("chevR")+'</button></div>';
       renderAnswer($("#mkMount", body), quiz[qi], ok => { if(ok) qScore++; $("#mkNext", body).style.visibility = ""; }, qi);
       $("#mkNext", body).addEventListener("click", ()=>{ qi++; nextQ(); });
     }
@@ -509,17 +521,17 @@ VIEWS.practice = function(mode){
     body.innerHTML = `
     <div class="glass q-card">
       <div class="card-title">${icon("trend")} 实盘复盘 · 真实行情读图</div>
-      <p class="muted small" style="margin:6px 0 10px">真实历史日 K（新浪财经，未复权，仅供复盘学习）。先切标的看盘，再点「出题」——系统随机藏起出题日之后的走势，用你学过的指标读图作答。</p>
+      <p class="muted small" style="margin:6px 0 10px">真实历史日 K（仅供复盘学习）。先切标的看盘，再点「出题」——系统随机藏起出题日之后的走势，用学过的指标读图作答。</p>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px" id="mkSyms">
         ${KEYS.map(k=>`<button class="btn btn-ghost btn-sm" data-s="${k}">${CD[k].name}</button>`).join("")}
       </div>
       <div class="chart-card" style="padding:6px"><div id="mkChart" style="width:100%;height:360px"></div></div>
-      <p class="tiny muted" style="margin:10px 0 0" id="mkDesc">红涨绿跌 · MA 已叠加 · 可缩放平移。点下方指标名开合。</p>
+      <p class="tiny muted" style="margin:10px 0 0" id="mkDesc">金阳（涨）紫阴（跌）· MA 已叠加 · 支持缩放平移。点下方指标名开关。</p>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0" id="mkInds">
         ${["MA","BOLL","MACD","RSI"].map(x=>`<button class="btn btn-ghost btn-sm" data-i="${x}">${x}</button>`).join("")}
       </div>
       <div style="margin-top:8px" id="mkQ"></div>
-      <div class="between" style="margin-top:10px" id="mkGo"><button class="btn btn-gold" id="mkStart">${icon("target")} 出题 · 藏起未来考考你</button></div>
+      <div class="between" style="margin-top:10px" id="mkGo"><button class="btn btn-primary" id="mkStart">${icon("target")} 出题 · 藏起未来考考你</button></div>
     </div>`;
     drawChart(0); syncChips();
     $$("#mkSyms .btn", body).forEach(b => b.addEventListener("click", () => { curSym = b.dataset.s; drawChart(0); syncChips(); }));
@@ -593,15 +605,16 @@ VIEWS.practice = function(mode){
       try{
       chart = LightweightCharts.createChart(host, {
         width: host.clientWidth, height: 340,
-        layout:{ background:{ type:"solid", color:"#151310" }, textColor:"#C9B57A", fontSize:11 },
-        grid:{ vertLines:{ color:"rgba(201,162,39,.08)" }, horzLines:{ color:"rgba(201,162,39,.08)" } },
-        rightPriceScale:{ borderColor:"rgba(201,162,39,.2)" },
-        timeScale:{ borderColor:"rgba(201,162,39,.2)", timeVisible:false },
-        crosshair:{ mode:0, vertLine:{ color:"rgba(229,206,138,.4)", labelBackgroundColor:"#8C6D2F" }, horzLine:{ color:"rgba(229,206,138,.4)", labelBackgroundColor:"#8C6D2F" } }
+        layout:{ background:{ type:"solid", color:"#FAF9FD" }, textColor:"#524E63", fontSize:11 },
+        grid:{ vertLines:{ color:"rgba(76,29,149,.07)" }, horzLines:{ color:"rgba(76,29,149,.07)" } },
+        rightPriceScale:{ borderColor:"rgba(76,29,149,.14)" },
+        timeScale:{ borderColor:"rgba(76,29,149,.14)", timeVisible:false },
+        crosshair:{ mode:0, vertLine:{ color:"rgba(76,29,149,.35)", labelBackgroundColor:"#4C1D95" }, horzLine:{ color:"rgba(76,29,149,.35)", labelBackgroundColor:"#4C1D95" } }
       });
       series = chart.addCandlestickSeries({
-        upColor:"#C0392B", downColor:"#1E8449", borderVisible:false,
-        wickUpColor:"#C0392B", wickDownColor:"#1E8449"
+        upColor:"#C4A259", downColor:"#4C1D95", borderVisible:true,
+        borderUpColor:"#A9863D", borderDownColor:"#4C1D95",
+        wickUpColor:"#A9863D", wickDownColor:"#4C1D95"
       });
       series.setData(cs);
       chart.timeScale().fitContent();

@@ -100,7 +100,7 @@ window.CASES = [
         why:"(312−78)÷312 ≈ 75%。白酒龙头毛利率普遍在 70% 以上，这是定价权的直接体现。" },
       { t:"mc", q:"用杜邦视角，这家公司的高 ROE 主要靠？", opts:["高净利率","高周转","高杠杆","高并购"], a:0,
         why:"净利率约 38%、有息负债很低——靠利润率而非周转或杠杆驱动，是最可持续的一类高 ROE。" },
-      { t:"mc", q:"货币资金 285 亿远超有息负债 38 亿，说明？", opts:["现金充裕、财务弹性好","存贷双高，涉嫌造假","应该马上全部分红","资不抵债"], a:1,
+      { t:"mc", q:"货币资金 285 亿远超有息负债 38 亿，说明？", opts:["现金充裕、财务弹性好","存贷双高，涉嫌造假","应该马上全部分红","资不抵债"], a:0,
         why:"真金白银远多于有息负债是财务弹性；要警惕的是『借钱多同时存款多』的存贷双高——下一个病例就是。" } ] },
   { name:"制造厂 · 排雷清单实战", intro:"某制造业公司年报摘要（亿元）：",
     rows:[["营业收入","60（同比 +12%）"],["应收账款","38（同比 +70%）"],["净利润","2.1"],["经营现金流净额","-3.4"],["货币资金","45"],["短期借款","40"],["商誉","22（净资产 55）"]],
@@ -125,7 +125,7 @@ window.CASES = [
     qs:[
       { t:"num", q:"计算市净率 PB（倍，填数字，容差 ±0.1）：", ans:0.5, tol:0.1, unit:"倍",
         why:"6 ÷ 12 = 0.5 倍。银行股普遍以 PB 估值，因为资产负债表就是它们的生意本身。" },
-      { t:"mc", q:"PB 只有 0.5 倍，市场在定价什么？", opts:["对资产质量的担忧：不良损失可能侵蚀净资产","股价一定被低估","银行即将倒闭","分红必然提高"], a:1,
+      { t:"mc", q:"PB 只有 0.5 倍，市场在定价什么？", opts:["对资产质量的担忧：不良损失可能侵蚀净资产","股价一定被低估","银行即将倒闭","分红必然提高"], a:0,
         why:"破净不是免费的午餐：市场在为潜在不良损失打折。低 PB 可能是便宜，也可能是恰到好处的定价。" },
       { t:"tf", q:"判断：不良率上行叠加息差收窄，会双重挤压银行利润。", a:true,
         why:"前者增加减值计提（分子变小），后者压缩利息收入（收入端变小）——两头受气正是银行业的周期之痛。" } ] },
@@ -189,9 +189,13 @@ window.makeDrill = function(){
   const rnd = a => a[Math.floor(Math.random() * a.length)];
   function mc(correct, deltas, fmt){
     const set = new Set([fmt(correct)]);
-    deltas.map(d => fmt(+(correct + d).toFixed(2))).forEach(p => { if(!set.has(p)) set.add(p); });
+    deltas.map(d => +(correct + d).toFixed(2)).filter(v => v > 0).map(fmt).forEach(p => { if(!set.has(p)) set.add(p); });
     let arr = [...set].slice(0, 4);
-    while(arr.length < 4){ const fake = fmt(+(correct + (Math.random()*8-4)).toFixed(2)); if(!set.has(fake)){ set.add(fake); arr.push(fake); } }
+    let guard = 0;
+    while(arr.length < 4 && guard++ < 40){
+      const fakeVal = +(correct + (Math.random()*8-4)).toFixed(2);
+      if(fakeVal > 0){ const fake = fmt(fakeVal); if(!set.has(fake)){ set.add(fake); arr.push(fake); } }
+    }
     arr.sort(() => Math.random() - .5);
     return { opts: arr, a: arr.indexOf(fmt(correct)) };
   }
@@ -208,12 +212,12 @@ window.makeDrill = function(){
   }
   if(kind === 1){
     const d = [10, 15, 20, 25, 33, 50][Math.floor(Math.random()*6)];
-    const need = Math.round(100 / (100 - d) * 100);
+    const need = Math.round((100 / (100 - d) - 1) * 100);
     if(asNum) return { t:"num", q:`某持仓亏损 ${d}%，需要上涨约多少百分比才能回本？（填数字，如 25 表示 25%）`, ans:need, tol:1, unit:"%",
       why:`回本涨幅 = 100/(100−${d}) − 1 ≈ ${need}%。亏损与回本不对称，正是深亏毁掉复利的原因。` };
-    const o = mc(need, [-25, -15, -8, 10, 20, 35], v => v + "%");
+    const o = mc(need, [-15, -8, 10, 20, 35], v => v + "%");
     return { t:"mc", q:`某持仓亏损 ${d}%，需要上涨约多少才能回本？`, opts:o.opts, a:o.a,
-      why:`回本涨幅 ≈ ${need}%。` };
+      why:`回本涨幅 = 100/(100−${d}) − 1 ≈ ${need}%。` };
   }
   if(kind === 2){
     const cap = [10, 20, 30, 50][Math.floor(Math.random()*4)];
@@ -243,11 +247,12 @@ window.makeDrill = function(){
   const entry = 10, risk = [0.4, 0.5, 0.8, 1][Math.floor(Math.random()*4)];
   const k = [1, 1.5, 2, 3][Math.floor(Math.random()*4)];
   const sl = +(entry - risk).toFixed(2), tp = +(entry + risk * k).toFixed(2);
+  const reward = +(risk * k).toFixed(2);
   if(asNum) return { t:"num", q:`入场价 ${entry}，止损 ${sl}，目标 ${tp}。盈亏比是多少？（填数字，如 2.5 表示 2.5:1）`, ans:+k.toFixed(1), tol:0.1, unit:":1",
-    why:`盈利空间 ${risk} ÷ 风险空间 ${risk} = ${k}:1。盈亏比 ≥ 2:1 时，胜率超过 1/3 就是正期望。` };
-  const o = mc(k, [-1.5, -1, -0.5, 0.5, 1, 1.5], v => v + " : 1");
+    why:`盈利空间 ${reward} ÷ 风险空间 ${risk} = ${k}:1。盈亏比 ≥ 2:1 时，胜率超过 1/3 就是正期望。` };
+  const o = mc(k, [-0.5, 0.5, 1, 1.5, 2], v => v + " : 1");
   return { t:"mc", q:`入场价 ${entry}，止损 ${sl}，目标 ${tp}。这笔交易的盈亏比是？`, opts:o.opts, a:o.a,
-    why:`盈利空间 ÷ 风险空间 = ${k}:1。` };
+    why:`盈利空间 ${reward} ÷ 风险空间 ${risk} = ${k}:1。` };
 };
 
 /* ---------- 宏观图表题 ---------- */

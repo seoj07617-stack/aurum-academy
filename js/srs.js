@@ -1,6 +1,6 @@
 /* ============================================================
-   srs.js — 记忆引擎：间隔重复（SM-2 改良）+ 掌握度循环
-   卡片来源：课程要点卡 / 辨析卡 / 错题卡
+   srs.js — 主动回忆记忆引擎（SM-2 改良 + 掌握度循环）
+   升级：将关键词卡片转为「主动提问式回忆」，附带出处课程便于一键溯源
    ============================================================ */
 "use strict";
 const SRS = {
@@ -8,19 +8,45 @@ const SRS = {
 
   buildCards(){
     CURRICULUM.forEach(st => (st.lessons||[]).forEach(l => {
-      (l.points||[]).forEach((p,i) => { this.CARDS[`${l.id}.p${i}`] =
-        { id:`${l.id}.p${i}`, lesson:l.id, kind:"point", front:p.t, back:p.d }; });
-      (l.traps||[]).forEach((t,i) => { this.CARDS[`${l.id}.t${i}`] =
-        { id:`${l.id}.t${i}`, lesson:l.id, kind:"trap", front:`辨析：${t.w}`, back:t.c }; });
+      (l.points||[]).forEach((p,i) => {
+        this.CARDS[`${l.id}.p${i}`] = {
+          id:`${l.id}.p${i}`, lesson:l.id, lessonTitle:l.title, stageTitle:st.title, kind:"point",
+          front:`如何用自己的话解释「${p.t}」？它在实战中怎么用？`,
+          term:p.t,
+          back:p.d
+        };
+      });
+      (l.traps||[]).forEach((t,i) => {
+        this.CARDS[`${l.id}.t${i}`] = {
+          id:`${l.id}.t${i}`, lesson:l.id, lessonTitle:l.title, stageTitle:st.title, kind:"trap",
+          front:`反驳这条常见误区：「${t.w}」`,
+          term:"逆向辨析",
+          back:t.c
+        };
+      });
     }));
+    /* 恢复已有错题卡映射 */
+    Object.keys(S.wrong || {}).forEach(k => {
+      const w = S.wrong[k];
+      if(w && LESSON[w.lesson]){
+        const q = quizOf(w.lesson, w.qi);
+        if(q){
+          const id = `${w.lesson}.q${w.qi}`;
+          this.CARDS[id] = {
+            id, lesson:w.lesson, lessonTitle:LESSON[w.lesson].title,
+            stageTitle:(STAGE[LESSON[w.lesson].stage]||{}).title || "",
+            kind:"quiz", term:"错题回溯",
+            front:q.q, back:`正确答案：${q.opts[q.a]}。${q.why}`
+          };
+        }
+      }
+    });
   },
 
-  /* 卡片状态（惰性创建） */
   card(id){ return S.srs[id] || (S.srs[id] = { ease:2.5, ivl:0, due:dayKey(), reps:0, lapses:0 }); },
 
-  /* 课程测验通过后，把该课要点卡纳入记忆循环（次日到期） */
   seedLesson(lessonId){
-    const l = LESSON[lessonId];
+    const l = LESSON[lessonId]; if(!l) return;
     (l.points||[]).forEach((_,i)=>{ const id=`${lessonId}.p${i}`;
       if(!S.srs[id]){ const c=this.card(id); c.due = addDays(dayKey(),1); } });
     (l.traps||[]).forEach((_,i)=>{ const id=`${lessonId}.t${i}`;
@@ -28,23 +54,27 @@ const SRS = {
     save();
   },
 
-  /* 错题卡：答错的题目即时生成（明天到期，优先复习） */
   addWrongCard(lessonId, qi){
     if(!LESSON[lessonId]) return;
     const q = quizOf(lessonId, qi); if(!q) return;
     const id = `${lessonId}.q${qi}`;
-    this.CARDS[id] = { id, lesson:lessonId, kind:"quiz",
-      front:q.q, back:`正确答案：${q.opts[q.a]}。${q.why}` };
+    this.CARDS[id] = {
+      id, lesson:lessonId, lessonTitle:LESSON[lessonId].title,
+      stageTitle:(STAGE[LESSON[lessonId].stage]||{}).title || "",
+      kind:"quiz", term:"错题回溯",
+      front:q.q, back:`正确答案：${q.opts[q.a]}。${q.why}`
+    };
     const c = this.card(id); c.lapses = (c.lapses||0)+1; c.due = addDays(dayKey(),1);
     save();
   },
+
   removeWrongCard(lessonId, qi){
     const id = `${lessonId}.q${qi}`;
-    if(S.srs[id] && S.srs[id].reps > 0) delete S.srs[id]; else if(S.srs[id]) S.srs[id].due = addDays(dayKey(),7);
+    if(S.srs[id] && S.srs[id].reps > 0) delete S.srs[id];
+    else if(S.srs[id]) S.srs[id].due = addDays(dayKey(),7);
     save();
   },
 
-  /* 评分调度：0 忘了 / 3 模糊 / 5 记得 */
   grade(id, g){
     const c = this.card(id);
     if(g === 0){ c.lapses++; c.ease = Math.max(1.3, c.ease - .2); c.ivl = 1; }
@@ -55,7 +85,7 @@ const SRS = {
     }
     c.reps++;
     c.due = addDays(dayKey(), c.ivl);
-    /* 掌握度联动：让「学过」随复习循环生长或回落 */
+    S.lastReviewDay = dayKey();
     const card = this.CARDS[id];
     if(card && card.lesson && card.kind !== "quiz"){
       const st = LState(card.lesson);
@@ -71,7 +101,6 @@ const SRS = {
 
   dueCount(){ return this.dueList().length; },
 
-  /* 未来 7 天到期量（用于记忆压力预报） */
   forecast(){
     const out = []; const t = dayKey();
     for(let i=0;i<7;i++){ const d = addDays(t,i);
@@ -79,7 +108,6 @@ const SRS = {
     return out;
   },
 
-  /* 记忆健康度：到期积压越少越健康 */
   health(){
     const total = Object.keys(S.srs).filter(id=>this.CARDS[id]).length;
     if(!total) return 0;
