@@ -1,105 +1,204 @@
 /* ============================================================
-   views/home.js — 首页仪表盘：今日学习闭环
+   views/home.js — 首页：学习路线 / 科学方法 / 今日 15 分钟微闭环
+   彻底修复首日假完成问题，聚焦「今天下一步该做什么」
    ============================================================ */
 "use strict";
 VIEWS.home = function(){
   const el = document.createElement("div");
+  const t = dayKey();
+  const tr = activeTrack();
+  const order = trackLessonOrder();
   const nl = nextLessonId();
   const due = SRS.dueCount();
   const wrongN = Object.keys(S.wrong).length;
   const lv = levelInfo();
   const [qt, qa] = quoteOfToday();
-  const doneLessons = ORDER.filter(id => LState(id).done).length;
-  const masteryAvg = Math.round(ORDER.reduce((a,id)=>a+LState(id).mastery,0)/ORDER.length);
+  const doneInTrack = order.filter(id => LState(id).done).length;
+  const doneAll = ORDER.filter(id => LState(id).done).length;
+  const masteryAvg = Math.round(ORDER.reduce((a,id)=>a+LState(id).mastery,0)/Math.max(1,ORDER.length));
+  const pbCount = (window.PLAYBOOK || []).length;
 
+  /* 今日 15 分钟真实微闭环（3 项硬核动作，绝不首日误报完成） */
+  const lessonDoneToday = S.lastLessonDay === t;
+  const dailyDoneToday = !!(S.dailyMix && S.dailyMix.date === t);
+  const reviewDoneToday = S.lastReviewDay === t || dailyDoneToday;
+  const actionDoneToday = todayActionDone();
+
+  let reinforceSub = "完成第 1 课测验后，自动激活间隔复习与每日 5 题混测";
+  let reinforceGo = nl ? `#/lesson/${nl}` : "#/daily";
+  if(due > 0){
+    reinforceSub = `${due} 张记忆卡片今日到期（约 3 分钟）`;
+    reinforceGo = "#/review";
+  } else if(wrongN > 0){
+    reinforceSub = `错题本还有 ${wrongN} 道薄弱题待消灭`;
+    reinforceGo = "#/wrong";
+  } else if(doneAll > 0){
+    reinforceSub = dailyDoneToday
+      ? `今日一卷已完成（${S.dailyMix.score}/${S.dailyMix.total}）`
+      : "今日无到期卡，去做 5 题「每日一卷」防遗忘";
+    reinforceGo = "#/daily";
+  }
+
+  const nextMeta = nl && window.LESSON_META && LESSON_META[nl];
   const tasks = [
-    { ic:"book", t:"学习新课", s: nl ? `《${LESSON[nl].title}》 · ${LESSON[nl].mins} 分钟` : "全部课程已完成，进入复习循环",
-      done: !nl, go: nl ? `#/lesson/${nl}` : "#/map" },
-    { ic:"target", t:"每日一卷", s: (S.dailyMix && S.dailyMix.date === dayKey())
-        ? `已完成 · 今日最好 ${S.dailyMix.score}/${S.dailyMix.total}` : "5 题 · 来自已学课程",
-      done: !!(S.dailyMix && S.dailyMix.date === dayKey()), go:"#/daily" },
-    { ic:"zap", t:"记忆复习", s: due>0 ? `${due} 张记忆卡片到期` : "今日记忆已巩固",
-      done: due===0, go:"#/review" },
-    { ic:"refresh", t:"错题重练", s: wrongN>0 ? `${wrongN} 道错题待消灭` : "错题本干净",
-      done: wrongN===0, go:"#/wrong" },
+    {
+      ic:"book", t:"1. 攻克 1 节新课（约 8 分钟）",
+      s: nl ? `推荐：《${LESSON[nl].title}》 · ${LESSON[nl].mins} 分钟` : "当前路线课程已全部学完，可切换路线或巩固复习",
+      done: lessonDoneToday || !nl,
+      go: nl ? `#/lesson/${nl}` : "#/map"
+    },
+    {
+      ic:"zap", t:"2. 巩固旧记忆（约 3 分钟）",
+      s: reinforceSub,
+      done: reviewDoneToday,
+      go: reinforceGo
+    },
+    {
+      ic:"shield", t:"3. 完成 1 个现实微行动（约 2 分钟）",
+      s: actionDoneToday
+        ? "今日已落地微行动，知行合一 +1"
+        : (nextMeta ? `课后行动：${nextMeta.action}` : "用财务计算台算一次四笔钱或填一份盘前清单"),
+      done: actionDoneToday,
+      go: nl ? `#/lesson/${nl}` : "#/dojo/calc"
+    }
   ];
-  const loopDone = tasks.filter(t=>t.done).length;
+  const loopDone = tasks.filter(x => x.done).length;
+  const loopPct = Math.round(loopDone / tasks.length * 100);
+
+  const trackCards = Object.values(window.TRACKS || {}).map(tk => {
+    const isOn = tk.id === tr.id;
+    return `
+    <button class="track-card ${isOn?"on":""}" data-track="${tk.id}">
+      <div class="tc-head">
+        <b>${esc(tk.name)}</b>
+        <span class="tag ${isOn?"done":""}">${isOn?"当前路线":esc(tk.badge)}</span>
+      </div>
+      <p>${esc(tk.sub)}</p>
+      <span class="tc-meta">${esc(tk.meta)}</span>
+    </button>`;
+  }).join("");
 
   el.innerHTML = `
   <div class="wrap st">
     <div class="hero">
       <div class="glass hero-main">
-        <div class="v-motto" aria-hidden="true">知行合一<span class="seal">知行</span></div>
-        <div class="kicker">知行金融学院 · AURUM ACADEMY</div>
-        <h1>${greet()}，<span class="gold-text">${lv.name}</span></h1>
-        <p class="hero-sub">已完成 ${doneLessons}/${ORDER.length} 课 · 掌握度 ${masteryAvg}% · 今日闭环 ${loopDone}/${tasks.length} 项</p>
+        <div class="kicker">AURUM ACADEMY · ${esc(tr.name)}</div>
+        <h1>${greet()}，今天稳步精进一课</h1>
+        <p class="hero-sub">当前路线已完成 <b class="num purple-text">${doneInTrack}/${order.length}</b> 课（全库 ${doneAll}/${ORDER.length}）· 平均掌握度 <b class="num">${masteryAvg}%</b></p>
+        <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:10px">
+          ${nl ? `<button class="btn btn-primary" data-go="#/lesson/${nl}">${icon("book")} 开始下一课：${esc(LESSON[nl].title.split("：")[0])}</button>`
+               : `<button class="btn btn-primary" data-go="#/map">${icon("map")} 查看全部课程</button>`}
+          <button class="btn btn-ghost" data-go="#/dojo/calc">${icon("calc")} 财务计算台</button>
+          <button class="btn btn-ghost" data-go="#/playbook">${icon("compass")} 实战路由</button>
+        </div>
         <div class="quote-card">
-          <span class="qm">“</span>
-          <div><p>${qt}</p><cite>—— ${qa}</cite></div>
+          <p>“${esc(qt)}”</p>
+          <cite>—— ${esc(qa)}</cite>
         </div>
       </div>
+
       <div class="hero-side">
         <div class="glass today-ring">
-          ${ring(loopDone===tasks.length ? 100 : Math.round(loopDone/tasks.length*100), 128, "今日闭环", `${loopDone}/${tasks.length} 项`)}
-          <div class="row" style="gap:8px;margin-top:4px">
+          ${ring(loopPct, 126, "今日微闭环", `${loopDone}/${tasks.length} 项`)}
+          <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center">
             <span class="tag">${icon("flame")} 连续 ${S.streak.n} 天</span>
-            <span class="tag gray num">今日 ${S.xpToday}/30 XP</span>
+            <span class="tag gray num">今日 ${S.xpToday}/25 XP</span>
           </div>
+          <span class="tiny">每日满 25 XP 自动点亮连续打卡</span>
         </div>
       </div>
     </div>
 
     <div class="glass loop-card">
       <div class="loop-head">
-        <div class="card-title">${icon("refresh")} 今日学习闭环</div>
-        <span class="tiny">学 → 练 → 错 → 忆：完成四项即打卡</span>
+        <div class="card-title" style="margin:0">${icon("target")} 今日 15 分钟学习清单</div>
+        <span class="tiny">小步高频 · 每天只做这 3 件事，绝不贪多</span>
       </div>
-      ${tasks.map(t=>`
-      <div class="task-row ${t.done?"done":""}" data-go="${t.go}">
-        <div class="task-ic">${icon(t.done?"check":t.ic)}</div>
-        <div class="t"><b>${t.t}</b><span>${t.s}</span></div>
-        <span class="go">${t.done?"已完成":icon("chevR")}</span>
+      ${tasks.map(tk=>`
+      <div class="task-row ${tk.done?"done":""}" data-go="${tk.go}">
+        <div class="task-ic">${icon(tk.done?"check":tk.ic)}</div>
+        <div class="t"><b>${esc(tk.t)}</b><span>${esc(tk.s)}</span></div>
+        <span class="go">${tk.done?"已完成":`前往 ${icon("chevR")}`}</span>
       </div>`).join("")}
     </div>
 
-    <div class="glass loop-card" style="margin-top:14px">
-      <div class="between" style="align-items:center;gap:12px;flex-wrap:wrap">
-        <div class="row" style="gap:8px;align-items:center">
-          <span class="task-ic" style="width:34px;height:34px">${icon("map")}</span>
-          <div><b style="font-size:14px">实战路由</b><span class="tiny muted" style="display:block">遇事查这里：16 个真实场景反查知识与动作</span></div>
+    <div class="glass glass-pad" style="margin-top:18px">
+      <div class="between" style="flex-wrap:wrap;gap:8px">
+        <div class="card-title" style="margin:0">${icon("compass")} 怎么学最有效：三选一学习路线</div>
+        <span class="tiny">切换路线完全保留历史进度</span>
+      </div>
+      <div class="track-grid">${trackCards}</div>
+      <details class="deep-box" style="margin-top:14px">
+        <summary><span class="dtag">学习法</span>为什么这样重构？点击看「15 分钟四步防放弃法」</summary>
+        <div class="deep-body" style="padding-top:12px">
+          <p style="margin-top:0;color:var(--ink2);font-size:13px">旧版按教科书从宏观经济学讲起，新手还没理清应急金和风控就被 6 节宏观劝退。新版改为<b>「先保底与装刹车 → 再学基金配置落地 → 最后按需进阶宏观财报与技术」</b>，每课拆成四步：</p>
+          <div class="method-grid">
+            ${(window.STUDY_METHOD||[]).map(m=>`
+            <div class="method-step">
+              <span class="ms-no">STEP ${m.step}</span>
+              <b>${esc(m.title)}</b>
+              <p>${esc(m.desc)}</p>
+            </div>`).join("")}
+          </div>
         </div>
-        <button class="btn btn-ghost btn-sm" data-go="#/playbook">打开手册</button>
+      </details>
+    </div>
+
+    <div class="glass loop-card" style="margin-top:16px">
+      <div class="between" style="align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="row" style="gap:12px;align-items:center">
+          <span class="task-ic" style="width:38px;height:38px">${icon("compass")}</span>
+          <div>
+            <b style="font-size:14.5px;display:block">实战路由 · 遇事反查手册</b>
+            <span class="tiny" style="color:var(--ink2)">遇到「大跌恐慌 / 推荐高息理财 / 年终奖怎么放 / 提前还房贷」等 ${pbCount} 个真实场景，直接查动作顺序</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-go="#/playbook">打开手册 ${icon("chevR")}</button>
       </div>
     </div>
 
-    <div class="home-grid" style="margin-top:20px">
+    <div class="home-grid" style="margin-top:18px">
       <div class="glass glass-pad">
-        <div class="card-title">${icon("map")} 学习旅程</div>
-        <div class="mini-stages">${CURRICULUM.map(stageBadge).join("")}</div>
+        <div class="between" style="margin-bottom:10px">
+          <div class="card-title" style="margin:0">${icon("map")} 当前路线进度</div>
+          <a href="#/map" class="tiny" style="color:var(--purple);font-weight:500">全部课程 →</a>
+        </div>
+        <div class="mini-stages">${trackStages().map(stageBadge).join("")}</div>
       </div>
+
       <div class="glass glass-pad stack">
-        <div class="card-title">${icon("chart")} 学习总览</div>
-        <div class="stat-grid" style="grid-template-columns:1fr 1fr;gap:12px">
-          <div class="stat-cell" style="padding:12px"><b class="num">${S.xp}</b><span>总经验</span></div>
-          <div class="stat-cell" style="padding:12px"><b class="num">${doneLessons}<span style="font-size:15px;color:var(--ink3)">/${ORDER.length}</span></b><span>已完成课程</span></div>
-          <div class="stat-cell" style="padding:12px"><b class="num">${masteryAvg}%</b><span>平均掌握度</span></div>
-          <div class="stat-cell" style="padding:12px"><b class="num">${SRS.health()}<span style="font-size:15px;color:var(--ink3)">/100</span></b><span>记忆健康度</span></div>
+        <div class="card-title" style="margin:0">${icon("chart")} 能力仪表盘</div>
+        <div class="stat-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
+          <div class="calc-kpi"><b>${S.xp}</b><span>累计经验 XP</span></div>
+          <div class="calc-kpi"><b>${doneAll}<small style="font-size:13px;color:var(--ink3)">/${ORDER.length}</small></b><span>全库已完成</span></div>
+          <div class="calc-kpi gold"><b>${Object.keys(S.actions||{}).length}</b><span>已落地微行动</span></div>
+          <div class="calc-kpi"><b>${SRS.health()}<small style="font-size:13px;color:var(--ink3)">/100</small></b><span>记忆健康度</span></div>
         </div>
         <div>
-          <div class="between" style="margin-bottom:6px"><span class="tiny">等级：${lv.name}</span>
-          <span class="tiny num">${lv.nextAt?`${S.xp}/${lv.nextAt} XP`:"已满级"}</span></div>
+          <div class="between" style="margin-bottom:6px">
+            <span class="tiny">当前段位：<b style="color:var(--purple)">${lv.name}</b></span>
+            <span class="tiny num">${lv.nextAt?`${S.xp} / ${lv.nextAt} XP`:"已满级"}</span>
+          </div>
           <div class="bar"><i data-w="${Math.round(lv.pct*100)}"></i></div>
         </div>
-        <div class="row" style="flex-wrap:wrap;gap:10px">
-          <button class="btn btn-gold btn-sm" data-go="#/map">${icon("map")} 继续旅程</button>
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:auto">
+          <button class="btn btn-primary btn-sm" data-go="#/map">${icon("map")} 进入课程</button>
           <button class="btn btn-ghost btn-sm" data-go="#/practice/pattern">${icon("trend")} 实操训练</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/dojo">${icon("shield")} 纪律工坊</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/stats">${icon("chart")} 数据统计</button>
+          <button class="btn btn-ghost btn-sm" data-go="#/dojo/constitution">${icon("award")} 投资宪法</button>
+          <button class="btn btn-ghost btn-sm" data-go="#/stats">${icon("chart")} 数据同步</button>
         </div>
       </div>
     </div>
   </div>`;
-  $$(".task-row,.mini-stage,[data-go]", el).forEach(n=>n.addEventListener("click",()=>go(n.dataset.go)));
+
+  $$("[data-go]", el).forEach(n => n.addEventListener("click", () => go(n.dataset.go)));
+  $$("[data-track]", el).forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.track;
+    if(id === S.track) return;
+    setTrack(id);
+    toast(`已切换至「${TRACKS[id].name}」`, "gold");
+    App.route();
+  }));
   mountAnimations(el);
   return el;
 };

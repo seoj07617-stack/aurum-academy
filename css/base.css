@@ -1,223 +1,199 @@
-﻿/* ============================================================
+/* ============================================================
    知行金融学院 · Aurum Academy
-   base.css — 设计令牌 / 排版 / 背景 / 布局工具
+   base.css — Pure White × Royal Purple (#4C1D95) × Champagne Gold
+   Apple Liquid Glass 设计令牌 / Outfit + Noto Sans SC 轻量排版系统
    ============================================================ */
-/* 开源数据字体：JetBrains Mono（OFL 授权）— 仅拉丁与数字，swap 渐进加载 */
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jbm-400.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F}
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jbm-700.woff2") format("woff2");
   font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F}
+
 :root{
-  --fig-ink:#4A4438; --fig-ink2:#6B6350; --fig-ink3:#8C8470;
-  --bg:#F6F3EC;
-  --ink:#221F1A; --ink2:#6E6A5E; --ink3:#ABA592;
-  --body-ink:#3B372E;  /* 课程正文色：写死会导致夜间看不清，全局变量化 */
-  --gold:#A8842C; --gold2:#C9A227; --gold3:#E7D397;
-  --gold-grad:linear-gradient(135deg,#8C6D2F 0%,#C9A227 48%,#E5CE8A 100%);
-  --rose:#B45B52; --rose-soft:rgba(180,91,82,.10);
-  --up:#B94A40;  --down:#2A7A68;              /* 红涨绿跌（A股惯例） */
-  --glass:rgba(255,255,255,.58);
-  --glass2:rgba(255,255,255,.80);
-  --gbrd:rgba(255,255,255,.75);
-  --gbrd2:rgba(184,150,62,.28);
-  --sh:0 10px 40px rgba(90,74,34,.10),0 2px 8px rgba(90,74,34,.05);
-  --sh2:0 20px 64px rgba(90,74,34,.17);
-  --r:22px; --r2:16px; --r3:12px;
-  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",STSong,"SimSun",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
-  --num:"JetBrains Mono","SF Pro Display","Helvetica Neue",Consolas,Arial,sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --nav-h:64px;
-  --coin-single:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23A8842C' stroke-opacity='.75'%3E%3Ccircle cx='32' cy='32' r='28' stroke-width='3'/%3E%3Crect x='25' y='25' width='14' height='14' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E");
-  --coin-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='13' viewBox='0 0 22 13'%3E%3Cg fill='none' stroke='%23A8842C' stroke-opacity='.6' stroke-width='1.1'%3E%3Ccircle cx='6' cy='6.5' r='5.2'/%3E%3Crect x='4.5' y='5' width='3' height='3' stroke-width='.9'/%3E%3Ccircle cx='17' cy='6.5' r='5.2'/%3E%3Crect x='15.5' y='5' width='3' height='3' stroke-width='.9'/%3E%3C/g%3E%3C/svg%3E");
+  /* 色彩系统：纯白底 × 纯皇家紫主色 × 香槟金点缀（无暗黑/无刺眼红绿） */
+  --bg: #FFFFFF;
+  --bg-subtle: #F7F6FB;
+  --surface: rgba(255,255,255,.78);
+  --surface-strong: rgba(255,255,255,.94);
+  --glass: rgba(255,255,255,.76);
+  --glass2: rgba(255,255,255,.92);
+
+  --ink: #14121B;
+  --ink2: #524E63;
+  --ink3: #89849B;
+  --body-ink: #2A2736;
+
+  --purple: #4C1D95;
+  --purple-deep: #3B1578;
+  --purple-mid: #6D28D9;
+  --purple-soft: rgba(76,29,149,.07);
+  --purple-soft2: rgba(76,29,149,.13);
+  --purple-line: rgba(76,29,149,.14);
+
+  --gold: #A9863D;
+  --gold2: #C4A259;
+  --gold3: #E6D3A3;
+  --gold-soft: rgba(181,144,68,.10);
+  --gold-line: rgba(181,144,68,.26);
+  --gold-grad: linear-gradient(135deg,#9A762F 0%,#C4A259 100%);
+
+  /* 语义色：克制高级，摒弃高饱和红绿 */
+  --ok: #4C1D95;
+  --ok-soft: rgba(76,29,149,.08);
+  --ok-line: rgba(76,29,149,.24);
+  --warn: #9A6024;
+  --warn-soft: rgba(154,96,36,.09);
+  --warn-line: rgba(154,96,36,.26);
+
+  /* 兼容旧脚本变量引用 */
+  --rose: #9A6024;
+  --rose-soft: rgba(154,96,36,.09);
+  --up: #B59044;
+  --down: #4C1D95;
+  --fig-ink: #2A2736;
+  --fig-ink2: #524E63;
+  --fig-ink3: #89849B;
+
+  --gbrd: rgba(76,29,149,.09);
+  --gbrd2: rgba(76,29,149,.20);
+  --sh: 0 8px 30px rgba(32,16,66,.055), 0 1px 3px rgba(32,16,66,.04);
+  --sh2: 0 18px 46px rgba(32,16,66,.095), 0 4px 12px rgba(32,16,66,.05);
+  --r: 20px; --r2: 14px; --r3: 10px;
+
+  /* 字体系统：Outfit 英文/数字 + Noto Sans SC / PingFang SC 中文（字重克制在 400–600） */
+  --display: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  --sans: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","Microsoft YaHei UI",sans-serif;
+  --num: "Outfit","JetBrains Mono",-apple-system,sans-serif;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+  --nav-h: 60px;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#FFFFFF}
 body{
-  font-family:var(--sans);background:var(--bg);color:var(--ink);
-  font-size:15.5px;line-height:1.78;letter-spacing:.012em;
-  -webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;
+  font-family:var(--sans);
+  background:linear-gradient(180deg,#FAF9FD 0%,#FFFFFF 32%,#FFFFFF 100%);
+  color:var(--ink);
+  font-size:15px;
+  font-weight:400;
+  line-height:1.76;
+  letter-spacing:.008em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
 }
-::selection{background:rgba(201,162,39,.30)}
+::selection{background:rgba(76,29,149,.14);color:var(--purple)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
-/* 去掉移动端点按时的灰色/蓝色小方框 */
-a,button,.opt,.chk,.task-row,.lesson-row,.mini-stage,.stage-node,.q-dot,summary{
+a,button,.opt,.prac-opt,.chk,.task-row,.lesson-row,.mini-stage,.stage-node,.q-dot,summary{
   -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-a:focus-visible,button:focus-visible{outline:2px solid rgba(201,162,39,.55);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid rgba(76,29,149,.45);outline-offset:2px}
 a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:rgba(140,109,47,.22);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(76,29,149,.16);border-radius:8px;border:2px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- 背景光晕（磨砂玻璃的底色来源） ---------- */
+/* ---------- 极简通透氛围光（为 Liquid Glass 提供柔和景深，不杂乱） ---------- */
 .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px)}
-.orb-a{width:58vmax;height:58vmax;left:-20vmax;top:-24vmax;opacity:.55;
-  background:radial-gradient(circle,rgba(216,186,110,.55),rgba(216,186,110,0) 66%);
-  animation:driftA 72s var(--ease) infinite alternate}
-.orb-b{width:50vmax;height:50vmax;right:-18vmax;top:8vmax;opacity:.34;
-  background:radial-gradient(circle,rgba(84,110,140,.55),rgba(84,110,140,0) 66%);
-  animation:driftB 84s var(--ease) infinite alternate}
-.orb-c{width:46vmax;height:46vmax;left:22vmax;bottom:-24vmax;opacity:.30;
-  background:radial-gradient(circle,rgba(196,148,130,.55),rgba(196,148,130,0) 66%);
-  animation:driftC 90s var(--ease) infinite alternate}
-.orb-d{width:30vmax;height:30vmax;right:12vmax;bottom:-10vmax;opacity:.26;
-  background:radial-gradient(circle,rgba(42,122,104,.5),rgba(42,122,104,0) 66%);
-  animation:driftB 96s var(--ease) infinite alternate-reverse}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.38 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.orb-a{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;opacity:.24;
+  background:radial-gradient(circle,rgba(76,29,149,.24),rgba(76,29,149,0) 68%)}
+.orb-b{width:40vmax;height:40vmax;right:-14vmax;top:6vmax;opacity:.26;
+  background:radial-gradient(circle,rgba(196,162,89,.26),rgba(196,162,89,0) 68%)}
+.orb-c{width:38vmax;height:38vmax;left:30vmax;bottom:-22vmax;opacity:.16;
+  background:radial-gradient(circle,rgba(109,40,217,.18),rgba(109,40,217,0) 68%)}
 
-/* ---------- 连钱纹（铜钱锦）图案：卡片右上角水印用 ---------- */
-/* 开源数据字体：JetBrains Mono（OFL 授权）— 仅拉丁与数字，swap 渐进加载 */
-@font-face{font-family:"JetBrains Mono";src:url("../fonts/jbm-400.woff2") format("woff2");
-  font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F}
-@font-face{font-family:"JetBrains Mono";src:url("../fonts/jbm-700.woff2") format("woff2");
-  font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F}
-:root{
-  --fig-ink:#4A4438; --fig-ink2:#6B6350; --fig-ink3:#8C8470;
-  --coin-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='96' viewBox='0 0 112 96'%3E%3Cg fill='none' stroke='%23A8842C' stroke-opacity='.62' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Crect x='11.75' y='11.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='44' cy='16' r='16'/%3E%3Crect x='39.75' y='11.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='72' cy='16' r='16'/%3E%3Crect x='67.75' y='11.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='100' cy='16' r='16'/%3E%3Crect x='95.75' y='11.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='2' cy='40' r='16'/%3E%3Crect x='-2.25' y='35.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='40' r='16'/%3E%3Crect x='25.75' y='35.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='58' cy='40' r='16'/%3E%3Crect x='53.75' y='35.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='86' cy='40' r='16'/%3E%3Crect x='81.75' y='35.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='16' cy='64' r='16'/%3E%3Crect x='11.75' y='59.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='44' cy='64' r='16'/%3E%3Crect x='39.75' y='59.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='72' cy='64' r='16'/%3E%3Crect x='67.75' y='59.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3Ccircle cx='100' cy='64' r='16'/%3E%3Crect x='95.75' y='59.75' width='8.5' height='8.5' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
+/* ---------- 排版体系 ---------- */
+h1,h2,h3,.serif{
+  font-family:var(--display);
+  font-weight:600;
+  letter-spacing:-.015em;
+  line-height:1.3;
+  color:var(--ink);
 }
-
-/* ---------- 排版 ---------- */
-h1,h2,h3,.serif{font-family:var(--serif);font-weight:600;letter-spacing:.02em;line-height:1.32}
+b,strong{font-weight:600}
 .kicker{
-  font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;
+  font-family:var(--display);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
 }
-.kicker::before{content:"";width:26px;height:1px;background:var(--gold-grad)}
-.muted{color:var(--ink2)} .faint{color:var(--ink3)}
-.num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:0}
-.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.up{color:var(--up)} .down{color:var(--down)}
-.small{font-size:12.5px} .tiny{font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+.kicker::before{content:"";width:18px;height:1.5px;border-radius:2px;background:var(--gold2)}
+.muted{color:var(--ink2)}
+.faint{color:var(--ink3)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gold-text{color:var(--gold);font-weight:600}
+.purple-text{color:var(--purple);font-weight:600}
+.up{color:var(--gold)}
+.down{color:var(--purple)}
+.small{font-size:13px}
+.tiny{font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
 
-/* ---------- 布局 ---------- */
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 26px);padding-bottom:calc(90px + env(safe-area-inset-bottom));min-height:70vh}
+/* ---------- 布局工具 ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+main{
+  padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 26px);
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  min-height:74vh;
+}
 .grid{display:grid;gap:18px}
-.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
 .row{display:flex;align-items:center;gap:10px}
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .stack{display:flex;flex-direction:column;gap:14px}
-.divider{border:none;height:16px;margin:10px 0;position:relative;
-  background:linear-gradient(90deg,transparent,rgba(140,109,47,.26),transparent) center/100% 1px no-repeat}
-/* 轴头钱纹分隔（古籍版式花头） */
-.divider::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;
-  transform:translate(-50%,-50%);background:var(--coin-single) center/contain no-repeat;opacity:.85}
+.divider{
+  border:none;height:1px;margin:18px 0;
+  background:linear-gradient(90deg,transparent,rgba(76,29,149,.12),transparent);
+}
+
+/* ---------- 页脚（低调 XJ 印记） ---------- */
 .footer-note{
-  max-width:1160px;margin:30px auto 0;padding:22px 24px 8px;text-align:center;
-  color:var(--ink3);font-size:12px;letter-spacing:.06em;line-height:1.9;
+  max-width:1120px;margin:34px auto 0;padding:24px 24px 18px;text-align:center;
+  color:var(--ink3);font-size:12px;letter-spacing:.03em;line-height:1.85;
+  border-top:1px solid rgba(76,29,149,.07);
 }
-.foot-coin{width:26px;height:26px;margin:0 auto 10px;opacity:.72}
-.foot-coin svg{width:100%;height:100%;display:block}
-.foot-motto{font-family:var(--serif);font-size:12.5px;letter-spacing:.42em;
-  color:var(--gold);margin-bottom:8px;padding-left:.42em}
+.foot-mark{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;
+  font-family:var(--display);font-size:12px;font-weight:500;letter-spacing:.22em;
+  color:var(--purple);
+}
+.foot-mark span.sep{width:14px;height:1px;background:var(--gold2);display:inline-block}
+.foot-mark .xj{color:var(--gold);font-weight:600;letter-spacing:.18em}
 
-/* ---------- 夜读模式（黑金） ---------- */
-html[data-theme="dark"]{
-  --fig-ink:#EAE2CC; --fig-ink2:#C9BFA6; --fig-ink3:#9A9280;
-  --bg:#171511; --ink:#EAE2CC; --ink2:#A79D82; --ink3:#6F6850;
-  --gold-soft:rgba(201,162,39,.16);
-  --body-ink:#D8CFB6;
-  --glass:rgba(34,30,22,.58); --glass2:rgba(26,23,16,.85);
-  --gbrd:rgba(255,255,255,.09); --gbrd2:rgba(201,162,39,.30);
-  --sh:0 10px 40px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35);
-  --sh2:0 20px 64px rgba(0,0,0,.65);
-}
-html[data-theme="dark"] body{background:#171511}
-html[data-theme="dark"] .orb{opacity:.2}
-html[data-theme="dark"] .grain{opacity:.3}
-html[data-theme="dark"] .topnav{background:rgba(24,21,16,.74);border-bottom-color:rgba(255,255,255,.07)}
-html[data-theme="dark"] .botnav{background:rgba(24,21,16,.8);border-top-color:rgba(255,255,255,.07)}
-html[data-theme="dark"] .glass{box-shadow:var(--sh),inset 0 0 0 1px rgba(201,162,39,.14)}
-html[data-theme="dark"] .glass::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
-html[data-theme="dark"] circle.ring-track{stroke:rgba(255,255,255,.12)}
-html[data-theme="dark"] .bar{background:rgba(255,255,255,.1)}
-html[data-theme="dark"] .heat i{background:rgba(255,255,255,.07)}
-html[data-theme="dark"] .opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] .opt:hover{background:rgba(255,255,255,.1);border-color:var(--gbrd2)}
-html[data-theme="dark"] .opt .key{background:rgba(255,255,255,.1)}
-html[data-theme="dark"] .q-why{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] .chk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .chk:hover{background:rgba(255,255,255,.09)}
-html[data-theme="dark"] .quote-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .task-row:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .mini-stage:hover{background:rgba(255,255,255,.05)}
-html[data-theme="dark"] .lesson-row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .lesson-row:hover{background:rgba(255,255,255,.09);border-color:var(--gbrd2)}
-html[data-theme="dark"] .pn-nav a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .seg{background:rgba(0,0,0,.3)}
-html[data-theme="dark"] .seg button.on{background:rgba(255,255,255,.92);color:#1D1C1A}
-html[data-theme="dark"] .inp{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--ink)}
-html[data-theme="dark"] .inp:focus{background:rgba(255,255,255,.1);border-color:var(--gold2)}
-html[data-theme="dark"] .wrong-item,html[data-theme="dark"] .jr-item{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .plan-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .plan-card .logic{background:rgba(255,255,255,.05)}
-html[data-theme="dark"] .rc{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .face.front,html[data-theme="dark"] .face.back{background:var(--glass2)}
-html[data-theme="dark"] .pt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .term-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
-/* 暗色补漏：按钮 / 胶囊 / 标签 / 圆点 / 封印环 */
-html[data-theme="dark"] .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);color:var(--ink)}
-html[data-theme="dark"] .btn-ghost:hover{background:rgba(255,255,255,.13)}
-html[data-theme="dark"] .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);color:var(--ink2)}
-html[data-theme="dark"] .streak-chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}
-html[data-theme="dark"] .tag.gray{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13);color:var(--ink2)}
-html[data-theme="dark"] .q-dot{background:rgba(255,255,255,.16)}
-html[data-theme="dark"] .stage-node.locked .stage-num{background:rgba(255,255,255,.1)}
-html[data-theme="dark"] .stage-node.locked .stage-num .lockov{background:rgba(23,21,16,.72)}
-html[data-theme="dark"] .gbtn.g-forgot{background:rgba(180,91,82,.18)}
-html[data-theme="dark"] .gbtn.g-fuzzy{background:rgba(201,162,39,.14)}
-html[data-theme="dark"] .gbtn.g-know{background:rgba(42,122,104,.18)}
-html[data-theme="dark"] .heat i.hblank{visibility:hidden}
-html[data-theme="dark"] .v-motto .seal{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.4)}
 #app{outline:none}
-.view{animation:viewIn .5s var(--ease) both}
-.st>*{animation:riseIn .55s var(--ease) both}
-.st>*:nth-child(1){animation-delay:.03s}.st>*:nth-child(2){animation-delay:.09s}
-.st>*:nth-child(3){animation-delay:.15s}.st>*:nth-child(4){animation-delay:.21s}
-.st>*:nth-child(5){animation-delay:.27s}.st>*:nth-child(6){animation-delay:.33s}
-.st>*:nth-child(7){animation-delay:.39s}.st>*:nth-child(8){animation-delay:.45s}
+.view{animation:viewIn .32s var(--ease) both}
+.st>*{animation:riseIn .4s var(--ease) both}
+.st>*:nth-child(1){animation-delay:.02s}
+.st>*:nth-child(2){animation-delay:.06s}
+.st>*:nth-child(3){animation-delay:.10s}
+.st>*:nth-child(4){animation-delay:.14s}
+.st>*:nth-child(5){animation-delay:.18s}
+.st>*:nth-child(6){animation-delay:.22s}
 
-/* ---------- 响应式：平板保留栅格层次，手机降单列 + 安全区 ---------- */
+body.lock,body.drawer-open{overflow:hidden;touch-action:none}
+
 @media (max-width:900px) and (min-width:641px){
   .g3{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
   .g2,.g3{grid-template-columns:1fr}
   .wrap{padding:0 16px}
-  body{font-size:15px}
-  .footer-note{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  body{font-size:14.5px}
+  main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 18px);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .footer-note{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-/* ---------- 钱纹流光（宝光巡游） ----------
-   三团金色柔光缓慢漂移+亮度呼吸，扫过钱纹暗纹时若有若无；夜间整体减半，克制不抢镜 */
-.coin-sheen{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:1}
-html[data-theme="dark"] .coin-sheen{opacity:.55}
-.coin-sheen i{position:absolute;border-radius:50%;mix-blend-mode:soft-light}
-.coin-sheen .sh-a{width:44vmax;height:44vmax;left:6%;top:10%;background:radial-gradient(circle,rgba(214,176,92,.17),transparent 62%);animation:sheenDriftA 28s ease-in-out infinite alternate,sheenPulse 11s ease-in-out infinite alternate}
-.coin-sheen .sh-b{width:52vmax;height:52vmax;right:4%;bottom:6%;background:radial-gradient(circle,rgba(214,176,92,.13),transparent 62%);animation:sheenDriftB 36s ease-in-out infinite alternate,sheenPulse 14s ease-in-out infinite alternate-reverse}
-.coin-sheen .sh-c{width:30vmax;height:30vmax;left:44%;top:52%;background:radial-gradient(circle,rgba(214,176,92,.11),transparent 60%);animation:sheenDriftC 23s ease-in-out infinite alternate,sheenPulse 9s ease-in-out infinite alternate}
-/* ---------- 全局滚动锁（抽屉/弹层打开时页面固定） ---------- */
-body.lock{overflow:hidden;touch-action:none}
-
-@media (prefers-reduced-motion:reduce){.coin-sheen i{animation:none}}
-
-/* ---------- 移动端修复 ----------
-   1) 巨型柔光在窄屏上会糊满上半屏——手机端收敛为单团小光
-   2) 锁定橡皮筋回弹与双向滚动溢出（页面固定） */
-@media (max-width:760px){
-  html,body{overscroll-behavior:none}
-  .coin-sheen i{width:34vmax;height:34vmax}
-  .coin-sheen .sh-a{left:-12%;top:-6%;animation:none;opacity:.6}
-  .coin-sheen .sh-b{right:-14%;bottom:4%;animation:none;opacity:.5}
-  .coin-sheen .sh-c{display:none}
-  .orb{filter:blur(46px)}
-  .orb-a,.orb-b{opacity:.38}
-  body.lock,html.lock{overflow:hidden;height:100%;touch-action:none}
 }
