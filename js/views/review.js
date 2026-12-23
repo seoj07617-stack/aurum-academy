@@ -14,14 +14,15 @@ VIEWS.review = function(){
 
   function renderEmpty(){
     el.innerHTML = `
-    <div class="wrap rev-wrap st">
+    <div class="wrap st">${hubTabs("train", "review")}</div>
+    <div class="wrap rev-wrap">
       <div class="glass glass-pad" style="padding:44px 28px">
         ${icon("brain","empty")}
         <h2 style="margin:6px 0">记忆队列已清空</h2>
         <p class="muted small" style="max-width:46ch;margin:0 auto">完成任意课程核心检验后，该课要点卡与逆向误区卡会自动进入遗忘曲线调度；系统会在你即将遗忘前提醒你回想。</p>
         <div class="row" style="justify-content:center;margin-top:20px;flex-wrap:wrap">
           <button class="btn btn-primary" data-go="#/map">${icon("map")} 去学一节新课</button>
-          <button class="btn btn-ghost" data-go="#/daily">${icon("target")} 做每日一卷</button>
+          <button class="btn btn-ghost" data-go="#/practice/pattern">${icon("trend")} 做实操训练</button>
         </div>
       </div>
     </div>`;
@@ -36,6 +37,7 @@ VIEWS.review = function(){
     const st = S.srs[id];
     const kindTag = c.kind==="point"?"要点主动回忆":c.kind==="trap"?"逆向辨析":"错题回溯";
     el.innerHTML = `
+    <div class="wrap">${hubTabs("train", "review")}</div>
     <div class="wrap rev-wrap">
       <div class="rev-meta">
         <span class="tag done">${icon("zap")} ${mode==="due"?"到期复习":"自主巩固"}</span>
@@ -94,7 +96,8 @@ VIEWS.review = function(){
     const tot = graded[0]+graded[3]+graded[5];
     if(tot) award(10, "完成主动回忆复习");
     el.innerHTML = `
-    <div class="wrap rev-wrap st">
+    <div class="wrap st">${hubTabs("train", "review")}</div>
+    <div class="wrap rev-wrap">
       <div class="glass glass-pad" style="padding:38px 28px">
         <div class="kicker" style="justify-content:center">复习完成</div>
         <h2 style="margin:10px 0 16px">${tot} 张记忆卡已巩固</h2>

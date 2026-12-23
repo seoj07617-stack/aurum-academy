@@ -39,13 +39,9 @@
     <div class="navlinks">
       <a href="#/home" data-nav="home">首页</a>
       <a href="#/map" data-nav="map">课程体系</a>
-      <a href="#/cases" data-nav="cases">案例馆</a>
-      <a href="#/review" data-nav="review">复习 <span class="nav-due" data-due-badge style="display:none"></span></a>
-      <a href="#/practice/pattern" data-nav="practice">实操</a>
+      <a href="#/cases" data-nav="library">知识库</a>
+      <a href="#/review" data-nav="train">练测复习 <span class="nav-due" data-due-badge style="display:none"></span></a>
       <a href="#/dojo/calc" data-nav="dojo">工具台</a>
-      <a href="#/playbook" data-nav="playbook">路由</a>
-      <a href="#/glossary" data-nav="glossary">词典</a>
-      <a href="#/stats" data-nav="stats">数据</a>
     </div>
     <div class="nav-right">
       <button class="nav-search-btn" id="cmdBtn" type="button" aria-label="全局搜索" title="全局快捷检索（Ctrl+K / ⌘K）">
@@ -53,11 +49,11 @@
         <span class="sr-txt">搜全站</span>
         <kbd>⌘K</kbd>
       </button>
-      <div class="client-pill" title="连续打卡与当前研究员段位">
+      <a class="client-pill" href="#/stats" data-nav="stats" title="点击查看学习数据与云端同步">
         <span class="streak-chip"><span class="fl"></span><span id="streakN">0</span> 天</span>
         <span class="cp-dot" aria-hidden="true"></span>
         <span class="lv-chip" id="lvChip">见习研究员</span>
-      </div>
+      </a>
       <button class="nav-menu-btn" id="menuBtn" aria-label="更多功能" title="更多功能"></button>
     </div>
   </div>
@@ -70,12 +66,18 @@
     <button class="m-drawer-close" id="drawerClose" aria-label="关闭"></button>
   </div>
   <div class="m-drawer-links">
-    <a href="#/dojo/roadmap" data-nav="dojo"><span class="icn" data-ic="check"></span>职场人 30 天落地清单</a>
+    <div class="m-drawer-sec">知识库</div>
     <a href="#/cases" data-nav="cases"><span class="icn" data-ic="globe"></span>金融史案例馆（12 场复盘）</a>
+    <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由（32 场景反查）</a>
+    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（158 词详解）</a>
+    <div class="m-drawer-sec">练测复习</div>
+    <a href="#/review" data-nav="review"><span class="icn" data-ic="zap"></span>间隔记忆复习</a>
+    <a href="#/practice/pattern" data-nav="practice"><span class="icn" data-ic="trend"></span>实操训练（看盘/财报）</a>
     <a href="#/daily" data-nav="daily"><span class="icn" data-ic="target"></span>每日一卷（5 题混测）</a>
     <a href="#/wrong" data-nav="wrong"><span class="icn" data-ic="book"></span>错题本与薄弱诊断</a>
-    <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由 · 32 个场景反查</a>
-    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（158 词详解）</a>
+    <div class="m-drawer-sec">工具与数据</div>
+    <a href="#/dojo/calc/payday" data-nav="dojo"><span class="icn" data-ic="calc"></span>7 大财务测算工具</a>
+    <a href="#/dojo/roadmap" data-nav="dojo"><span class="icn" data-ic="check"></span>30 天发薪日落地清单</a>
     <a href="#/stats" data-nav="stats"><span class="icn" data-ic="chart"></span>学习数据与云端同步</a>
   </div>
   <div class="m-drawer-foot">
@@ -87,9 +89,9 @@
 <nav class="botnav" aria-label="移动端主导航">
   <a href="#/home" data-nav="home"><span class="icn" data-ic="home"></span>首页</a>
   <a href="#/map" data-nav="map"><span class="icn" data-ic="map"></span>课程</a>
-  <a href="#/cases" data-nav="cases"><span class="icn" data-ic="globe"></span>案例</a>
-  <a href="#/practice/pattern" data-nav="practice"><span class="icn" data-ic="trend"></span>实操</a>
-  <a href="#/dojo/calc" data-nav="dojo"><span class="icn" data-ic="shield"></span>工具</a>
+  <a href="#/cases" data-nav="library"><span class="icn" data-ic="globe"></span>知识库</a>
+  <a href="#/review" data-nav="train"><span class="icn" data-ic="trend"></span>练测</a>
+  <a href="#/dojo/calc" data-nav="dojo"><span class="icn" data-ic="calc"></span>工具</a>
 </nav>
 
 <main id="app" tabindex="-1"></main>

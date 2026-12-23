@@ -69,12 +69,10 @@ VIEWS.home = function(){
 
   const rmDone = Object.keys(S.roadmap || {}).length;
   const pillars = [
-    { ic:"map",     t:"课程体系",   s:"四篇章系统阶梯",   stat:`${CURRICULUM.length} 阶 · ${ORDER.length} 课`, go:"#/map", accent:true },
-    { ic:"calc",    t:"财务计算台", s:"发薪分账·个税·压力测", stat:"7 大交互模型", go:"#/dojo/calc" },
-    { ic:"check",   t:"30 天落地",  s:"职场人执行清单",   stat:`已完成 ${rmDone}/12 项`, go:"#/dojo/roadmap" },
-    { ic:"globe",   t:"金融史案例馆", s:"危机与泡沫复盘",   stat:`${caseCount} 场深度档案`, go:"#/cases" },
-    { ic:"compass", t:"实战路由",   s:"遇事反查动作单",   stat:`${pbCount} 个真实场景`, go:"#/playbook" },
-    { ic:"search",  t:"金融词典",   s:"定义·案例·误区",   stat:`${termCount} 条核心词`, go:"#/glossary" }
+    { ic:"map",   t:"课程体系",   s:"四篇章系统阶梯 · 路线切换", stat:`${CURRICULUM.length} 阶 · ${ORDER.length} 课`, go:"#/map", accent:true },
+    { ic:"calc",  t:"财务工具台", s:"7 大计算器 · 30 天落地与纪律", stat:`12 项 · 已落 ${rmDone}/12`, go:"#/dojo/calc/payday" },
+    { ic:"globe", t:"知识库",     s:"金融史案例 · 实战路由 · 词典", stat:`${caseCount} 案例 · ${pbCount} 场景`, go:"#/cases" },
+    { ic:"trend", t:"练测复习",   s:"间隔卡片 · 实操看盘 · 错题本", stat: due ? `${due} 张待复习` : `${termCount} 条核心点`, go:"#/review" }
   ];
 
   const trackCards = Object.values(window.TRACKS || {}).map(tk => {
@@ -100,8 +98,7 @@ VIEWS.home = function(){
         <div class="row" style="margin-top:18px;flex-wrap:wrap;gap:10px">
           ${nl ? `<button class="btn btn-gold" data-go="#/lesson/${nl}">${icon("book")} 开始下一课：${esc(LESSON[nl].title.split("：")[0])}</button>`
                : `<button class="btn btn-gold" data-go="#/map">${icon("map")} 查看全部课程</button>`}
-          <button class="btn btn-primary" data-go="#/dojo/calc">${icon("calc")} 7 大计算台</button>
-          <button class="btn btn-ghost" data-go="#/dojo/roadmap">${icon("target")} 30 天职场落地</button>
+          <button class="btn btn-primary" data-go="#/dojo/calc/payday">${icon("calc")} 打开财务工具台</button>
         </div>
         <div class="quote-card">
           <p>${esc(qt)}</p>
@@ -121,7 +118,20 @@ VIEWS.home = function(){
       </div>
     </div>
 
-    <div class="pillar-grid" aria-label="学院六大核心模块">
+    <div class="glass loop-card" style="margin-bottom:18px">
+      <div class="loop-head">
+        <div class="card-title" style="margin:0">${icon("target")} 今日 15 分钟行动单</div>
+        <span class="tiny">小步高频 · 每天只做这 3 件事，绝不贪多</span>
+      </div>
+      ${tasks.map(tk=>`
+      <div class="task-row ${tk.done?"done":""}" data-go="${tk.go}">
+        <div class="task-ic">${icon(tk.done?"check":tk.ic)}</div>
+        <div class="t"><b>${esc(tk.t)}</b><span>${esc(tk.s)}</span></div>
+        <span class="go">${tk.done?"已完成":`前往 ${icon("chevR")}`}</span>
+      </div>`).join("")}
+    </div>
+
+    <div class="pillar-grid" aria-label="学院四大核心模块">
       ${pillars.map((p, idx) => `
       <button class="pillar-card ${p.accent?"accent":""}" data-go="${p.go}">
         <div class="pc-head">
@@ -137,29 +147,16 @@ VIEWS.home = function(){
       </button>`).join("")}
     </div>
 
-    <div class="glass loop-card">
-      <div class="loop-head">
-        <div class="card-title" style="margin:0">${icon("target")} 今日 15 分钟学习清单</div>
-        <span class="tiny">小步高频 · 每天只做这 3 件事，绝不贪多</span>
-      </div>
-      ${tasks.map(tk=>`
-      <div class="task-row ${tk.done?"done":""}" data-go="${tk.go}">
-        <div class="task-ic">${icon(tk.done?"check":tk.ic)}</div>
-        <div class="t"><b>${esc(tk.t)}</b><span>${esc(tk.s)}</span></div>
-        <span class="go">${tk.done?"已完成":`前往 ${icon("chevR")}`}</span>
-      </div>`).join("")}
-    </div>
-
     <div class="glass glass-pad" style="margin-top:18px">
       <div class="between" style="flex-wrap:wrap;gap:8px">
-        <div class="card-title" style="margin:0">${icon("compass")} 怎么学最有效：三选一学习路线</div>
+        <div class="card-title" style="margin:0">${icon("compass")} 学习路线（三选一）</div>
         <span class="tiny">切换路线完全保留历史进度</span>
       </div>
       <div class="track-grid">${trackCards}</div>
       <details class="deep-box" style="margin-top:14px">
-        <summary><span class="dtag">学习法</span>为什么这样重构？点击看「15 分钟四步防放弃法」</summary>
+        <summary><span class="dtag">学习法</span>为什么这样设计？点击查看「15 分钟四步防放弃法」</summary>
         <div class="deep-body" style="padding-top:12px">
-          <p style="margin-top:0;color:var(--ink2);font-size:13px">旧版按教科书从宏观经济学讲起，新手还没理清应急金和风控就被 6 节宏观劝退。新版改为<b>「先保底、税务与防骗 → 再学宽基配置、稳健增强与红利实战 → 最后进阶全球视野、历史危机、财报估值与技术纪律」</b>，每课拆成四步：</p>
+          <p style="margin-top:0;color:var(--ink2);font-size:13px">传统教材上来就讲宏观，新手还没理清应急金和风控就被劝退。这里改为<b>「先保底、税务与防骗 → 再学宽基配置、稳健增强与红利实战 → 最后进阶全球视野、历史危机、财报估值与技术纪律」</b>，每课拆成四步：</p>
           <div class="method-grid">
             ${(window.STUDY_METHOD||[]).map(m=>`
             <div class="method-step">
@@ -172,22 +169,6 @@ VIEWS.home = function(){
       </details>
     </div>
 
-    <div class="glass loop-card" style="margin-top:16px">
-      <div class="between" style="align-items:center;gap:12px;flex-wrap:wrap">
-        <div class="row" style="gap:12px;align-items:center">
-          <span class="task-ic" style="width:38px;height:38px">${icon("globe")}</span>
-          <div>
-            <b style="font-size:14.5px;display:block">金融史案例馆 × 实战路由双库联动</b>
-            <span class="tiny" style="color:var(--ink2)">${caseCount} 场百年危机与暴雷复盘 + ${pbCount} 个遇事反查动作场景，读懂历史周期，遇事不再拍脑袋</span>
-          </div>
-        </div>
-        <div class="row" style="gap:8px;flex-wrap:wrap">
-          <button class="btn btn-gold btn-sm" data-go="#/cases">进入案例馆 ${icon("chevR")}</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/playbook">实战路由 ${icon("chevR")}</button>
-        </div>
-      </div>
-    </div>
-
     <div class="home-grid" style="margin-top:18px">
       <div class="glass glass-pad">
         <div class="between" style="margin-bottom:10px">
@@ -198,25 +179,22 @@ VIEWS.home = function(){
       </div>
 
       <div class="glass glass-pad stack">
-        <div class="card-title" style="margin:0">${icon("chart")} 能力仪表盘</div>
+        <div class="between">
+          <div class="card-title" style="margin:0">${icon("chart")} 能力仪表盘</div>
+          <a href="#/stats" class="tiny" style="color:var(--gold-deep);font-weight:600">数据与同步 →</a>
+        </div>
         <div class="stat-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
           <div class="calc-kpi gold"><b>${S.xp}</b><span>累计经验 XP</span></div>
           <div class="calc-kpi"><b>${doneAll}<small style="font-size:13px;color:var(--ink3)">/${ORDER.length}</small></b><span>全库已完成</span></div>
           <div class="calc-kpi gold"><b>${Object.keys(S.actions||{}).length}</b><span>已落地微行动</span></div>
           <div class="calc-kpi"><b>${SRS.health()}<small style="font-size:13px;color:var(--ink3)">/100</small></b><span>记忆健康度</span></div>
         </div>
-        <div>
+        <div style="margin-top:auto">
           <div class="between" style="margin-bottom:6px">
-            <span class="tiny">当前段位：<b style="color:var(--purple)">${lv.name}</b></span>
+            <span class="tiny">当前段位：<b style="color:var(--obsidian)">${lv.name}</b></span>
             <span class="tiny num">${lv.nextAt?`${S.xp} / ${lv.nextAt} XP`:"已满级"}</span>
           </div>
           <div class="bar"><i data-w="${Math.round(lv.pct*100)}"></i></div>
-        </div>
-        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:auto">
-          <button class="btn btn-primary btn-sm" data-go="#/map">${icon("map")} 进入课程</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/practice/pattern">${icon("trend")} 实操训练</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/dojo/constitution">${icon("award")} 投资宪法</button>
-          <button class="btn btn-ghost btn-sm" data-go="#/stats">${icon("chart")} 数据同步</button>
         </div>
       </div>
     </div>

@@ -72,8 +72,8 @@
 .med-stats b small{font-size:11px;color:rgba(232,204,132,.75);font-weight:400}
 .med-stats span{display:block;font-size:10.5px;color:rgba(250,246,238,.54);letter-spacing:.08em;margin-top:2px}
 
-/* 学院六大高定索引卡片（编号 01-06 + 底部细线箭头） */
-.pillar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+/* 学院四大高定索引卡片（编号 01-04 + 底部细线箭头，与顶栏 1:1 对应） */
+.pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .pillar-card{
   display:flex;flex-direction:column;align-items:stretch;gap:6px;
   padding:15px 15px 12px;border-radius:15px;text-align:left;cursor:pointer;
@@ -935,11 +935,78 @@
 .f721-sub{font-size:11.8px;color:var(--ink2);margin-top:4px;padding-left:2px}
 .f721-note{font-size:12.5px;color:var(--body-ink);margin-top:10px;line-height:1.7}
 
+/* ================= 左导右作 · 单工具聚焦工作台（零下滑切换） ================= */
+.wb-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.wb-head-sub{max-width:44ch;margin:0}
+.wb-shell{
+  display:grid;grid-template-columns:256px minmax(0,1fr);gap:20px;align-items:start;
+}
+.wb-rail{
+  position:sticky;top:calc(var(--nav-h) + 18px);
+  padding:14px 12px;border-radius:16px;
+}
+.wb-sec-lbl{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--ink3);
+  padding:4px 10px 7px;text-transform:uppercase;
+}
+.wb-sec-lbl em{
+  font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px;
+  background:var(--well);color:var(--ink2);
+}
+.wb-list{display:flex;flex-direction:column;gap:2px}
+.wb-item{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:11px;
+  text-align:left;cursor:pointer;position:relative;border:1px solid transparent;
+  background:transparent;transition:all .18s var(--ease);
+}
+.wb-item:hover{background:var(--well);border-color:var(--hair)}
+.wb-item.on{
+  background:var(--obsidian);color:#FAF4E4;border-color:rgba(210,170,82,.35);
+  box-shadow:0 6px 16px -6px rgba(18,15,11,.34);
+}
+.wb-item .wb-no{
+  width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;
+  font-size:10.5px;font-weight:600;background:var(--well);color:var(--gold-deep);
+  border:1px solid var(--hair);transition:all .18s;
+}
+.wb-item.on .wb-no{background:rgba(232,204,132,.18);color:#F3DFAC;border-color:rgba(232,204,132,.32)}
+.wb-item .wb-itxt{flex:1;min-width:0}
+.wb-item .wb-itxt b{
+  display:block;font-size:13px;font-weight:600;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;
+}
+.wb-item .wb-itxt em{
+  display:block;font-style:normal;font-size:11px;color:var(--ink3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;
+}
+.wb-item.on .wb-itxt b{color:#FAF5E9}
+.wb-item.on .wb-itxt em{color:rgba(247,238,218,.64)}
+.wb-badge{
+  flex:none;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:999px;
+  background:var(--well);color:var(--gold-deep);border:1px solid var(--hair);
+}
+.wb-item.on .wb-badge{background:rgba(232,204,132,.2);color:#F5E5B8;border-color:transparent}
+
+.wb-stage{min-width:0}
+.wb-stage.wb-fade{animation:wbIn .22s var(--ease)}
+@keyframes wbIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.wb-pager{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);flex-wrap:wrap;
+}
+
+/* 移动端顶部双分组 + 单排横滑工具条（桌面端隐藏） */
+.wb-mbar{display:none}
+
 /* ================= 响应式适配 ================= */
 @media (max-width:1100px){
   .client-pill .lv-chip,.client-pill .cp-dot{display:none}
-  .topnav .navlinks a{padding:6px 8px;font-size:12.8px}
-  .pillar-grid{grid-template-columns:repeat(3,1fr)}
+  .topnav .navlinks a{padding:6px 10px;font-size:13px}
+  .pillar-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:960px){
   .lesson-layout{grid-template-columns:1fr}
@@ -949,6 +1016,35 @@
   .method-grid{grid-template-columns:1fr 1fr}
   .track-grid{grid-template-columns:1fr}
   .rel-case-list{grid-template-columns:1fr}
+  .wb-shell{grid-template-columns:1fr}
+  .wb-rail{display:none}
+  .wb-mbar{
+    display:flex;flex-direction:column;gap:8px;margin-bottom:14px;
+    padding:10px 12px;border-radius:14px;background:#FFFFFF;border:1px solid var(--hair);
+    box-shadow:0 2px 10px -4px rgba(20,16,10,.06);
+  }
+  .wb-mgrps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .wb-mgrps button{
+    padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:600;
+    color:var(--ink2);background:var(--well);border:1px solid var(--hair);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .18s;
+  }
+  .wb-mgrps button em{font-style:normal;font-size:11px;opacity:.75}
+  .wb-mgrps button.on{background:var(--obsidian);color:#F7E8C2;border-color:transparent}
+  .wb-mpills{
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .wb-mpills::-webkit-scrollbar{display:none}
+  .wb-mpill{
+    flex:none;padding:7px 12px;border-radius:999px;font-size:12.2px;font-weight:500;
+    color:var(--ink2);background:var(--well);border:1px solid var(--hair);
+    white-space:nowrap;transition:all .18s;
+  }
+  .wb-mpill span{color:var(--gold-deep);font-weight:600;margin-right:2px}
+  .wb-mpill em{font-style:normal;font-size:10.5px;color:var(--ink3);margin-left:3px}
+  .wb-mpill.on{background:var(--gold-grad);color:#FFFFFF;border-color:transparent;box-shadow:0 4px 12px -4px rgba(148,107,28,.45)}
+  .wb-mpill.on span,.wb-mpill.on em{color:#FFFDF8}
 }
 @media (max-width:860px){
   .topnav .navlinks{display:none}
@@ -985,6 +1081,9 @@
 }
 @media (max-width:760px){
   .inp,input,select,textarea{font-size:16px !important}
+  .hub-tabs{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hub-tabs::-webkit-scrollbar{display:none}
+  .hub-tab{flex:none;padding:7px 11px;font-size:12.5px}
   .pillar-grid{grid-template-columns:1fr 1fr;gap:10px}
   .pillar-card{padding:13px 13px 11px}
   .glo-grid{grid-template-columns:1fr}
