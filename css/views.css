@@ -699,6 +699,67 @@
   border:1px solid rgba(196,154,62,.26);
 }
 
+/* 发薪日分账 & 个税测算器 */
+.toc-pill.gold-pill{
+  background:var(--gold-grad);color:#FFFFFF;border-color:transparent;font-weight:600;
+  box-shadow:0 4px 12px rgba(166,123,38,.22);
+}
+.toc-pill.gold-pill:hover{filter:brightness(1.04);color:#FFFFFF}
+.payday-card{
+  background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(251,247,236,.92));
+  border-color:rgba(196,154,62,.42);
+}
+.tax-verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tv-card{
+  padding:13px 15px;border-radius:13px;background:#FFFFFF;
+  border:1px solid rgba(196,154,62,.30);
+}
+.tv-card p{margin:7px 0 0;font-size:12.8px;line-height:1.72;color:var(--body-ink)}
+
+/* 职场人 30 天落地执行路线（#/dojo/roadmap） */
+.rm-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(251,247,236,.92));
+  border-color:rgba(196,154,62,.36);
+}
+.rm-week{padding:20px 22px}
+.rm-week-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(196,154,62,.22);
+}
+.rm-list{display:flex;flex-direction:column;gap:9px}
+.rm-item{
+  display:flex;align-items:flex-start;gap:13px;padding:13px 15px;border-radius:14px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(196,154,62,.22);
+  transition:all .22s var(--ease);
+}
+.rm-item:hover{border-color:var(--gold2);background:#FFFFFF}
+.rm-item.done{background:var(--gold-mist);border-color:rgba(196,154,62,.44)}
+.rm-chk{
+  width:24px;height:24px;border-radius:8px;border:1.8px solid var(--gold);
+  flex:none;display:grid;place-items:center;margin-top:2px;color:#FFFFFF;
+  background:#FFFFFF;cursor:pointer;transition:all .2s;
+}
+.rm-item.done .rm-chk{background:var(--gold-grad);border-color:transparent}
+.rm-chk .ic{width:14px;height:14px;opacity:0}
+.rm-item.done .rm-chk .ic{opacity:1}
+.rm-body{flex:1;min-width:0}
+.rm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.rm-day{
+  font-family:var(--num);font-size:11px;font-weight:600;color:var(--gold-deep);
+  background:var(--gold-soft);padding:1px 8px;border-radius:6px;
+}
+.rm-body b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.rm-item.done .rm-body b{color:var(--gold-deep)}
+.rm-body p{font-size:12.8px;color:var(--ink2);line-height:1.68;margin:0}
+.rm-go{
+  flex:none;align-self:center;display:inline-flex;align-items:center;gap:4px;
+  padding:6px 11px;border-radius:999px;font-size:12px;font-weight:500;
+  color:var(--purple);background:var(--gold-mist);border:1px solid rgba(196,154,62,.32);
+  transition:all .2s;white-space:nowrap;
+}
+.rm-go:hover{background:#FFFFFF;border-color:var(--gold2);color:var(--gold-deep)}
+
 /* ================= 金融史案例馆（#/cases） ================= */
 .casebook-list{display:flex;flex-direction:column;gap:14px}
 .case-card{
@@ -880,6 +941,10 @@
   .calc-kpis{grid-template-columns:1fr}
   .bucket-legend{grid-template-columns:1fr}
   .stress-grid{grid-template-columns:1fr}
+  .tax-verdict-grid{grid-template-columns:1fr}
+  .p-plan-span{grid-column:auto !important}
+  .rm-item{flex-wrap:wrap}
+  .rm-go{margin-left:37px}
   .cc-kpis{grid-template-columns:1fr}
   .cc-kpi + .cc-kpi::before{left:14%;right:14%;top:0;bottom:auto;width:auto;height:1px}
   .cc-head{padding:16px 16px 14px}
@@ -895,4 +960,7 @@
   .j-line{left:19px}
   .heat i{width:10px;height:10px}
   #secBubble{right:12px;font-size:10.5px}
+}
+@media (min-width:761px){
+  .p-plan-span{grid-column:span 2}
 }

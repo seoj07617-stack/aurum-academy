@@ -27,6 +27,7 @@ const Store = {
     actions:{},              // lessonId -> dateKey（本课现实微行动完成记录）
     pretests:{},             // lessonId -> {pick, ok}
     constitution:{},         // 7 问个人投资宪法
+    roadmap:{},              // 职场人 30 天落地执行清单（stepId -> dateKey）
     journal:[], plans:[], checklist:{date:null,items:{}},
     streak:{n:0,best:0,last:null}, days:{},   // days: dateKey -> xp
     lastLessonDay:null, lastReviewDay:null, lastActionDay:null,
@@ -42,6 +43,7 @@ const Store = {
       if(!merged.actions) merged.actions = {};
       if(!merged.pretests) merged.pretests = {};
       if(!merged.constitution) merged.constitution = {};
+      if(!merged.roadmap) merged.roadmap = {};
       return merged;
     } }catch(e){}
     return this.def(); },
