@@ -36,16 +36,16 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       <text x="${xTick(0)}" y="262">0年</text><text x="${xTick(10)}" y="262">10年</text>
       <text x="${xTick(20)}" y="262">20年</text><text x="${xTick(30)}" y="262">30年</text>
     </g>
-    <g stroke="rgba(76,29,149,.25)" stroke-width="1.5" stroke-dasharray="3 4">
+    <g stroke="rgba(30,26,22,.25)" stroke-width="1.5" stroke-dasharray="3 4">
       <line x1="${g.x0}" y1="${yTick(80)}" x2="${g.x0+g.w}" y2="${yTick(80)}"/>
       <line x1="${g.x0}" y1="${yTick(60)}" x2="${g.x0+g.w}" y2="${yTick(60)}"/>
       <line x1="${g.x0}" y1="${yTick(40)}" x2="${g.x0+g.w}" y2="${yTick(40)}"/>
     </g>
     <path d="${c3}" fill="none" stroke="#89849B" stroke-width="2" stroke-dasharray="5 4"/>
     <path d="${c2}" fill="none" stroke="#B59044" stroke-width="2.5"/>
-    <path d="${c1}" fill="none" stroke="#4C1D95" stroke-width="3"/>
+    <path d="${c1}" fill="none" stroke="#1E1A16" stroke-width="3"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="475" y="46" fill="#4C1D95" font-weight="700">复利 7%：76万</text>
+      <text x="475" y="46" fill="#1E1A16" font-weight="700">复利 7%：76万</text>
       <text x="430" y="128" fill="#B59044" font-weight="600">单利 7%：31万</text>
       <text x="330" y="228" fill="#89849B">活期 1.5%：14万</text>
       <text x="70" y="140" style="fill:var(--fig-ink,#2A2736)" font-style="italic">前十年几乎贴地——大多数人放弃在这里</text>
@@ -62,17 +62,17 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS = window.FIGS || {};
   window.FIGS["fig-geo"] =
   `<svg viewBox="0 0 720 300" class="lesson-fig" role="img" aria-label="波动损耗对比">
-    <g stroke="rgba(76,29,149,.3)" stroke-width="1.5" stroke-dasharray="3 4">
+    <g stroke="rgba(30,26,22,.3)" stroke-width="1.5" stroke-dasharray="3 4">
       <line x1="70" y1="240" x2="640" y2="240"/><line x1="70" y1="150" x2="640" y2="150"/><line x1="70" y1="60" x2="640" y2="60"/>
     </g>
     <g font-family="var(--sans)" font-size="12" style="fill:var(--fig-ink2,#524E63)">
       <text x="16" y="244">100万</text><text x="16" y="154">125万</text><text x="16" y="64">150万</text>
     </g>
-    <path d="M70,240 L230,60 L400,240" fill="none" stroke="#4C1D95" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70,240 L230,60 L400,240" fill="none" stroke="#1E1A16" stroke-width="3" stroke-linejoin="round"/>
     <path d="M430,240 L590,150" fill="none" stroke="#C4A259" stroke-width="3"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="150" y="42" fill="#4C1D95" font-weight="700">+50% 冲到 150万</text>
-      <text x="300" y="270" fill="#4C1D95" font-weight="700">-50% 跌回 75万（亏 25%）</text>
+      <text x="150" y="42" fill="#1E1A16" font-weight="700">+50% 冲到 150万</text>
+      <text x="300" y="270" fill="#1E1A16" font-weight="700">-50% 跌回 75万（亏 25%）</text>
       <text x="500" y="130" fill="#A9863D" font-weight="700">稳 +10%：121万</text>
     </g>
     <g font-family="var(--sans)" font-size="12" style="fill:var(--fig-ink3,#89849B)">
@@ -92,7 +92,7 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   ];
   window.FIGS["fig-rr"] =
   `<svg viewBox="0 0 720 300" class="lesson-fig" role="img" aria-label="风险收益阶梯">
-    <g stroke="rgba(76,29,149,.35)" stroke-width="1.5">
+    <g stroke="rgba(30,26,22,.35)" stroke-width="1.5">
       <line x1="40" y1="238" x2="660" y2="238"/>
     </g>
     ${steps.map(s=>`
@@ -100,7 +100,7 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
     <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${238-s.y}" rx="6" fill="none" stroke="${s.c}" stroke-width="1.5"/>
     <text x="${s.x+s.w/2}" y="${s.y+22}" text-anchor="middle" font-family="var(--sans)" font-size="14" font-weight="700" style="fill:var(--fig-ink,#2A2736)">${s.t}</text>
     <text x="${s.x+s.w/2}" y="${s.y+40}" text-anchor="middle" font-family="var(--sans)" font-size="13" fill="${s.c}">${s.r}</text>`).join("")}
-    <g font-family="var(--sans)" font-size="13" fill="#4C1D95" font-weight="600">
+    <g font-family="var(--sans)" font-size="13" fill="#1E1A16" font-weight="600">
       <text x="545" y="80">越往右，风险工资越高——</text>
       <text x="545" y="98">但「工资」要用波动和心跳来挣</text>
     </g>
@@ -115,8 +115,8 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
 (function(){
   window.FIGS = window.FIGS || {};
   const rows721 = [
-    { pct: 100, t: "七 亏 · 70%", d: "追涨杀跌 · 重仓押注 · 不设止损", c: "#4C1D95", f: "rgba(76,29,149,.14)" },
-    { pct: 28.6, t: "二 平 · 20%", d: "拿不住 · 瞎折腾", c: "#89849B", f: "rgba(76,29,149,.16)" },
+    { pct: 100, t: "七 亏 · 70%", d: "追涨杀跌 · 重仓押注 · 不设止损", c: "#1E1A16", f: "rgba(30,26,22,.14)" },
+    { pct: 28.6, t: "二 平 · 20%", d: "拿不住 · 瞎折腾", c: "#89849B", f: "rgba(30,26,22,.16)" },
     { pct: 14.3, t: "一 赚 · 10%", d: "有纪律 · 按计划", c: "#9A762F", f: "rgba(196,162,89,.2)" },
   ];
   window.FIGS["fig-721"] =
@@ -145,14 +145,14 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       <circle cx="90" cy="120" r="34" fill="rgba(196,162,89,.14)" stroke="#C4A259" stroke-width="2"/>
       <text x="90" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#9A762F">有闲钱的人</text>
       <text x="90" y="133" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">张家有余粮</text>
-      <circle cx="630" cy="120" r="34" fill="rgba(76,29,149,.1)" stroke="#4C1D95" stroke-width="2"/>
-      <text x="630" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">要用钱的人</text>
+      <circle cx="630" cy="120" r="34" fill="rgba(30,26,22,.1)" stroke="#1E1A16" stroke-width="2"/>
+      <text x="630" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1E1A16">要用钱的人</text>
       <text x="630" y="133" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">李家想开铺</text>
       <path d="M132,86 C240,40 480,40 588,86" fill="none" stroke="#C4A259" stroke-width="2" marker-end="url(#arrG)"/>
       <text x="360" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#9A762F">直接融资：他直接入股（股票）或打欠条（债券）</text>
       <text x="360" y="66" text-anchor="middle" font-size="12" style="fill:var(--fig-ink3,#89849B)">赚了分红，亏了自己担——甜蜜与风险都归你</text>
       <path d="M132,150 C220,208 500,208 588,150" fill="none" stroke="#89849B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrB)"/>
-      <rect x="290" y="176" width="140" height="34" rx="8" fill="rgba(76,29,149,.16)" stroke="#89849B" stroke-width="1.5"/>
+      <rect x="290" y="176" width="140" height="34" rx="8" fill="rgba(30,26,22,.16)" stroke="#89849B" stroke-width="1.5"/>
       <text x="360" y="198" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--fig-ink2,#524E63)">银行（中间商）</text>
       <text x="360" y="234" text-anchor="middle" font-size="12" style="fill:var(--fig-ink3,#89849B)">赚利差、担坏账——你拿稳但薄的利息</text>
     </g>
@@ -170,12 +170,12 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   ];
   window.FIGS["fig-inflation"] =
   `<svg viewBox="0 0 720 260" class="lesson-fig" role="img" aria-label="通胀下购买力缩水">
-    <line x1="50" y1="200" x2="680" y2="200" stroke="rgba(76,29,149,.35)" stroke-width="1.5"/>
+    <line x1="50" y1="200" x2="680" y2="200" stroke="rgba(30,26,22,.35)" stroke-width="1.5"/>
     ${bars.map((b,i)=>`
     <rect x="${b.x}" y="${200-b.h}" width="86" height="${b.h}" rx="7"
-      fill="${i===0?"rgba(196,162,89,.22)":"rgba(76,29,149,"+(0.08+i*0.06)+")"}"
-      stroke="${i===0?"#C4A259":"#4C1D95"}" stroke-width="${i===0?2:1.6}"/>
-    <text x="${b.x+43}" y="${196-b.h}" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="700" fill="${i===0?"#9A762F":"#4C1D95"}">${b.v}万</text>
+      fill="${i===0?"rgba(196,162,89,.22)":"rgba(30,26,22,"+(0.08+i*0.06)+")"}"
+      stroke="${i===0?"#C4A259":"#1E1A16"}" stroke-width="${i===0?2:1.6}"/>
+    <text x="${b.x+43}" y="${196-b.h}" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="700" fill="${i===0?"#9A762F":"#1E1A16"}">${b.v}万</text>
     <text x="${b.x+43}" y="224" text-anchor="middle" font-family="var(--sans)" font-size="13" style="fill:var(--fig-ink2,#524E63)">${b.y}</text>`).join("")}
     <g font-family="var(--sans)" font-size="13" style="fill:var(--fig-ink,#2A2736)">
       <text x="90" y="250">100 万存着不动，按 3% 通胀算——数字没少，能买的东西 30 年缩水近六成。通胀是唯一「确定发生」的亏损。</text>
@@ -216,9 +216,9 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       fill="none" stroke="#C4A259" stroke-width="3"/>
     <g font-family="var(--sans)" font-size="13" font-weight="700">
       <text x="95" y="66" fill="#A9863D">复苏（春）· 股票</text>
-      <text x="250" y="230" fill="#4C1D95">过热（夏）· 商品</text>
-      <text x="415" y="66" fill="#6D28D9">滞胀（秋）· 现金</text>
-      <text x="565" y="230" fill="#6D28D9">衰退（冬）· 债券</text>
+      <text x="250" y="230" fill="#1E1A16">过热（夏）· 商品</text>
+      <text x="415" y="66" fill="#594F44">滞胀（秋）· 现金</text>
+      <text x="565" y="230" fill="#594F44">衰退（冬）· 债券</text>
     </g>
     <g font-family="var(--sans)" font-size="12" style="fill:var(--fig-ink3,#89849B)">
       <text x="60" y="248">经济像四季轮转：增长与通胀两个旋钮的不同组合，决定哪个资产坐在风口——这正是美林时钟的骨架。</text>
@@ -231,13 +231,13 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS = window.FIGS || {};
   window.FIGS["fig-cpi-ppi"] =
   `<svg viewBox="0 0 720 260" class="lesson-fig" role="img" aria-label="CPI 与 PPI 剪刀差">
-    <line x1="50" y1="210" x2="680" y2="210" stroke="rgba(76,29,149,.35)"/>
+    <line x1="50" y1="210" x2="680" y2="210" stroke="rgba(30,26,22,.35)"/>
     <path d="M60,190 C140,60 220,60 300,150 C380,220 460,200 540,170 C600,150 650,165 670,175"
-      fill="none" stroke="#4C1D95" stroke-width="2.5"/>
+      fill="none" stroke="#1E1A16" stroke-width="2.5"/>
     <path d="M60,195 C160,150 260,130 360,160 C460,190 560,180 670,185"
       fill="none" stroke="#C4A259" stroke-width="2.5"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="120" y="52" fill="#4C1D95" font-weight="700">PPI（工厂出厂价）：波动剧烈</text>
+      <text x="120" y="52" fill="#1E1A16" font-weight="700">PPI（工厂出厂价）：波动剧烈</text>
       <text x="330" y="140" fill="#9A762F" font-weight="700">CPI（消费端物价）：温和黏性</text>
     </g>
     <g font-family="var(--sans)" font-size="12" style="fill:var(--fig-ink3,#89849B)">
@@ -250,7 +250,7 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
 (function(){
   window.FIGS = window.FIGS || {};
   const chain = [
-    { x: 30,  t: "央行政策利率", s: "7 天逆回购等", c: "#4C1D95" },
+    { x: 30,  t: "央行政策利率", s: "7 天逆回购等", c: "#1E1A16" },
     { x: 260, t: "市场利率", s: "LPR · 国债收益率", c: "#C4A259" },
     { x: 490, t: "资产价格", s: "股 · 债 · 房估值", c: "#B59044" },
   ];
@@ -277,23 +277,23 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS["fig-clock"] =
   `<svg viewBox="0 0 480 300" class="lesson-fig" role="img" aria-label="美林时钟四象限">
     <g font-family="var(--sans)">
-      <circle cx="240" cy="140" r="92" fill="none" stroke="rgba(76,29,149,.35)" stroke-width="1.5"/>
-      <line x1="240" y1="48" x2="240" y2="232" stroke="rgba(76,29,149,.3)"/>
-      <line x1="148" y1="140" x2="332" y2="140" stroke="rgba(76,29,149,.3)"/>
+      <circle cx="240" cy="140" r="92" fill="none" stroke="rgba(30,26,22,.35)" stroke-width="1.5"/>
+      <line x1="240" y1="48" x2="240" y2="232" stroke="rgba(30,26,22,.3)"/>
+      <line x1="148" y1="140" x2="332" y2="140" stroke="rgba(30,26,22,.3)"/>
       <text x="240" y="30" text-anchor="middle" font-size="13" style="fill:var(--fig-ink3,#89849B)">通胀 ↓ · 增长 ↑（右半 = 复苏带）</text>
       <text x="240" y="272" text-anchor="middle" font-size="13" style="fill:var(--fig-ink3,#89849B)">通胀 ↑ · 增长 ↓（左半 = 滞胀带）</text>
       <rect x="252" y="62" width="64" height="40" rx="8" fill="rgba(181,144,68,.16)" stroke="#A9863D"/>
       <text x="284" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#A9863D">复苏</text>
       <text x="284" y="96" text-anchor="middle" font-size="11" fill="#A9863D">股票</text>
-      <rect x="252" y="178" width="64" height="40" rx="8" fill="rgba(76,29,149,.14)" stroke="#4C1D95"/>
-      <text x="284" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">过热</text>
-      <text x="284" y="212" text-anchor="middle" font-size="11" fill="#4C1D95">商品</text>
-      <rect x="164" y="178" width="64" height="40" rx="8" fill="rgba(176,83,58,.14)" stroke="#6D28D9"/>
-      <text x="196" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">滞胀</text>
-      <text x="196" y="212" text-anchor="middle" font-size="11" fill="#6D28D9">现金</text>
-      <rect x="164" y="62" width="64" height="40" rx="8" fill="rgba(74,111,165,.14)" stroke="#6D28D9"/>
-      <text x="196" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">衰退</text>
-      <text x="196" y="96" text-anchor="middle" font-size="11" fill="#6D28D9">债券</text>
+      <rect x="252" y="178" width="64" height="40" rx="8" fill="rgba(30,26,22,.14)" stroke="#1E1A16"/>
+      <text x="284" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#1E1A16">过热</text>
+      <text x="284" y="212" text-anchor="middle" font-size="11" fill="#1E1A16">商品</text>
+      <rect x="164" y="178" width="64" height="40" rx="8" fill="rgba(176,83,58,.14)" stroke="#594F44"/>
+      <text x="196" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#594F44">滞胀</text>
+      <text x="196" y="212" text-anchor="middle" font-size="11" fill="#594F44">现金</text>
+      <rect x="164" y="62" width="64" height="40" rx="8" fill="rgba(74,111,165,.14)" stroke="#594F44"/>
+      <text x="196" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#594F44">衰退</text>
+      <text x="196" y="96" text-anchor="middle" font-size="11" fill="#594F44">债券</text>
       <path d="M296,74 A80,80 0 0 1 296,206" fill="none" stroke="rgba(196,162,89,.5)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <path d="M184,206 A80,80 0 0 1 184,74" fill="none" stroke="rgba(196,162,89,.5)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="240" y="146" text-anchor="middle" font-size="12" fill="#9A762F" font-weight="700">顺时针轮动</text>
@@ -352,12 +352,12 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS = window.FIGS || {};
   window.FIGS["fig-option-pnl"] =
   `<svg viewBox="0 0 720 260" class="lesson-fig" role="img" aria-label="期权与期货盈亏结构">
-    <line x1="80" y1="130" x2="650" y2="130" stroke="rgba(76,29,149,.4)"/>
-    <line x1="300" y1="30" x2="300" y2="230" stroke="rgba(76,29,149,.4)"/>
+    <line x1="80" y1="130" x2="650" y2="130" stroke="rgba(30,26,22,.4)"/>
+    <line x1="300" y1="30" x2="300" y2="230" stroke="rgba(30,26,22,.4)"/>
     <path d="M100,220 L300,130 L560,20" fill="none" stroke="#B59044" stroke-width="3"/>
-    <path d="M100,185 L300,185 L560,45" fill="none" stroke="#4C1D95" stroke-width="3"/>
+    <path d="M100,185 L300,185 L560,45" fill="none" stroke="#1E1A16" stroke-width="3"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="420" y="70" fill="#4C1D95" font-weight="700">期权买方：亏损封底（权利金）</text>
+      <text x="420" y="70" fill="#1E1A16" font-weight="700">期权买方：亏损封底（权利金）</text>
       <text x="330" y="210" fill="#B59044" font-weight="700">期货：盈亏线性，两头都不封</text>
       <text x="84" y="248" style="fill:var(--fig-ink3,#89849B)">标的下跌</text>
       <text x="570" y="248" style="fill:var(--fig-ink3,#89849B)">标的上涨</text>
@@ -374,7 +374,7 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
     <path d="M60,190 C130,185 180,170 230,140 C300,100 360,60 440,48 C510,40 570,52 650,70"
       fill="none" stroke="#C4A259" stroke-width="3"/>
     <path d="M60,210 C160,208 260,200 360,196 C460,192 560,196 650,198"
-      fill="none" stroke="#4C1D95" stroke-width="2" stroke-dasharray="6 4"/>
+      fill="none" stroke="#1E1A16" stroke-width="2" stroke-dasharray="6 4"/>
     <g font-family="var(--sans)" font-size="13" font-weight="700">
       <text x="70" y="172" fill="#89849B">导入期</text>
       <text x="235" y="120" fill="#B59044">成长期</text>
@@ -406,9 +406,9 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       <text x="360" y="140" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">资产跑得多快</text>
       <text x="590" y="120" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--fig-ink,#2A2736)">权益乘数</text>
       <text x="590" y="140" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">用了多少杠杆</text>
-      <line x1="360" y1="64" x2="130" y2="104" stroke="rgba(76,29,149,.4)"/>
-      <line x1="360" y1="64" x2="360" y2="104" stroke="rgba(76,29,149,.4)"/>
-      <line x1="360" y1="64" x2="590" y2="104" stroke="rgba(76,29,149,.4)"/>
+      <line x1="360" y1="64" x2="130" y2="104" stroke="rgba(30,26,22,.4)"/>
+      <line x1="360" y1="64" x2="360" y2="104" stroke="rgba(30,26,22,.4)"/>
+      <line x1="360" y1="64" x2="590" y2="104" stroke="rgba(30,26,22,.4)"/>
       <text x="360" y="182" text-anchor="middle" font-size="12" style="fill:var(--fig-ink3,#89849B)">三个乘数相乘 = ROE。高 ROE 靠哪种？靠杠杆撑起来的要打折看。</text>
     </g>
   </svg>`;
@@ -427,15 +427,15 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       <rect x="265" y="40" width="190" height="70" rx="10" fill="rgba(196,162,89,.12)" stroke="#C4A259" stroke-width="2"/>
       <text x="360" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#A9863D">现金流量表</text>
       <text x="360" y="92" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">钱真进真出（验血报告）</text>
-      <rect x="490" y="40" width="190" height="70" rx="10" fill="rgba(74,111,165,.12)" stroke="#6D28D9" stroke-width="2"/>
-      <text x="585" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#6D28D9">资产负债表</text>
+      <rect x="490" y="40" width="190" height="70" rx="10" fill="rgba(74,111,165,.12)" stroke="#594F44" stroke-width="2"/>
+      <text x="585" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#594F44">资产负债表</text>
       <text x="585" y="92" text-anchor="middle" font-size="11" style="fill:var(--fig-ink3,#89849B)">某一天的家底（存照）</text>
       <line x1="230" y1="75" x2="258" y2="75" stroke="#C4A259" stroke-width="2" marker-end="url(#arrG4)"/>
       <text x="244" y="66" text-anchor="middle" font-family="var(--sans)" font-size="11" style="fill:var(--fig-ink3,#89849B)">利润</text>
       <line x1="455" y1="75" x2="483" y2="75" stroke="#C4A259" stroke-width="2" marker-end="url(#arrG4)"/>
       <text x="469" y="66" text-anchor="middle" font-family="var(--sans)" font-size="11" style="fill:var(--fig-ink3,#89849B)">净额</text>
       <text x="360" y="160" text-anchor="middle" font-size="13" style="fill:var(--fig-ink,#2A2736)">勾稽口诀：利润表的净利润流进资产负债表的留存收益；现金流量表的期末现金 = 资产负债表的货币资金。</text>
-      <text x="360" y="188" text-anchor="middle" font-size="12" fill="#4C1D95" font-weight="600">利润高增而经营现金流常年背离 → 排雷头号信号。</text>
+      <text x="360" y="188" text-anchor="middle" font-size="12" fill="#1E1A16" font-weight="600">利润高增而经营现金流常年背离 → 排雷头号信号。</text>
     </g>
   </svg>`;
 })();
@@ -448,8 +448,8 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS["fig-kline-anatomy"] =
   `<svg viewBox="0 0 720 240" class="lesson-fig" role="img" aria-label="K线解剖">
     <g font-family="var(--sans)">
-      <line x1="180" y1="40" x2="180" y2="200" stroke="#4C1D95" stroke-width="2"/>
-      <rect x="152" y="90" width="56" height="80" fill="#4C1D95"/>
+      <line x1="180" y1="40" x2="180" y2="200" stroke="#1E1A16" stroke-width="2"/>
+      <rect x="152" y="90" width="56" height="80" fill="#1E1A16"/>
       <text x="235" y="46" font-size="12" style="fill:var(--fig-ink3,#89849B)">最高价（上影线顶）</text>
       <line x1="228" y1="42" x2="184" y2="42" stroke="#89849B" stroke-width="1.5" stroke-dasharray="3 2"/>
       <text x="235" y="97" font-size="12" style="fill:var(--fig-ink3,#89849B)">开盘价（红K：实体下沿）</text>
@@ -457,10 +457,10 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
       <text x="235" y="178" font-size="12" style="fill:var(--fig-ink3,#89849B)">收盘价（红K：实体上沿）</text>
       <line x1="228" y1="168" x2="212" y2="168" stroke="#89849B" stroke-width="1.5" stroke-dasharray="3 2"/>
       <text x="235" y="210" font-size="12" style="fill:var(--fig-ink3,#89849B)">最低价（下影线底）</text>
-      <text x="180" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">阳线（红）：收 > 开</text>
-      <line x1="470" y1="50" x2="470" y2="190" stroke="#7C3AED" stroke-width="2"/>
-      <rect x="442" y="80" width="56" height="76" fill="#7C3AED"/>
-      <text x="470" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#7C3AED">阴线（绿）：收 < 开</text>
+      <text x="180" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1E1A16">阳线（红）：收 > 开</text>
+      <line x1="470" y1="50" x2="470" y2="190" stroke="#6F6457" stroke-width="2"/>
+      <rect x="442" y="80" width="56" height="76" fill="#6F6457"/>
+      <text x="470" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#6F6457">阴线（绿）：收 < 开</text>
       <text x="525" y="120" font-size="12" style="fill:var(--fig-ink3,#89849B)">实体 = 开收之间</text>
       <text x="525" y="142" font-size="12" style="fill:var(--fig-ink3,#89849B)">影线 = 曾到过</text>
       <text x="525" y="164" font-size="12" style="fill:var(--fig-ink3,#89849B)">上影长 = 冲高回落</text>
@@ -479,15 +479,15 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
     <path d="M40,205 C130,200 220,180 320,140 C420,100 520,105 600,110 C630,112 660,108 680,105"
       fill="none" stroke="#C4A259" stroke-width="2.5"/>
     <path d="M40,215 C150,214 260,205 380,175 C500,150 600,152 680,148"
-      fill="none" stroke="#6D28D9" stroke-width="2.5"/>
+      fill="none" stroke="#594F44" stroke-width="2.5"/>
     <g font-family="var(--sans)" font-size="13">
       <text x="52" y="176" style="fill:var(--fig-ink3,#89849B)">价格</text>
       <text x="345" y="128" fill="#C4A259" font-weight="700">MA20</text>
-      <text x="580" y="140" fill="#6D28D9" font-weight="700">MA60</text>
+      <text x="580" y="140" fill="#594F44" font-weight="700">MA60</text>
       <circle cx="295" cy="133" r="7" fill="none" stroke="#A9863D" stroke-width="2.5"/>
       <text x="240" y="86" fill="#A9863D" font-weight="700">金叉：短线上穿长线 = 转强信号</text>
-      <circle cx="563" cy="107" r="7" fill="none" stroke="#4C1D95" stroke-width="2.5"/>
-      <text x="470" y="192" fill="#4C1D95" font-weight="700">死叉：短线下穿长线 = 转弱信号</text>
+      <circle cx="563" cy="107" r="7" fill="none" stroke="#1E1A16" stroke-width="2.5"/>
+      <text x="470" y="192" fill="#1E1A16" font-weight="700">死叉：短线下穿长线 = 转弱信号</text>
       <text x="40" y="232" style="fill:var(--fig-ink3,#89849B)" font-size="12">金叉死叉在震荡市会反复打脸——它只在趋势市可靠（第四阶段第一课的边界）。</text>
     </g>
   </svg>`;
@@ -500,14 +500,14 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   `<svg viewBox="0 0 720 250" class="lesson-fig" role="img" aria-label="头肩顶形态">
     <path d="M60,180 C110,150 140,158 180,170 C220,182 250,120 285,95 C310,78 330,120 360,158 C400,175 440,168 480,180 C540,196 600,214 660,228"
       fill="none" stroke="#C4A259" stroke-width="3"/>
-    <line x1="60" y1="172" x2="500" y2="188" stroke="#4C1D95" stroke-width="2" stroke-dasharray="7 4"/>
+    <line x1="60" y1="172" x2="500" y2="188" stroke="#1E1A16" stroke-width="2" stroke-dasharray="7 4"/>
     <g font-family="var(--sans)" font-size="13">
       <text x="140" y="140" style="fill:var(--fig-ink,#2A2736)" font-weight="700">左肩</text>
-      <text x="270" y="66" fill="#4C1D95" font-weight="700">头（最高点）</text>
+      <text x="270" y="66" fill="#1E1A16" font-weight="700">头（最高点）</text>
       <text x="392" y="146" style="fill:var(--fig-ink,#2A2736)" font-weight="700">右肩</text>
-      <text x="508" y="176" fill="#4C1D95" font-weight="700">颈线（虚线）</text>
-      <text x="540" y="206" fill="#4C1D95" font-weight="700">破位确认</text>
-      <path d="M520,200 C560,196 600,204 636,220" fill="none" stroke="rgba(76,29,149,.55)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="508" y="176" fill="#1E1A16" font-weight="700">颈线（虚线）</text>
+      <text x="540" y="206" fill="#1E1A16" font-weight="700">破位确认</text>
+      <path d="M520,200 C560,196 600,204 636,220" fill="none" stroke="rgba(30,26,22,.55)" stroke-width="1.5" stroke-dasharray="4 3"/>
       <text x="60" y="240" style="fill:var(--fig-ink3,#89849B)" font-size="12">三峰中间最高；跌破颈线才叫确认，目标位 ≈ 头到颈线的垂直距离，自突破点向下投影。</text>
     </g>
   </svg>`;
@@ -520,8 +520,8 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
     { t: "货币基金", d: "类活期 · 几乎不亏", w: 90,  c: "#89849B" },
     { t: "纯债基金", d: "小起伏 · 债为主", w: 150, c: "#B59044" },
     { t: "固收+",   d: "八成债两成股", w: 215, c: "#B59044" },
-    { t: "混合基金", d: "股债灵活调配", w: 285, c: "#4C1D95" },
-    { t: "股票基金", d: "八成以上股票", w: 355, c: "#4C1D95" },
+    { t: "混合基金", d: "股债灵活调配", w: 285, c: "#1E1A16" },
+    { t: "股票基金", d: "八成以上股票", w: 355, c: "#1E1A16" },
   ];
   window.FIGS["fig-fund-spectrum"] =
   `<svg viewBox="0 0 720 250" class="lesson-fig" role="img" aria-label="基金风险收益光谱">
@@ -543,7 +543,7 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   `<svg viewBox="0 0 720 240" class="lesson-fig" role="img" aria-label="定投微笑曲线">
     <path d="M60,70 C160,140 240,190 360,195 C480,200 570,130 660,55"
       fill="none" stroke="#C4A259" stroke-width="3"/>
-    <g stroke="rgba(76,29,149,.5)" stroke-width="1.5">
+    <g stroke="rgba(30,26,22,.5)" stroke-width="1.5">
       <line x1="100" y1="88"  x2="100" y2="120"/>
       <line x1="180" y1="128" x2="180" y2="158"/>
       <line x1="260" y1="168" x2="260" y2="196"/>
@@ -567,12 +567,12 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS["fig-stop-loss"] =
   `<svg viewBox="0 0 720 230" class="lesson-fig" role="img" aria-label="止损与盈亏比">
     <line x1="70" y1="170" x2="660" y2="96" stroke="#C4A259" stroke-width="2.5" stroke-dasharray="8 4"/>
-    <line x1="200" y1="156" x2="200" y2="196" stroke="#4C1D95" stroke-width="2"/>
+    <line x1="200" y1="156" x2="200" y2="196" stroke="#1E1A16" stroke-width="2"/>
     <line x1="200" y1="156" x2="200" y2="84" stroke="#A9863D" stroke-width="2"/>
     <circle cx="200" cy="156" r="6" fill="#C4A259"/>
-    <line x1="150" y1="196" x2="620" y2="196" stroke="rgba(76,29,149,.4)" stroke-dasharray="3 3"/>
+    <line x1="150" y1="196" x2="620" y2="196" stroke="rgba(30,26,22,.4)" stroke-dasharray="3 3"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="150" y="216" fill="#4C1D95" font-weight="700">止损 -2%（先写好）</text>
+      <text x="150" y="216" fill="#1E1A16" font-weight="700">止损 -2%（先写好）</text>
       <text x="322" y="104" fill="#A9863D" font-weight="700">止盈 +4%：盈亏比 2:1</text>
       <text x="206" y="150" fill="#9A762F" font-weight="700">入场价（下单前就定好两条线）</text>
       <text x="70" y="120" style="fill:var(--fig-ink3,#89849B)">错 1 赔 2 时，胜率只需 34% 即长期正期望——这就是盈亏比思维的数学底。</text>
@@ -585,13 +585,13 @@ function _line(pts, x0, y0, w, h, vmax, ymax){
   window.FIGS = window.FIGS || {};
   window.FIGS["fig-rebalance"] =
   `<svg viewBox="0 0 720 240" class="lesson-fig" role="img" aria-label="再平衡漂移与拉回">
-    <line x1="60" y1="180" x2="660" y2="180" stroke="rgba(76,29,149,.4)"/>
-    <path d="M70,100 C160,96 260,80 360,66 C450,54 520,60 580,70" fill="none" stroke="#4C1D95" stroke-width="3"/>
-    <path d="M70,120 C170,122 280,130 380,140 C470,148 540,146 600,140" fill="none" stroke="#6D28D9" stroke-width="3"/>
-    <line x1="60" y1="110" x2="660" y2="110" stroke="rgba(76,29,149,.35)" stroke-dasharray="6 4"/>
+    <line x1="60" y1="180" x2="660" y2="180" stroke="rgba(30,26,22,.4)"/>
+    <path d="M70,100 C160,96 260,80 360,66 C450,54 520,60 580,70" fill="none" stroke="#1E1A16" stroke-width="3"/>
+    <path d="M70,120 C170,122 280,130 380,140 C470,148 540,146 600,140" fill="none" stroke="#594F44" stroke-width="3"/>
+    <line x1="60" y1="110" x2="660" y2="110" stroke="rgba(30,26,22,.35)" stroke-dasharray="6 4"/>
     <g font-family="var(--sans)" font-size="13">
-      <text x="80" y="86" fill="#4C1D95" font-weight="700">股票（牛市里越涨占比越高 70→80%）</text>
-      <text x="420" y="170" fill="#6D28D9" font-weight="700">债券（占比被动变低）</text>
+      <text x="80" y="86" fill="#1E1A16" font-weight="700">股票（牛市里越涨占比越高 70→80%）</text>
+      <text x="420" y="170" fill="#594F44" font-weight="700">债券（占比被动变低）</text>
       <text x="60" y="126" style="fill:var(--fig-ink3,#89849B)">目标线 70/30</text>
       <text x="60" y="218" style="fill:var(--fig-ink3,#89849B)" font-size="12">再平衡 = 卖出涨多的、补入跌少的，把比例拉回目标——机械地「高抛低吸」，收益来源是波动本身。</text>
     </g>

@@ -19,9 +19,12 @@ VIEWS.cases = function(activeId){
         <div class="seg" id="caseCats">
           ${cats.map(c => `<button data-cat="${esc(c)}" class="${c==="全部"?"on":""}">${esc(c)}</button>`).join("")}
         </div>
-        <div class="row" style="max-width:300px;width:100%;position:relative">
-          <span class="ic" style="color:var(--gold);position:absolute;left:12px;pointer-events:none">${ICONS.search}</span>
-          <input class="inp" id="caseSearch" style="padding-left:38px" placeholder="搜危机、泡沫、硅谷银行、黄金…" autocomplete="off">
+        <div class="row" style="gap:10px;max-width:360px;width:100%;justify-content:flex-end">
+          <span class="tag gray num" id="caseCnt">${ALL.length}/${ALL.length} 场</span>
+          <div class="row" style="flex:1;position:relative">
+            <span class="ic" style="color:var(--gold);position:absolute;left:12px;pointer-events:none">${ICONS.search}</span>
+            <input class="inp" id="caseSearch" style="padding-left:38px" placeholder="搜危机、泡沫、硅谷银行、黄金…" autocomplete="off">
+          </div>
         </div>
       </div>
     </div>
@@ -34,6 +37,8 @@ VIEWS.cases = function(activeId){
       (cat === "全部" || c.cat === cat) &&
       (!k || (c.title + c.era + c.summary + c.mistake + c.rule + c.chain.join("")).toLowerCase().includes(k))
     );
+    const cntEl = $("#caseCnt", el);
+    if(cntEl) cntEl.textContent = `${list.length}/${ALL.length} 场`;
     const box = $("#caseGrid", el);
     if(!list.length){
       box.innerHTML = `<div class="glass glass-pad empty">${icon("search")}<p>未找到匹配「${esc(kw)}」的历史案例，换个关键词试试。</p></div>`;

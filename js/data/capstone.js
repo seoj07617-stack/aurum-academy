@@ -4,7 +4,7 @@
 window.CURRICULUM = window.CURRICULUM || [];
 window.CURRICULUM.push({
   id:"s9", cn:"终", num:"收官阶段", title:"知行合一 · 整合", tagline:"把全套课程锻造成一份属于你自己的投资宪法",
-  hue:"#4C1D95", icon:"award",
+  hue:"#1E1A16", icon:"award",
   intro:"最后的整合：用两个课时把前面十个阶段装配成一套可执行的完整体系——目标、配置、选股、买卖规则、复盘机制——并在「工具 · 投资宪法」中正式落笔，以综合毕业考验收。",
   lessons:[
   {

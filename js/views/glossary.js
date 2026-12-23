@@ -34,7 +34,7 @@ VIEWS.glossary = function(kwArg){
     return groups.map(g => `
       <div style="margin-bottom:24px">
         <div class="row" style="gap:10px;margin-bottom:10px">
-          <span style="width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:#4C1D95">${esc(g.st.cn)}</span>
+          <span style="width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:#1E1A16">${esc(g.st.cn)}</span>
           <b style="font-size:16px">${esc(g.st.title)}</b>
           <span class="tag gray num">${g.terms.length}</span>
         </div>

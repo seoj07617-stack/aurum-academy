@@ -4,7 +4,7 @@
 "use strict";
 const FX = (() => {
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FLY_SVG = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4C1D95" stroke="#E6D3A3" stroke-width="1.4"/><path d="m7.5 12.4 2.9 2.9 6.1-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const FLY_SVG = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1E1A16" stroke="#E6D3A3" stroke-width="1.4"/><path d="m7.5 12.4 2.9 2.9 6.1-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const FLY_MS = 620;
   let flying = null;
 

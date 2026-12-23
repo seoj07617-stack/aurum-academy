@@ -28,6 +28,7 @@ const Store = {
     pretests:{},             // lessonId -> {pick, ok}
     constitution:{},         // 7 问个人投资宪法
     roadmap:{},              // 职场人 30 天落地执行清单（stepId -> dateKey）
+    payday:null,             // 个人发薪日测算器保存参数
     journal:[], plans:[], checklist:{date:null,items:{}},
     streak:{n:0,best:0,last:null}, days:{},   // days: dateKey -> xp
     lastLessonDay:null, lastReviewDay:null, lastActionDay:null,

@@ -6,7 +6,7 @@
 window.CURRICULUM = window.CURRICULUM || [];
 window.CURRICULUM.push({
   id:"sp", cn:"基", num:"个人财务底座", title:"个人财务底座", tagline:"先搭好现金流与保障底盘，再让闲钱上场博收益",
-  hue:"#4C1D95", icon:"shield",
+  hue:"#1E1A16", icon:"shield",
   intro:"大多数人亏钱不是选错标的，而是把不该进市场的钱放进了市场：没有应急金、没有基础保障、背着高息消费债却急着买股票。本阶段用三节课把家庭现金流、防返贫底线和负债算术一次理清。",
   lessons:[
   {
@@ -143,12 +143,12 @@ window.STAGE_MISSIONS.sp = {
 window.FIGS = window.FIGS || {};
 window.FIGHOW = window.FIGHOW || {};
 window.FIGS["fig-four-buckets"] = `<svg viewBox="0 0 720 260" class="lesson-fig" role="img" aria-label="四笔钱分桶模型">
-  <rect x="20" y="34" width="156" height="178" rx="14" fill="rgba(76,29,149,.05)" stroke="#4C1D95" stroke-width="1.5"/>
+  <rect x="20" y="34" width="156" height="178" rx="14" fill="rgba(30,26,22,.05)" stroke="#1E1A16" stroke-width="1.5"/>
   <rect x="194" y="34" width="156" height="178" rx="14" fill="rgba(181,144,68,.07)" stroke="#B59044" stroke-width="1.5"/>
-  <rect x="368" y="34" width="156" height="178" rx="14" fill="rgba(76,29,149,.09)" stroke="#6D28D9" stroke-width="1.5"/>
-  <rect x="542" y="34" width="158" height="178" rx="14" fill="rgba(76,29,149,.14)" stroke="#4C1D95" stroke-width="2"/>
+  <rect x="368" y="34" width="156" height="178" rx="14" fill="rgba(30,26,22,.09)" stroke="#594F44" stroke-width="1.5"/>
+  <rect x="542" y="34" width="158" height="178" rx="14" fill="rgba(30,26,22,.14)" stroke="#1E1A16" stroke-width="2"/>
   <g font-family="var(--sans)" text-anchor="middle">
-    <text x="98" y="64" font-size="14" font-weight="600" fill="#4C1D95">01 · 活钱</text>
+    <text x="98" y="64" font-size="14" font-weight="600" fill="#1E1A16">01 · 活钱</text>
     <text x="98" y="88" font-size="12" fill="#4A4658">随时要用的钱</text>
     <text x="98" y="122" font-size="13" font-weight="600" fill="#14121B">3~6 个月开销</text>
     <text x="98" y="152" font-size="11.5" fill="#6B667A">货币基金 / 活期存款</text>
@@ -160,17 +160,17 @@ window.FIGS["fig-four-buckets"] = `<svg viewBox="0 0 720 260" class="lesson-fig"
     <text x="272" y="152" font-size="11.5" fill="#6B667A">医保 + 医疗/意外/定寿</text>
     <text x="272" y="186" font-size="11" fill="#9A762F">目标：小钱转嫁大风险</text>
 
-    <text x="446" y="64" font-size="14" font-weight="600" fill="#5B21B6">03 · 稳钱</text>
+    <text x="446" y="64" font-size="14" font-weight="600" fill="#3B342C">03 · 稳钱</text>
     <text x="446" y="88" font-size="12" fill="#4A4658">1~3 年内刚需</text>
     <text x="446" y="122" font-size="13" font-weight="600" fill="#14121B">首付 / 学费 / 计划支出</text>
     <text x="446" y="152" font-size="11.5" fill="#6B667A">定期 / 短债 / 低波固收+</text>
-    <text x="446" y="186" font-size="11" fill="#5B21B6">目标：控回撤 &amp; 稳增值</text>
+    <text x="446" y="186" font-size="11" fill="#3B342C">目标：控回撤 &amp; 稳增值</text>
 
-    <text x="621" y="64" font-size="14" font-weight="600" fill="#4C1D95">04 · 长钱</text>
+    <text x="621" y="64" font-size="14" font-weight="600" fill="#1E1A16">04 · 长钱</text>
     <text x="621" y="88" font-size="12" fill="#4A4658">3~5 年以上闲钱</text>
     <text x="621" y="122" font-size="13" font-weight="600" fill="#14121B">真正能进市场的钱</text>
     <text x="621" y="152" font-size="11.5" fill="#6B667A">宽基 ETF / 权益配置</text>
-    <text x="621" y="186" font-size="11" fill="#4C1D95">目标：穿越波动吃复利</text>
+    <text x="621" y="186" font-size="11" fill="#1E1A16">目标：穿越波动吃复利</text>
 
     <text x="360" y="242" font-size="12" fill="#6B667A">风险承受力从左到右逐级升高 —— 绝不用左边三笔钱去买右边的资产</text>
   </g>
@@ -179,12 +179,12 @@ window.FIGHOW["fig-four-buckets"] = "从左到右看四道防线：只有前三�
 
 window.FIGS["fig-insurance-order"] = `<svg viewBox="0 0 720 230" class="lesson-fig" role="img" aria-label="家庭保障配置金字塔顺序">
   <g font-family="var(--sans)">
-    <rect x="60" y="156" width="600" height="42" rx="10" fill="rgba(76,29,149,.12)" stroke="#4C1D95" stroke-width="1.5"/>
-    <text x="84" y="182" font-size="13.5" font-weight="600" fill="#4C1D95">第 1 层 · 国家医保（职工 / 居民医保）</text>
+    <rect x="60" y="156" width="600" height="42" rx="10" fill="rgba(30,26,22,.12)" stroke="#1E1A16" stroke-width="1.5"/>
+    <text x="84" y="182" font-size="13.5" font-weight="600" fill="#1E1A16">第 1 层 · 国家医保（职工 / 居民医保）</text>
     <text x="636" y="182" font-size="12" text-anchor="end" fill="#4A4658">基础地板 · 绝不断缴</text>
 
-    <rect x="100" y="106" width="520" height="42" rx="10" fill="rgba(76,29,149,.07)" stroke="#6D28D9" stroke-width="1.4"/>
-    <text x="124" y="132" font-size="13.5" font-weight="600" fill="#5B21B6">第 2 层 · 百万医疗险 + 综合意外险</text>
+    <rect x="100" y="106" width="520" height="42" rx="10" fill="rgba(30,26,22,.07)" stroke="#594F44" stroke-width="1.4"/>
+    <text x="124" y="132" font-size="13.5" font-weight="600" fill="#3B342C">第 2 层 · 百万医疗险 + 综合意外险</text>
     <text x="596" y="132" font-size="12" text-anchor="end" fill="#4A4658">几百元封堵大额自费缺口</text>
 
     <rect x="145" y="56" width="430" height="42" rx="10" fill="rgba(181,144,68,.10)" stroke="#B59044" stroke-width="1.4"/>
@@ -201,15 +201,15 @@ window.FIGS["fig-debt-rate"] = `<svg viewBox="0 0 720 220" class="lesson-fig" ro
   <g font-family="var(--sans)">
     <text x="36" y="32" font-size="12.5" font-weight="600" fill="#4A4658">常见利率对比（真实年化 %）</text>
     <text x="36" y="68" font-size="12.5" fill="#14121B">消费分期（标称月费 0.6%）</text>
-    <rect x="230" y="52" width="390" height="22" rx="6" fill="#6D28D9"/>
-    <text x="630" y="68" font-size="12.5" font-weight="600" fill="#4C1D95">~13.0%（必先清零）</text>
+    <rect x="230" y="52" width="390" height="22" rx="6" fill="#594F44"/>
+    <text x="630" y="68" font-size="12.5" font-weight="600" fill="#1E1A16">~13.0%（必先清零）</text>
 
     <text x="36" y="106" font-size="12.5" fill="#14121B">普通商业房贷</text>
     <rect x="230" y="90" width="110" height="22" rx="6" fill="#B59044"/>
     <text x="350" y="106" font-size="12.5" font-weight="600" fill="#9A762F">~3.2%~4.2%（对比自身稳健收益）</text>
 
     <text x="36" y="144" font-size="12.5" fill="#14121B">公积金贷款</text>
-    <rect x="230" y="128" width="80" height="22" rx="6" fill="rgba(76,29,149,.35)"/>
+    <rect x="230" y="128" width="80" height="22" rx="6" fill="rgba(30,26,22,.35)"/>
     <text x="320" y="144" font-size="12.5" fill="#4A4658">~2.6%（低息良性负债，不必急还）</text>
 
     <text x="36" y="182" font-size="12.5" fill="#14121B">货币基金 / 活期理财</text>
