@@ -17,9 +17,9 @@ function mulberry32(seed){ return function(){ let t = seed += 0x6D2B79F5;
 const Store = {
   KEY: "aurum_academy_v1",
   def(){ return {
-    v:2, day:null, xpToday:0, xp:0,
+    v:3, day:null, xpToday:0, xp:0,
     track:"practical",       // practical(默认实战线) | sprint(14天速成) | classic(宏观全景)
-    readMode:"clean",        // clean(精简核心) | full(完整精读)
+    readMode:"full",         // full(默认深度精读) | clean(极速框架)
     lessons:{},              // id -> {done,best,att,mastery,last,stab}
     exams:{},                // stageId -> {best,pass,att}
     srs:{},                  // cardId -> {ease,ivl,due,reps,lapses}
@@ -37,7 +37,8 @@ const Store = {
       const parsed = JSON.parse(raw);
       const merged = Object.assign(this.def(), parsed);
       if(!merged.track || !["practical","sprint","classic"].includes(merged.track)) merged.track = "practical";
-      if(!merged.readMode || !["clean","full"].includes(merged.readMode)) merged.readMode = "clean";
+      if((parsed.v || 0) < 3){ merged.readMode = "full"; merged.v = 3; }
+      if(!merged.readMode || !["clean","full"].includes(merged.readMode)) merged.readMode = "full";
       if(!merged.actions) merged.actions = {};
       if(!merged.pretests) merged.pretests = {};
       if(!merged.constitution) merged.constitution = {};
@@ -212,7 +213,7 @@ const App = {
     const h = (location.hash || "#/home").replace(/^#\/?/, "");
     const [name, arg, arg2] = h.split("/");
     const view = VIEWS[name] || VIEWS.home;
-    const T = { home:"首页", map:"课程体系", review:"记忆复习", wrong:"错题本", dojo:"工具与纪律", stats:"学习数据", glossary:"金融词典", practice:"实操训练", daily:"每日一卷", playbook:"实战路由", mission:"实战大作业", stage:"阶段", lesson:"课程" };
+    const T = { home:"首页", map:"课程体系", cases:"金融史案例馆", review:"记忆复习", wrong:"错题本", dojo:"工具与纪律", stats:"学习数据", glossary:"金融词典", practice:"实操训练", daily:"每日一卷", playbook:"实战路由", mission:"实战大作业", stage:"阶段", lesson:"课程" };
     let t = T[name] || "知行金融学院";
     if(name==="stage" && STAGE[arg]) t = STAGE[arg].title;
     if(name==="lesson" && LESSON[arg]) t = LESSON[arg].title;

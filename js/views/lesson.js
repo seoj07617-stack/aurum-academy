@@ -14,6 +14,8 @@ VIEWS.lesson = function(lid){
   const next = (pos >= 0 && pos < order.length - 1) ? order[pos + 1] : null;
   const actDone = !!(S.actions && S.actions[lid]);
   const readClean = S.readMode === "clean";
+  const formula = (window.FORMULA_CARDS && FORMULA_CARDS[lid]) || null;
+  const relCases = (window.CASEBOOK_DATA || []).filter(c => c.lessons && c.lessons.includes(lid));
 
   /* 课前直觉热身题（稳定打乱选项） */
   const pretest = meta && meta.pretest
@@ -29,8 +31,8 @@ VIEWS.lesson = function(lid){
         <div class="between" style="flex-wrap:wrap;gap:8px">
           <div class="crumb"><a href="#/map">课程体系</a>${icon("chevR")}<a href="#/stage/${l.stage}">${esc(st.title)}</a>${icon("chevR")}第 ${l.order+1} 课</div>
           <div class="seg" id="readModeSeg">
-            <button data-m="clean" class="${readClean?"on":""}">精简核心</button>
-            <button data-m="full" class="${!readClean?"on":""}">完整精读</button>
+            <button data-m="full" class="${!readClean?"on":""}">深度精读</button>
+            <button data-m="clean" class="${readClean?"on":""}">速览框架</button>
           </div>
         </div>
 
@@ -38,7 +40,7 @@ VIEWS.lesson = function(lid){
         <p class="hook">${esc(l.hook)}</p>
 
         <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0 12px">
-          <span class="tag">${l.mins} 分钟</span>
+          <span class="tag gold-foil">${l.mins} 分钟</span>
           ${ls.done ? `<span class="tag done">${icon("check")} 已过关 ${ls.best}%</span>` : `<span class="tag gray">待过关</span>`}
           <span class="tag gray">掌握度 ${Math.round(ls.mastery)}%</span>
           ${actDone ? `<span class="tag done">${icon("check")} 微行动已打卡</span>` : ""}
@@ -54,6 +56,16 @@ VIEWS.lesson = function(lid){
         <div class="logic-box">
           <span class="ltag">逻辑主线</span>
           <p>${esc(LOGIC[lid])}</p>
+        </div>` : ""}
+
+        ${formula ? `
+        <div class="formula-card">
+          <div class="fc-head">
+            <span class="tag gold-foil">${esc(formula.tag)}</span>
+            <span class="fc-title">${esc(formula.title)}</span>
+          </div>
+          <div class="fc-expr">${esc(formula.expr)}</div>
+          <p class="fc-ex">${esc(formula.example)}</p>
         </div>` : ""}
 
         ${pretest ? `
@@ -108,15 +120,31 @@ VIEWS.lesson = function(lid){
             <div style="flex:1">
               <div class="between" style="margin-bottom:3px">
                 <b style="font-size:14px;color:var(--purple)">本课现实微行动（2 分钟落地）</b>
-                <span class="tag ${actDone?"done":""}" id="actionTag">${actDone?"已打卡":"+5 XP"}</span>
+                <span class="tag ${actDone?"gold-foil":""}" id="actionTag">${actDone?"已打卡":"+5 XP"}</span>
               </div>
               <p class="small" style="color:var(--body-ink);line-height:1.7">${esc(meta.action)}</p>
             </div>
           </div>
         </div>` : ""}
 
+        ${relCases.length ? `
+        <div class="rel-cases">
+          <div class="rel-cases-head">
+            <span class="kicker" style="margin:0">CASEBOOK · 与本课直接相关的历史复盘</span>
+            <a href="#/cases" class="tiny" style="color:var(--gold-deep);font-weight:600">全部案例 →</a>
+          </div>
+          <div class="rel-case-list">
+            ${relCases.map(c => `
+            <a class="rel-case-item" href="#/cases/${esc(c.id)}">
+              <span class="tiny" style="color:var(--gold-deep);font-weight:600">${esc(c.era)} · ${esc(c.cat)}</span>
+              <b>${esc(c.title)}</b>
+              <span>${esc(c.summary)}</span>
+            </a>`).join("")}
+          </div>
+        </div>` : ""}
+
         <div class="lesson-cta">
-          <button class="btn btn-primary" id="toQuiz">${icon("target")} 开始 5 题核心检验（≥75% 通过）</button>
+          <button class="btn btn-gold" id="toQuiz">${icon("target")} 开始 5 题核心检验（≥75% 通过）</button>
           <button class="btn btn-ghost" data-go="#/stage/${l.stage}">返回阶段</button>
         </div>
 
@@ -142,7 +170,7 @@ VIEWS.lesson = function(lid){
         </div>
         <div class="glass glass-pad">
           <div class="card-title">${icon("brain")} 阅读小贴士</div>
-          <p class="small muted" style="line-height:1.75">默认「精简核心」模式隐藏了白话扩写与长案例，适合 8 分钟快速抓框架；想细读案例与通俗比喻，点顶部切换「完整精读」即可。</p>
+          <p class="small muted" style="line-height:1.75">默认「深度精读」完整呈现公式推演、实战案例与白话直译；若只需 3 分钟快速过框架，可点击顶部切换「速览框架」。</p>
         </div>
       </aside>
     </div>

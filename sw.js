@@ -1,6 +1,6 @@
 /* 知行金融学院 · Service Worker：离线缓存 + network-first 版本管理 */
 "use strict";
-const VER = "aurum-v44";
+const VER = "aurum-v45";
 const CORE = [
   "./", "./index.html", "./fonts/jbm-400.woff2", "./fonts/jbm-700.woff2", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
   "./css/base.css", "./css/components.css", "./css/views.css", "./css/animations.css",
@@ -10,11 +10,12 @@ const CORE = [
   "./js/deep_funds.js", "./js/deep_company.js", "./js/deep_discipline.js", "./js/deep_portfolio.js",
   "./js/deep_models.js", "./js/deep_capstone.js",
   "./js/core.js", "./js/quizbank.js", "./js/enrich.js", "./js/terms.js", "./js/srs.js", "./js/sync.js", "./js/ui.js", "./js/charts.js",
-  "./js/data/foundations.js", "./js/data/personal.js", "./js/data/macro.js", "./js/data/markets.js", "./js/data/company.js",
+  "./js/data/foundations.js", "./js/data/personal.js", "./js/data/expansion_courses.js", "./js/data/atlas_deep.js",
+  "./js/data/macro.js", "./js/data/markets.js", "./js/data/company.js",
   "./js/data/technical.js", "./js/data/funds.js", "./js/data/models.js", "./js/data/discipline.js",
   "./js/data/portfolio.js", "./js/data/capstone.js", "./js/data/learning.js", "./js/data/practice.js",
   "./js/data/chartdata.js", "./js/data/cases.js", "./js/data/playbook_data.js", "./js/data/guide.js",
-  "./js/views/home.js", "./js/views/map.js", "./js/views/stage.js", "./js/views/lesson.js",
+  "./js/views/home.js", "./js/views/map.js", "./js/views/stage.js", "./js/views/lesson.js", "./js/views/cases.js",
   "./js/views/quiz.js", "./js/views/review.js", "./js/views/wrong.js", "./js/views/stats.js",
   "./js/views/dojo.js", "./js/views/glossary.js", "./js/views/practice.js", "./js/views/playbook.js",
   "./js/views/mission.js", "./js/views/daily.js", "./js/fx.js"

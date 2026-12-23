@@ -9,75 +9,83 @@
   font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F}
 
 :root{
-  /* 色彩系统：纯白底 × 纯皇家紫主色 × 香槟金点缀（无暗黑/无刺眼红绿） */
+  /* 色彩系统：羊脂白瓷 × 纯皇室紫 (#4C1D95) × 丰沛拉丝香槟金（瑞士私行高定质感） */
   --bg: #FFFFFF;
-  --bg-subtle: #F7F6FB;
-  --surface: rgba(255,255,255,.78);
-  --surface-strong: rgba(255,255,255,.94);
-  --glass: rgba(255,255,255,.76);
-  --glass2: rgba(255,255,255,.92);
+  --bg-subtle: #FBF8F1;
+  --bg-lavender: #F7F5FC;
+  --surface: rgba(255,255,255,.82);
+  --surface-strong: rgba(255,255,255,.95);
+  --glass: rgba(255,255,255,.80);
+  --glass2: rgba(255,255,255,.94);
 
-  --ink: #14121B;
-  --ink2: #524E63;
-  --ink3: #89849B;
-  --body-ink: #2A2736;
+  --ink: #171321;
+  --ink2: #544E63;
+  --ink3: #8C859C;
+  --body-ink: #2C2838;
 
   --purple: #4C1D95;
-  --purple-deep: #3B1578;
+  --purple-deep: #371373;
   --purple-mid: #6D28D9;
-  --purple-soft: rgba(76,29,149,.07);
+  --purple-soft: rgba(76,29,149,.068);
   --purple-soft2: rgba(76,29,149,.13);
   --purple-line: rgba(76,29,149,.14);
 
-  --gold: #A9863D;
-  --gold2: #C4A259;
-  --gold3: #E6D3A3;
-  --gold-soft: rgba(181,144,68,.10);
-  --gold-line: rgba(181,144,68,.26);
-  --gold-grad: linear-gradient(135deg,#9A762F 0%,#C4A259 100%);
+  /* 拉丝香槟金核心色阶 */
+  --gold-deep: #8A641E;
+  --gold: #B38728;
+  --gold2: #CFA64C;
+  --gold3: #EFE1B8;
+  --gold-mist: #FBF7EC;
+  --gold-soft: rgba(196,154,62,.13);
+  --gold-soft2: rgba(196,154,62,.21);
+  --gold-line: rgba(196,154,62,.34);
+  --gold-line-strong: rgba(196,154,62,.54);
+  --gold-grad: linear-gradient(135deg,#9E7422 0%,#CFA64C 52%,#E5C97E 100%);
+  --gold-sheen: linear-gradient(135deg,rgba(215,178,91,.16) 0%,rgba(251,247,236,.92) 55%,rgba(207,166,76,.10) 100%);
 
   /* 语义色：克制高级，摒弃高饱和红绿 */
   --ok: #4C1D95;
   --ok-soft: rgba(76,29,149,.08);
-  --ok-line: rgba(76,29,149,.24);
-  --warn: #9A6024;
-  --warn-soft: rgba(154,96,36,.09);
-  --warn-line: rgba(154,96,36,.26);
+  --ok-line: rgba(76,29,149,.22);
+  --warn: #9B5C20;
+  --warn-soft: rgba(155,92,32,.09);
+  --warn-line: rgba(155,92,32,.28);
 
   /* 兼容旧脚本变量引用 */
-  --rose: #9A6024;
-  --rose-soft: rgba(154,96,36,.09);
-  --up: #B59044;
+  --rose: #9B5C20;
+  --rose-soft: rgba(155,92,32,.09);
+  --up: #B38728;
   --down: #4C1D95;
-  --fig-ink: #2A2736;
-  --fig-ink2: #524E63;
-  --fig-ink3: #89849B;
+  --fig-ink: #2C2838;
+  --fig-ink2: #544E63;
+  --fig-ink3: #8C859C;
 
-  --gbrd: rgba(76,29,149,.09);
-  --gbrd2: rgba(76,29,149,.20);
-  --sh: 0 8px 30px rgba(32,16,66,.055), 0 1px 3px rgba(32,16,66,.04);
-  --sh2: 0 18px 46px rgba(32,16,66,.095), 0 4px 12px rgba(32,16,66,.05);
-  --r: 20px; --r2: 14px; --r3: 10px;
+  --gbrd: rgba(186,146,58,.18);
+  --gbrd2: rgba(186,146,58,.36);
+  --sh: 0 10px 32px rgba(42,26,64,.055), 0 1px 3px rgba(138,100,30,.055);
+  --sh2: 0 20px 48px rgba(42,26,64,.10), 0 4px 14px rgba(138,100,30,.085);
+  --sh-gold: 0 10px 26px rgba(166,123,38,.28), inset 0 1px 0 rgba(255,250,235,.48);
+  --r: 22px; --r2: 14px; --r3: 10px;
 
-  /* 字体系统：Outfit 英文/数字 + Noto Sans SC / PingFang SC 中文（字重克制在 400–600） */
-  --display: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
-  --serif: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  /* 字体系统：Noto Serif SC 高定标题 + Outfit 数字 + Noto Sans SC / PingFang SC 正文 */
+  --display: "Outfit","Noto Serif SC","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif: "Noto Serif SC","Songti SC","STSong",Georgia,serif;
   --sans: "Outfit","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","Microsoft YaHei UI",sans-serif;
   --num: "Outfit","JetBrains Mono",-apple-system,sans-serif;
 
   --ease: cubic-bezier(.22,1,.36,1);
-  --nav-h: 60px;
+  --nav-h: 62px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:#FFFFFF}
 body{
   font-family:var(--sans);
-  background:linear-gradient(180deg,#FAF9FD 0%,#FFFFFF 32%,#FFFFFF 100%);
+  background:linear-gradient(180deg,#FCF9F1 0%,#FFFFFF 36%,#FFFFFF 100%);
   color:var(--ink);
   font-size:15px;
   font-weight:400;
-  line-height:1.76;
+  line-height:1.78;
   letter-spacing:.008em;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -85,55 +93,62 @@ body{
   min-height:100dvh;
   overflow-x:hidden;
 }
-::selection{background:rgba(76,29,149,.14);color:var(--purple)}
+::selection{background:rgba(207,166,76,.26);color:var(--purple-deep)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 a,button,.opt,.prac-opt,.chk,.task-row,.lesson-row,.mini-stage,.stage-node,.q-dot,summary{
   -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid rgba(76,29,149,.45);outline-offset:2px}
+  outline:2px solid rgba(179,135,40,.55);outline-offset:2px}
 a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 
 ::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-thumb{background:rgba(76,29,149,.16);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb{background:rgba(179,135,40,.28);border-radius:8px;border:2px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- 极简通透氛围光（为 Liquid Glass 提供柔和景深，不杂乱） ---------- */
+/* ---------- 温暖香槟金 × 淡薰衣草通透氛围光 ---------- */
 .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(100px)}
-.orb-a{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;opacity:.24;
-  background:radial-gradient(circle,rgba(76,29,149,.24),rgba(76,29,149,0) 68%)}
-.orb-b{width:40vmax;height:40vmax;right:-14vmax;top:6vmax;opacity:.26;
-  background:radial-gradient(circle,rgba(196,162,89,.26),rgba(196,162,89,0) 68%)}
-.orb-c{width:38vmax;height:38vmax;left:30vmax;bottom:-22vmax;opacity:.16;
-  background:radial-gradient(circle,rgba(109,40,217,.18),rgba(109,40,217,0) 68%)}
+.orb{position:absolute;border-radius:50%;filter:blur(104px)}
+.orb-a{width:48vmax;height:48vmax;left:-14vmax;top:-16vmax;opacity:.22;
+  background:radial-gradient(circle,rgba(76,29,149,.22),rgba(76,29,149,0) 68%)}
+.orb-b{width:46vmax;height:46vmax;right:-12vmax;top:2vmax;opacity:.38;
+  background:radial-gradient(circle,rgba(215,178,91,.34),rgba(215,178,91,0) 68%)}
+.orb-c{width:42vmax;height:42vmax;left:28vmax;bottom:-20vmax;opacity:.24;
+  background:radial-gradient(circle,rgba(207,166,76,.24),rgba(207,166,76,0) 68%)}
 
 /* ---------- 排版体系 ---------- */
-h1,h2,h3,.serif{
+h1,h2{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:.01em;
+  line-height:1.34;
+  color:var(--ink);
+}
+h3,.serif{
   font-family:var(--display);
   font-weight:600;
-  letter-spacing:-.015em;
-  line-height:1.3;
+  letter-spacing:-.01em;
+  line-height:1.34;
   color:var(--ink);
 }
 b,strong{font-weight:600}
 .kicker{
-  font-family:var(--display);
+  font-family:var(--num);
   font-size:11px;
   font-weight:600;
-  letter-spacing:.16em;
+  letter-spacing:.18em;
   text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-deep);
   display:inline-flex;
   align-items:center;
   gap:8px;
 }
-.kicker::before{content:"";width:18px;height:1.5px;border-radius:2px;background:var(--gold2)}
+.kicker::before{content:"";width:22px;height:1.5px;border-radius:2px;background:var(--gold-grad)}
 .muted{color:var(--ink2)}
 .faint{color:var(--ink3)}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.gold-text{color:var(--gold);font-weight:600}
+.gold-text{color:var(--gold-deep);font-weight:600}
 .purple-text{color:var(--purple);font-weight:600}
 .up{color:var(--gold)}
 .down{color:var(--purple)}
@@ -154,23 +169,23 @@ main{
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .stack{display:flex;flex-direction:column;gap:14px}
 .divider{
-  border:none;height:1px;margin:18px 0;
-  background:linear-gradient(90deg,transparent,rgba(76,29,149,.12),transparent);
+  border:none;height:1px;margin:20px 0;
+  background:linear-gradient(90deg,transparent,var(--gold-line-strong),transparent);
 }
 
-/* ---------- 页脚（低调 XJ 印记） ---------- */
+/* ---------- 页脚（低调鎏金 XJ 印记） ---------- */
 .footer-note{
-  max-width:1120px;margin:34px auto 0;padding:24px 24px 18px;text-align:center;
+  max-width:1120px;margin:38px auto 0;padding:24px 24px 18px;text-align:center;
   color:var(--ink3);font-size:12px;letter-spacing:.03em;line-height:1.85;
-  border-top:1px solid rgba(76,29,149,.07);
+  border-top:1px solid var(--gold-line);
 }
 .foot-mark{
   display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;
-  font-family:var(--display);font-size:12px;font-weight:500;letter-spacing:.22em;
+  font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.22em;
   color:var(--purple);
 }
-.foot-mark span.sep{width:14px;height:1px;background:var(--gold2);display:inline-block}
-.foot-mark .xj{color:var(--gold);font-weight:600;letter-spacing:.18em}
+.foot-mark span.sep{width:18px;height:1px;background:var(--gold-grad);display:inline-block}
+.foot-mark .xj{font-family:var(--num);color:var(--gold);font-weight:600;letter-spacing:.2em}
 
 #app{outline:none}
 .view{animation:viewIn .32s var(--ease) both}

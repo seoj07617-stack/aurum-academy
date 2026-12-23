@@ -16,7 +16,7 @@
 <title>知行金融学院 · Aurum Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/jbm-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
@@ -39,11 +39,11 @@
     <div class="navlinks">
       <a href="#/home" data-nav="home">首页</a>
       <a href="#/map" data-nav="map">课程体系</a>
-      <a href="#/review" data-nav="review">记忆复习 <span class="nav-due" data-due-badge style="display:none"></span></a>
+      <a href="#/cases" data-nav="cases">案例馆</a>
+      <a href="#/review" data-nav="review">复习 <span class="nav-due" data-due-badge style="display:none"></span></a>
       <a href="#/practice/pattern" data-nav="practice">实操</a>
-      <a href="#/dojo/calc" data-nav="dojo">工具与纪律</a>
-      <a href="#/playbook" data-nav="playbook">实战路由</a>
-      <a href="#/wrong" data-nav="wrong">错题本</a>
+      <a href="#/dojo/calc" data-nav="dojo">工具台</a>
+      <a href="#/playbook" data-nav="playbook">路由</a>
       <a href="#/glossary" data-nav="glossary">词典</a>
       <a href="#/stats" data-nav="stats">数据</a>
     </div>
@@ -58,14 +58,15 @@
 <div class="drawer-mask" id="drawerMask"></div>
 <aside class="m-drawer" id="mDrawer" aria-label="更多导航">
   <div class="m-drawer-head">
-    <b>更多入口</b>
+    <b>学院全览</b>
     <button class="m-drawer-close" id="drawerClose" aria-label="关闭"></button>
   </div>
   <div class="m-drawer-links">
+    <a href="#/cases" data-nav="cases"><span class="icn" data-ic="globe"></span>金融史案例馆（12 场复盘）</a>
     <a href="#/daily" data-nav="daily"><span class="icn" data-ic="target"></span>每日一卷（5 题混测）</a>
     <a href="#/wrong" data-nav="wrong"><span class="icn" data-ic="book"></span>错题本与薄弱诊断</a>
-    <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由 · 24 个场景反查</a>
-    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（三层详解）</a>
+    <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由 · 32 个场景反查</a>
+    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（160+ 词详解）</a>
     <a href="#/stats" data-nav="stats"><span class="icn" data-ic="chart"></span>学习数据与云端同步</a>
   </div>
   <div class="m-drawer-foot">
@@ -77,7 +78,7 @@
 <nav class="botnav" aria-label="移动端主导航">
   <a href="#/home" data-nav="home"><span class="icn" data-ic="home"></span>首页</a>
   <a href="#/map" data-nav="map"><span class="icn" data-ic="map"></span>课程</a>
-  <a href="#/review" data-nav="review"><span class="icn" data-ic="zap"></span>复习<span class="b-due" data-due-badge style="display:none"></span></a>
+  <a href="#/cases" data-nav="cases"><span class="icn" data-ic="globe"></span>案例</a>
   <a href="#/practice/pattern" data-nav="practice"><span class="icn" data-ic="trend"></span>实操</a>
   <a href="#/dojo/calc" data-nav="dojo"><span class="icn" data-ic="shield"></span>工具</a>
 </nav>
@@ -128,6 +129,8 @@
 <script src="js/deep_capstone.js"></script>
 <script src="js/enrich.js"></script>
 <script src="js/data/personal.js"></script>
+<script src="js/data/expansion_courses.js"></script>
+<script src="js/data/atlas_deep.js"></script>
 <script src="js/core.js"></script>
 <script src="js/quizbank.js"></script>
 <script src="js/terms.js"></script>
@@ -139,6 +142,7 @@
 <script src="js/views/map.js"></script>
 <script src="js/views/stage.js"></script>
 <script src="js/views/lesson.js"></script>
+<script src="js/views/cases.js"></script>
 <script src="js/views/quiz.js"></script>
 <script src="js/views/review.js"></script>
 <script src="js/views/wrong.js"></script>
