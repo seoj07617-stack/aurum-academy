@@ -47,6 +47,7 @@ VIEWS.cases = function(activeId){
     }
     box.innerHTML = list.map(c => {
       const isOpen = openId === c.id;
+      const cPlain = window.CASE_PLAIN && CASE_PLAIN[c.id];
       return `
       <article class="glass case-card ${isOpen?"open":""}" data-cid="${esc(c.id)}">
         <button class="cc-head" type="button" data-toggle="${esc(c.id)}">
@@ -57,6 +58,7 @@ VIEWS.cases = function(activeId){
             </div>
             <h3>${esc(c.title)}</h3>
             <p class="cc-sum">${esc(c.summary)}</p>
+            ${cPlain ? `<div class="cc-plain">${esc(cPlain)}</div>` : ""}
           </div>
           <span class="cc-chev">${icon("chevR")}</span>
         </button>

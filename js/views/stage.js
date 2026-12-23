@@ -39,13 +39,14 @@ VIEWS.stage = function(sid){
       ${st.lessons.map((l,i)=>{
         const ls = LState(l.id);
         const actDone = !!(S.actions && S.actions[l.id]);
+        const pm = window.PLAIN_LESSONS && PLAIN_LESSONS[l.id];
         const meta = window.LESSON_META && LESSON_META[l.id];
         return `
         <div class="lesson-row ${ls.done?"done":""}" data-lesson="${l.id}">
           <div class="idx">${String(i+1).padStart(2,"0")}</div>
           <div class="inf">
             <b>${esc(l.title)}</b>
-            <span>${esc(meta ? meta.goal : l.hook)}</span>
+            <span>${esc(pm ? "人话总结：" + pm.gist : (meta ? meta.goal : l.hook))}</span>
           </div>
           <div class="row" style="gap:6px;flex:none">
             ${actDone ? `<span class="tag">已行动</span>` : ""}

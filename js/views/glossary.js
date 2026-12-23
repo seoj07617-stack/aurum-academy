@@ -39,16 +39,19 @@ VIEWS.glossary = function(kwArg){
           <span class="tag gray num">${g.terms.length}</span>
         </div>
         <div class="glo-grid">
-          ${g.terms.map(p=>`
+          ${g.terms.map(p=>{
+            const plainTip = (typeof TERMS !== "undefined" && TERMS[p.t] && TERMS[p.t] !== p.d) ? TERMS[p.t] : "";
+            return `
           <div class="term-card${openSet.has(p.t)?" open":""}" data-t="${esc(p.t)}"${EXTRA[p.t]?' data-x="1"':""}>
-            <div class="between" style="align-items:baseline">
+            <div class="between" style="align-items:baseline;gap:8px">
               <b>${esc(p.t)}</b>
-              <span class="tiny" style="flex:none">${EXTRA[p.t]?'<span class="tmore-btn">详解</span>':""}${esc(p.lesson.split("：")[0])}</span>
+              <span class="tiny" style="flex:none">${EXTRA[p.t]?'<span class="tmore-btn">展开例子与误区</span>':""}${esc(p.lesson.split("：")[0])}</span>
             </div>
-            <p class="small muted" style="margin-top:4px;line-height:1.7">${esc(p.d)}</p>
+            ${plainTip ? `<div class="glo-plain"><i>人话</i>${esc(plainTip)}</div>` : ""}
+            <p class="small muted" style="margin-top:6px;line-height:1.72">${esc(p.d)}</p>
             ${(window.GUIDE && GUIDE[p.t]) ? `<div class="glo-guide"><div><i>在哪看</i>${esc(GUIDE[p.t].where)}</div><div><i>怎么看</i>${esc(GUIDE[p.t].how)}</div><div><i>怎么用</i>${esc(GUIDE[p.t].use)}</div>${(window.GUIDE_RISK && GUIDE_RISK[p.t]) ? `<div><i class="rk">时效</i>${esc(GUIDE_RISK[p.t])}</div>` : ""}</div>` : ""}
             ${termMoreHTML(p.t)}
-          </div>`).join("")}
+          </div>`;}).join("")}
         </div>
       </div>`).join("");
   }
