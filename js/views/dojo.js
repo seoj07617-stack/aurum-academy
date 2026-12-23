@@ -268,7 +268,15 @@ VIEWS.dojo = function(tab, sub){
     </div>`;
   }
 
-  function bindStageCommon(){
+  function bindStageCommon(id){
+    const tip = id && window.TOOL_WHEN && TOOL_WHEN[id];
+    if(tip && !$(".wb-when", stage)){
+      stage.insertAdjacentHTML("afterbegin", `
+        <div class="wb-when">
+          <span class="ww-tag">什么时候用它？</span>
+          <p>${esc(tip)}</p>
+        </div>`);
+    }
     $$("[data-step]", stage).forEach(b => b.addEventListener("click", () => selectTool(b.dataset.step)));
     $$("[data-go]", stage).forEach(n => n.addEventListener("click", () => go(n.dataset.go)));
   }
@@ -921,7 +929,7 @@ VIEWS.dojo = function(tab, sub){
         if(gp) gp.addEventListener("click", () => selectTool("payday"));
         const rst = $("#rmReset", stage);
         if(rst) rst.addEventListener("click", () => { S.roadmap = {}; save(); toast("已重置 30 天清单进度"); renderNav(); renderRoadmap(); });
-        bindStageCommon();
+        bindStageCommon(id);
         mountAnimations(stage);
       }
       renderRoadmap();
@@ -1009,7 +1017,7 @@ VIEWS.dojo = function(tab, sub){
           renderNav();
           renderCheck();
         }));
-        bindStageCommon();
+        bindStageCommon(id);
       }
       renderCheck();
       return;
@@ -1118,7 +1126,7 @@ VIEWS.dojo = function(tab, sub){
       renderJ();
     }
 
-    bindStageCommon();
+    bindStageCommon(id);
   }
 
   renderNav();

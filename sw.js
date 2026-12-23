@@ -1,6 +1,6 @@
 /* 知行金融学院 · Service Worker：离线缓存 + network-first 版本管理 */
 "use strict";
-const VER = "aurum-v49";
+const VER = "aurum-v50";
 const CORE = [
   "./", "./index.html", "./fonts/jbm-400.woff2", "./fonts/jbm-700.woff2", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
   "./css/base.css", "./css/components.css", "./css/views.css", "./css/animations.css",
@@ -10,7 +10,7 @@ const CORE = [
   "./js/deep_funds.js", "./js/deep_company.js", "./js/deep_discipline.js", "./js/deep_portfolio.js",
   "./js/deep_models.js", "./js/deep_capstone.js",
   "./js/core.js", "./js/quizbank.js", "./js/enrich.js", "./js/terms.js", "./js/srs.js", "./js/sync.js", "./js/ui.js", "./js/charts.js",
-  "./js/data/foundations.js", "./js/data/personal.js", "./js/data/expansion_courses.js", "./js/data/atlas_deep.js",
+  "./js/data/foundations.js", "./js/data/personal.js", "./js/data/expansion_courses.js", "./js/data/atlas_deep.js", "./js/data/plain_master.js",
   "./js/data/macro.js", "./js/data/markets.js", "./js/data/company.js",
   "./js/data/technical.js", "./js/data/funds.js", "./js/data/models.js", "./js/data/discipline.js",
   "./js/data/portfolio.js", "./js/data/capstone.js", "./js/data/learning.js", "./js/data/practice.js",

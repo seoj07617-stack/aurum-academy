@@ -17,9 +17,9 @@ function mulberry32(seed){ return function(){ let t = seed += 0x6D2B79F5;
 const Store = {
   KEY: "aurum_academy_v1",
   def(){ return {
-    v:3, day:null, xpToday:0, xp:0,
+    v:4, day:null, xpToday:0, xp:0,
     track:"practical",       // practical(默认实战线) | sprint(14天速成) | classic(宏观全景)
-    readMode:"full",         // full(默认深度精读) | clean(极速框架)
+    readMode:"plain",        // plain(默认零门槛白话导读) | full(完整专业深读) | clean(3分钟速览)
     lessons:{},              // id -> {done,best,att,mastery,last,stab}
     exams:{},                // stageId -> {best,pass,att}
     srs:{},                  // cardId -> {ease,ivl,due,reps,lapses}
@@ -39,8 +39,8 @@ const Store = {
       const parsed = JSON.parse(raw);
       const merged = Object.assign(this.def(), parsed);
       if(!merged.track || !["practical","sprint","classic"].includes(merged.track)) merged.track = "practical";
-      if((parsed.v || 0) < 3){ merged.readMode = "full"; merged.v = 3; }
-      if(!merged.readMode || !["clean","full"].includes(merged.readMode)) merged.readMode = "full";
+      if((parsed.v || 0) < 4){ merged.readMode = "plain"; merged.v = 4; }
+      if(!merged.readMode || !["plain","clean","full"].includes(merged.readMode)) merged.readMode = "plain";
       if(!merged.actions) merged.actions = {};
       if(!merged.pretests) merged.pretests = {};
       if(!merged.constitution) merged.constitution = {};
