@@ -104,7 +104,7 @@ VIEWS.home = function(){
           <button class="btn btn-ghost" data-go="#/dojo/roadmap">${icon("target")} 30 天职场落地</button>
         </div>
         <div class="quote-card">
-          <p>“${esc(qt)}”</p>
+          <p>${esc(qt)}</p>
           <cite>—— ${esc(qa)}</cite>
         </div>
       </div>
@@ -112,23 +112,28 @@ VIEWS.home = function(){
       <div class="hero-side">
         <div class="glass today-ring">
           <span class="medallion-kicker">DAILY SOVEREIGN LOOP</span>
-          ${ring(loopPct, 128, "今日微闭环", `${loopDone}/${tasks.length} 项`)}
-          <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center">
-            <span class="tag">${icon("flame")} 连续 ${S.streak.n} 天</span>
-            <span class="tag gray num">今日 ${S.xpToday}/25 XP</span>
+          ${ring(loopPct, 138, "今日微闭环", `${loopDone} / ${tasks.length} 项完成`, 6, true)}
+          <div class="med-stats">
+            <div class="ms-col"><b class="num">${S.streak.n} <small>天</small></b><span>连续打卡</span></div>
+            <div class="ms-col"><b class="num">${S.xpToday}<small>/25</small></b><span>今日 XP</span></div>
           </div>
-          <span class="tiny">每日满 25 XP 自动点亮连续打卡</span>
         </div>
       </div>
     </div>
 
     <div class="pillar-grid" aria-label="学院六大核心模块">
-      ${pillars.map(p => `
+      ${pillars.map((p, idx) => `
       <button class="pillar-card ${p.accent?"accent":""}" data-go="${p.go}">
-        <span class="pc-ic">${icon(p.ic)}</span>
+        <div class="pc-head">
+          <span class="pc-ic">${icon(p.ic)}</span>
+          <span class="pc-idx num">0${idx+1}</span>
+        </div>
         <b>${p.t}</b>
         <span>${p.s}</span>
-        <em class="pc-stat" style="font-style:normal">${p.stat}</em>
+        <div class="pc-foot">
+          <em class="pc-stat" style="font-style:normal">${p.stat}</em>
+          <span class="pc-arr">→</span>
+        </div>
       </button>`).join("")}
     </div>
 

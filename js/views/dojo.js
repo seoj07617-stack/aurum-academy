@@ -423,19 +423,19 @@ VIEWS.dojo = function(tab){
 
         <div class="bucket-legend">
           <div class="bl-item">
-            <b>① 日常消费账户：${fmtY(rigidMon)} / 月</b>
-            <span class="muted">含住 ${fmtY(rent)} + 生活 ${fmtY(live)}；应急活钱目标须先攒满 <b style="display:inline;color:var(--obsidian)">${fmtW(emergTarget)}</b>（6 个月刚性开支）</span>
+            <b><i class="bl-dot" style="background:#D8D0C2"></i>日常消费账户：${fmtY(rigidMon)} / 月</b>
+            <span class="muted">含住 ${fmtY(rent)} + 生活 ${fmtY(live)}；应急活钱须先攒满 <b style="display:inline;color:var(--obsidian)">${fmtW(emergTarget)}</b>（6 个月刚性开支）</span>
           </div>
           <div class="bl-item">
-            <b>② 纯消费保障预留：${fmtY(insMon)} / 月（约 ${fmtY(insMon*12)}/年）</b>
+            <b><i class="bl-dot" style="background:#9A8B78"></i>纯消费保障预留：${fmtY(insMon)} / 月（约 ${fmtY(insMon*12)}/年）</b>
             <span class="muted">配齐医保 + 百万医疗 + 综合意外（有家庭责任加定寿），拒绝返还型/高保费储蓄险</span>
           </div>
           <div class="bl-item">
-            <b>③ 1~3 年稳钱自动转入：${fmtY(steadyMon)} / 月</b>
+            <b><i class="bl-dot" style="background:#1E1A16"></i>1~3 年稳钱自动转入：${fmtY(steadyMon)} / 月</b>
             <span class="muted">${plan==="buy"?"攒首付优先档（占结余 65%）：放银行定存 / 短债 / 同业存单 / 季末逆回购，严防回撤":"短期大额备付（占结余 "+Math.round(steadyRatio*100)+"%）：放短债或同业存单，应急不割肉"}</span>
           </div>
           <div class="bl-item gold-hi">
-            <b style="color:var(--gold-deep)">④ 3~5 年长钱自动定投：${fmtY(longMon)} / 月</b>
+            <b style="color:var(--gold-deep)"><i class="bl-dot" style="background:#C89E44"></i>3~5 年长钱自动定投：${fmtY(longMon)} / 月</b>
             <span class="muted">${longMon>0 ? `建议发薪次日自动扣：宽基 ${fmtY(lEq)} · 债底/红利 ${fmtY(lBd)} · 黄金 ${fmtY(lAu)} · 机动 ${fmtY(lCs)}` : "当前月结余为 0，先压缩非必要开支或降低房租占比后再启动长钱定投"}</span>
           </div>
         </div>
@@ -738,9 +738,9 @@ VIEWS.dojo = function(tab){
             <div class="kicker" style="margin-bottom:6px">SALARIED 30-DAY EXECUTION</div>
             <h2 style="font-size:22px;font-weight:600;color:var(--ink)">职场人 30 天发薪日财务落地清单</h2>
             <p class="small muted" style="margin-top:6px;max-width:64ch;line-height:1.72">专为拿固定月薪 + 公积金的普通上班族设计：每周只干 3 件小事，点击整行即可勾选打卡，用 30 天把个税止血、发薪日自动分账、安全垫、低费定投与投资宪法全部跑通。</p>
-            <div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center">
-              <div class="bar gold" style="width:200px"><i data-w="${pct}"></i></div>
-              <span class="tag gold-foil num">已完成 ${doneN} / ${totalN} 项（${pct}%）</span>
+            <div class="row" style="gap:12px;margin-top:14px;flex-wrap:wrap;align-items:center">
+              <div class="bar gold" style="width:180px"><i data-w="${pct}"></i></div>
+              <span class="small num" style="color:var(--ink2);font-weight:600">已完成 <b style="color:var(--gold-deep)">${doneN}</b> / ${totalN} 项</span>
               <button type="button" class="btn btn-gold btn-sm" data-go="#/dojo/calc">${icon("coins")} 先算发薪日分账</button>
               ${doneN > 0 ? `<button type="button" class="btn btn-ghost btn-sm" id="rmReset">重置进度</button>` : ""}
             </div>
