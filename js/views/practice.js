@@ -166,6 +166,7 @@ VIEWS.practice = function(mode){
 
   el.innerHTML = `
   <div class="wrap st">
+    ${hubTabs("train", "practice")}
     <div class="page-head">
       <div class="kicker">PRACTICE LAB · 实操</div>
       <h1 style="font-size:27px;margin-top:8px">实操训练</h1>

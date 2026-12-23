@@ -11,6 +11,7 @@ VIEWS.playbook = function(){
 
   el.innerHTML = `
   <div class="wrap st">
+    ${hubTabs("library", "playbook")}
     <div class="page-head">
       <div class="kicker">PLAYBOOK · ${ALL.length} 个实战场景</div>
       <h1 style="font-size:26px;margin-top:8px">实战路由：遇事查这里</h1>

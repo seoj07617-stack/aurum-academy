@@ -16,6 +16,7 @@ VIEWS.wrong = function(){
 
   el.innerHTML = `
   <div class="wrap st">
+    ${hubTabs("train", "wrong")}
     <div class="between" style="margin-bottom:18px;flex-wrap:wrap;gap:12px">
       <div>
         <div class="kicker">WRONG BOOK · 错题诊断</div>

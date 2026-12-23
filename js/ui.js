@@ -190,6 +190,37 @@ function stageBadge(st){
     </div></div>`;
 }
 
+/* ---------- 统一二级模块切换条（知识库 / 练测复习） ---------- */
+function hubTabs(group, active){
+  if(group === "library"){
+    const caseN = (window.CASEBOOK_DATA || []).length;
+    const pbN = (window.PLAYBOOK || []).length;
+    const termN = (window.CURRICULUM || []).reduce((a,st)=>a+(st.lessons||[]).reduce((b,l)=>b+(l.points||[]).length,0),0);
+    const items = [
+      { id:"cases",    href:"#/cases",    ic:"globe",   t:"金融史案例馆", badge:`${caseN} 场` },
+      { id:"playbook", href:"#/playbook", ic:"compass", t:"实战路由",     badge:`${pbN} 场景` },
+      { id:"glossary", href:"#/glossary", ic:"search",  t:"金融词典",     badge:`${termN} 词` }
+    ];
+    return `<nav class="hub-tabs" aria-label="知识库子模块">${items.map(x =>
+      `<a class="hub-tab ${active===x.id?"on":""}" href="${x.href}">${icon(x.ic)}<span>${x.t}</span><em class="num">${x.badge}</em></a>`
+    ).join("")}</nav>`;
+  }
+  if(group === "train"){
+    const due = typeof SRS !== "undefined" ? SRS.dueCount() : 0;
+    const wrongN = Object.keys((typeof S !== "undefined" && S.wrong) || {}).length;
+    const items = [
+      { id:"review",   href:"#/review",           ic:"zap",    t:"间隔复习", badge: due ? `${due} 待复` : "卡片" },
+      { id:"practice", href:"#/practice/pattern", ic:"trend",  t:"实操训练", badge:"6 项" },
+      { id:"daily",    href:"#/daily",            ic:"target", t:"每日一卷", badge:"5 题" },
+      { id:"wrong",    href:"#/wrong",            ic:"book",   t:"错题本",   badge:`${wrongN} 题` }
+    ];
+    return `<nav class="hub-tabs" aria-label="练测复习子模块">${items.map(x =>
+      `<a class="hub-tab ${active===x.id?"on":""}" href="${x.href}">${icon(x.ic)}<span>${x.t}</span><em class="num">${x.badge}</em></a>`
+    ).join("")}</nav>`;
+  }
+  return "";
+}
+
 /* ---------- 全局快捷检索面板（Cmd/Ctrl + K） ---------- */
 function initCommandPalette(){
   if($("#cmdMask")) return;
@@ -226,10 +257,17 @@ function initCommandPalette(){
   function buildPool(){
     if(pool) return pool;
     const out = [
-      { cat:"tool", ic:"coins",  t:"01 · 月薪发薪日分账 & 公积金/个税测算器", s:"输入月薪与公积金，算清个税、个人养老金与自动分账", go:"#/dojo/calc", tag:"工具" },
-      { cat:"tool", ic:"check",  t:"职场人 30 天发薪日财务落地清单", s:"4 周 12 项可勾选执行路线，按步跑通个人财务系统", go:"#/dojo/roadmap", tag:"工具" },
+      { cat:"tool", ic:"coins",  t:"01 · 发薪日分账 & 公积金/个税测算器", s:"输入月薪与公积金，算清税后到手、个税、个人养老金与自动分账", go:"#/dojo/calc/payday", tag:"计算器" },
+      { cat:"tool", ic:"shield", t:"02 · 四笔钱存量分桶配置器", s:"按家庭存款自动拆分应急活钱、保障预算、稳钱与可投长钱", go:"#/dojo/calc/bucket", tag:"计算器" },
+      { cat:"tool", ic:"trend",  t:"03 · 定投复利 & 费率损耗模拟器", s:"可视化对比低费宽基与高费基金在长周期的复利差距", go:"#/dojo/calc/comp", tag:"计算器" },
+      { cat:"tool", ic:"scale",  t:"04 · 房贷提前还 vs 投资剪刀差", s:"三道闸门一键测算省息金额与稳健投资复利利差", go:"#/dojo/calc/mortgage", tag:"计算器" },
+      { cat:"tool", ic:"chart",  t:"05 · 杜邦 ROE 拆解 & 估值安全边际", s:"盈利能力×周转率×杠杆拆解 + PEG 与国债风险溢价", go:"#/dojo/calc/dupont", tag:"计算器" },
+      { cat:"tool", ic:"globe",  t:"06 · 资产组合极端危机压力测试仪", s:"模拟 2008/2015/2022/滞胀四场危机下的最大回撤", go:"#/dojo/calc/stress", tag:"计算器" },
+      { cat:"tool", ic:"target", t:"07 · 风险预算仓位 & 止损反推器", s:"按单笔最大亏损 ≤2% 铁律自动算出整百股上限与盈亏比", go:"#/dojo/calc/risk", tag:"计算器" },
+      { cat:"tool", ic:"check",  t:"职场人 30 天发薪日财务落地清单", s:"4 周 12 项可勾选执行路线，按步跑通个人财务系统", go:"#/dojo/roadmap", tag:"落地" },
+      { cat:"tool", ic:"award",  t:"个人投资宪法（7 问书面铁律）", s:"把仓位上限、止损与再平衡规则白纸黑字锁死", go:"#/dojo/constitution", tag:"纪律" },
+      { cat:"tool", ic:"shield", t:"盘前十问清单 / 书面交易计划 / 交易日志", s:"开仓前核对纪律、记录七要素计划与情绪复盘", go:"#/dojo/check", tag:"纪律" },
       { cat:"tool", ic:"globe",  t:"金融史案例与危机复盘馆（12 场）", s:"2023 硅谷银行 / 2022 股债双杀 / 2008 次贷 / 黄金周期", go:"#/cases", tag:"案例馆" },
-      { cat:"tool", ic:"award",  t:"个人投资宪法（7 问书面铁律）", s:"把仓位上限、止损与再平衡规则白纸黑字锁死", go:"#/dojo/constitution", tag:"工具" },
       { cat:"tool", ic:"trend",  t:"实操训练：K 线盘面 / 财报拆解 / 美林时钟", s:"交互式看盘与财报排雷实训", go:"#/practice/pattern", tag:"实操" },
       { cat:"tool", ic:"target", t:"每日一卷（5 题综合防遗忘混测）", s:"跨章节高频检错，强化长期留存", go:"#/daily", tag:"测验" }
     ];

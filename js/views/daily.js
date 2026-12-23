@@ -15,7 +15,8 @@ VIEWS.daily = function(){
   if(!pool.length){
     const nl = nextLessonId() || "s0l1";
     el.innerHTML = `
-    <div class="wrap quiz-wrap st">
+    <div class="wrap st">${hubTabs("train", "daily")}</div>
+    <div class="wrap quiz-wrap">
       <div class="glass glass-pad" style="padding:44px 28px;text-align:center">
         ${icon("target","empty")}
         <h2 style="margin:6px 0">每日一卷等你解锁</h2>
@@ -46,7 +47,8 @@ VIEWS.daily = function(){
     save();
     const pct = Math.round(correct / items.length * 100);
     el.innerHTML = `
-    <div class="wrap quiz-wrap st">
+    <div class="wrap st">${hubTabs("train", "daily")}</div>
+    <div class="wrap quiz-wrap">
       <div class="glass q-result">
         <div class="kicker" style="justify-content:center">每日一卷 · ${t}</div>
         ${ring(pct, 144, correct >= 4 ? "优秀" : correct >= 3 ? "通过" : "再巩固", correct + "/" + items.length)}
@@ -70,7 +72,8 @@ VIEWS.daily = function(){
     if(idx >= items.length){ renderResult(); return; }
     const it = items[idx];
     el.innerHTML = `
-    <div class="wrap quiz-wrap st">
+    <div class="wrap st">${hubTabs("train", "daily")}</div>
+    <div class="wrap quiz-wrap">
       <div class="q-top">
         <div>
           <div class="kicker" style="margin-bottom:4px">每日一卷 · 今日五题</div>

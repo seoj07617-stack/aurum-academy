@@ -229,11 +229,12 @@ const App = {
     el.classList.add("view", "view-in");
     app.appendChild(el);
     window.scrollTo({top:0, behavior:"instant"});
-    $$(".navlinks a, .botnav a, .m-drawer a").forEach(a=>{
+    $$(".navlinks a, .botnav a, .m-drawer a, .client-pill").forEach(a=>{
       const key = a.dataset.nav;
       const mapActive = (name==="stage"||name==="lesson"||name==="quiz"||name==="mission") && key==="map";
-      const revActive = (name==="wrong"||name==="daily") && key==="review";
-      a.classList.toggle("on", key===name || mapActive || (a.closest(".botnav") && revActive));
+      const libActive = (name==="cases"||name==="playbook"||name==="glossary") && key==="library";
+      const trainActive = (name==="review"||name==="practice"||name==="daily"||name==="wrong") && key==="train";
+      a.classList.toggle("on", key===name || mapActive || libActive || trainActive);
     });
   },
   go(path){ location.hash = path; },

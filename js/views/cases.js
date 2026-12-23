@@ -11,6 +11,7 @@ VIEWS.cases = function(activeId){
 
   el.innerHTML = `
   <div class="wrap st">
+    ${hubTabs("library", "cases")}
     <div class="page-head">
       <div class="kicker">CASEBOOK ARCHIVE · ${ALL.length} 场金融史深度复盘</div>
       <h1 style="font-size:28px;margin-top:8px">金融史案例与危机复盘馆</h1>

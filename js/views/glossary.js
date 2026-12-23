@@ -65,6 +65,7 @@ VIEWS.glossary = function(kwArg){
 
   el.innerHTML = `
     <div class="wrap st">
+      ${hubTabs("library", "glossary")}
       <div class="page-head">
         <div class="kicker">GLOSSARY · 金融词典</div>
         <h1 style="font-size:26px;margin-top:8px">金融词汇表 <span class="purple-text num" style="font-size:19px" id="gloCount"></span></h1>
