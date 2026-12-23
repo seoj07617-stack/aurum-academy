@@ -67,13 +67,14 @@ VIEWS.home = function(){
   const loopDone = tasks.filter(x => x.done).length;
   const loopPct = Math.round(loopDone / tasks.length * 100);
 
+  const rmDone = Object.keys(S.roadmap || {}).length;
   const pillars = [
     { ic:"map",     t:"课程体系",   s:"四篇章系统阶梯",   stat:`${CURRICULUM.length} 阶 · ${ORDER.length} 课`, go:"#/map", accent:true },
+    { ic:"calc",    t:"财务计算台", s:"发薪分账·个税·压力测", stat:"7 大交互模型", go:"#/dojo/calc" },
+    { ic:"check",   t:"30 天落地",  s:"职场人执行清单",   stat:`已完成 ${rmDone}/12 项`, go:"#/dojo/roadmap" },
     { ic:"globe",   t:"金融史案例馆", s:"危机与泡沫复盘",   stat:`${caseCount} 场深度档案`, go:"#/cases" },
-    { ic:"calc",    t:"财务计算台", s:"私行量化实验室",   stat:"6 大交互模型", go:"#/dojo/calc" },
     { ic:"compass", t:"实战路由",   s:"遇事反查动作单",   stat:`${pbCount} 个真实场景`, go:"#/playbook" },
-    { ic:"search",  t:"金融词典",   s:"定义·案例·误区",   stat:`${termCount} 条核心词`, go:"#/glossary" },
-    { ic:"award",   t:"投资宪法",   s:"7 问纪律护城河",   stat:"个人风控铁律", go:"#/dojo/constitution" }
+    { ic:"search",  t:"金融词典",   s:"定义·案例·误区",   stat:`${termCount} 条核心词`, go:"#/glossary" }
   ];
 
   const trackCards = Object.values(window.TRACKS || {}).map(tk => {
@@ -99,8 +100,8 @@ VIEWS.home = function(){
         <div class="row" style="margin-top:18px;flex-wrap:wrap;gap:10px">
           ${nl ? `<button class="btn btn-gold" data-go="#/lesson/${nl}">${icon("book")} 开始下一课：${esc(LESSON[nl].title.split("：")[0])}</button>`
                : `<button class="btn btn-gold" data-go="#/map">${icon("map")} 查看全部课程</button>`}
-          <button class="btn btn-primary" data-go="#/dojo/calc">${icon("calc")} 6 大计算台</button>
-          <button class="btn btn-ghost" data-go="#/cases">${icon("globe")} 金融史案例馆</button>
+          <button class="btn btn-primary" data-go="#/dojo/calc">${icon("calc")} 7 大计算台</button>
+          <button class="btn btn-ghost" data-go="#/dojo/roadmap">${icon("target")} 30 天职场落地</button>
         </div>
         <div class="quote-card">
           <p>“${esc(qt)}”</p>

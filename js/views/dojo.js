@@ -27,8 +27,71 @@ const CONST_FIELDS = [
   { k:"rev", t:"07 · 复盘节奏与修订设闸", p:"多久复盘一次？什么情况下才允许修改这份宪法？", ph:"例：每周六复盘记录，每季度核查一次偏离；绝不在市场暴跌暴涨当周临时改规则，每年 1 月统一修订。" }
 ];
 
+const ROADMAP_WEEKS = [
+  {
+    wk: "第 1 周", tag: "账户隔离与个税止血",
+    sub: "先把「白白多交的税」和「不知不觉花掉的钱」堵住，不用多赚一分钱就能多留 15% 现金流。",
+    items: [
+      { id:"rm1", day:"Day 01-02", t:"用「发薪日分账 & 个税测算器」算清真实家底",
+        d:"填好你的税前月薪、公积金、房租/房贷与必要支出，确认每月真正可存金额、边际税率档位与年终奖最优计税方式。",
+        go:"#/dojo/calc", goTxt:"打开 01 号计算器" },
+      { id:"rm2", day:"Day 03-05", t:"打开「个人所得税 App」填满 7 项专项附加扣除",
+        d:"核对租房（800~1500/月）、房贷（1000/月）、赡养老人（独生3000/月）、继续教育等扣除项，并在 3-6 月汇算对比年终奖单独/合并计税。",
+        go:"#/lesson/spl4", goTxt:"学税务优化课" },
+      { id:"rm3", day:"Day 06-07", t:"做物理隔离：发薪日次日「先存后花」自动转账",
+        d:"把日常消费卡与储蓄/投资卡分开，设发薪日次日自动把储蓄与定投额转出，彻底戒掉「月底剩多少存多少」。",
+        go:"#/lesson/spl1", goTxt:"学四笔钱分桶" }
+    ]
+  },
+  {
+    wk: "第 2 周", tag: "安全垫与防返贫底线",
+    sub: "在真正重仓投资之前，先把应急金、公积金策略与纯消费保障筑成防洪堤。",
+    items: [
+      { id:"rm4", day:"Day 08-10", t:"明确你的公积金策略（保贷款额度 / 冲还贷 / 租房提取）",
+        d:"若 1~3 年内计划买房，切勿把余额提空影响贷款倍数；已有房贷办按月冲还贷；短期不买房且不影响政策再合规提取。",
+        go:"#/lesson/spl4", goTxt:"复习公积金复利" },
+      { id:"rm5", day:"Day 11-12", t:"锁定 3~6 个月刚性支出作为「应急活钱」",
+        d:"存入货币基金或 T+0 现金理财，写下铁律：这笔钱存满前绝不重仓高波动股票或基金，突发失业也能从容应对。",
+        go:"#/dojo/calc", goTxt:"核对四笔钱桶" },
+      { id:"rm6", day:"Day 13-14", t:"体检保障防线：配齐纯消费险，拒绝高费率返还险",
+        d:"按「医保 + 百万医疗 + 综合意外（有家庭责任加定期寿险）」配齐基础保障，年总保费严格控制在年收入 5% 以内。",
+        go:"#/lesson/spl2", goTxt:"学保险杠杆课" }
+    ]
+  },
+  {
+    wk: "第 3 周", tag: "清高息债与建稳健骨架",
+    sub: "先把隐形高息分期清空，再按用钱期限搭出「稳钱护本金 + 长钱吃复利」的哑铃结构。",
+    items: [
+      { id:"rm7", day:"Day 15-17", t:"清查信用卡分期与消费贷真实年化 IRR",
+        d:"用「月费率 × 12 × 1.85」照妖镜把所有真实年化 >6% 的分期/消费贷排出来，列为第一优先清偿目标。",
+        go:"#/lesson/spl3", goTxt:"学债务照妖镜" },
+      { id:"rm8", day:"Day 18-20", t:"把 1~3 年要花的「稳钱」放进低波保本工具",
+        d:"首付、购车、进修等中期刚需资金放进银行定存、短债基金、同业存单指数或季末国债逆回购，守住本金不回撤。",
+        go:"#/lesson/s10l1", goTxt:"学短债与逆回购" },
+      { id:"rm9", day:"Day 21", t:"用「危机压力测试仪」定出你睡得着的股债金比例",
+        d:"选定 1~2 只低费率宽基（沪深300/中证A500 + 少量跨境宽基）+ 纯债/红利低波 + 5%~10% 黄金 ETF，验证最坏回撤可承受。",
+        go:"#/dojo/calc", goTxt:"去测危机回撤" }
+    ]
+  },
+  {
+    wk: "第 4 周", tag: "自动化定投与终身铁律",
+    sub: "上班族最大的优势是不必盯盘：让自动定投、书面宪法和季度再平衡替你对抗情绪。",
+    items: [
+      { id:"rm10", day:"Day 22-24", t:"开通每月发薪日次日「自动定投计划」",
+        d:"仅用确定 3~5 年不用的长钱定投，避开高溢价 QDII 与高费率主动基（优先 C 类短期或低费 ETF/A 类长期）。",
+        go:"#/lesson/s11l1", goTxt:"学跨境避坑课" },
+      { id:"rm11", day:"Day 25-27", t:"写完你的 7 问《个人投资宪法》并设三条红线",
+        d:"白纸黑字写下：绝不借钱加杠杆、绝不碰「保本年化 8%+」高息骗局、绝不在暴跌暴涨当周临时改规则。",
+        go:"#/dojo/constitution", goTxt:"填写投资宪法" },
+      { id:"rm12", day:"Day 28-30", t:"读完 2 场金融史危机复盘，定好每季度再平衡日历",
+        d:"从 2022 股债双杀、2015 杠杆牛等历史案例里接种疫苗，把「每季度检查一次偏离超 5% 再平衡」写进手机日历。",
+        go:"#/cases", goTxt:"进入金融史案例馆" }
+    ]
+  }
+];
+
 VIEWS.dojo = function(tab){
-  tab = ["calc","constitution","check","plan","journal"].includes(tab) ? tab : "calc";
+  tab = ["calc","roadmap","constitution","check","plan","journal"].includes(tab) ? tab : "calc";
   const el = document.createElement("div");
 
   el.innerHTML = `
@@ -37,10 +100,11 @@ VIEWS.dojo = function(tab){
       <div>
         <div class="kicker">WORKBENCH · 工具与纪律</div>
         <h1 style="font-size:26px;margin-top:8px">把认知落成工具与铁律</h1>
-        <p class="muted small" style="margin-top:4px">用工具替代意志力：先算清四笔钱、复利与赔率，再用清单、计划与宪法锁住动作。</p>
+        <p class="muted small" style="margin-top:4px">用工具替代意志力：先算清工资个税、四笔钱与赔率，再用 30 天清单、计划与宪法锁住动作。</p>
       </div>
       <div class="seg" id="dojoTabs">
         <button data-t="calc" class="${tab==="calc"?"on":""}">财务计算台</button>
+        <button data-t="roadmap" class="${tab==="roadmap"?"on":""}">30 天落地</button>
         <button data-t="constitution" class="${tab==="constitution"?"on":""}">投资宪法</button>
         <button data-t="check" class="${tab==="check"?"on":""}">盘前清单</button>
         <button data-t="plan" class="${tab==="plan"?"on":""}">交易计划</button>
@@ -52,26 +116,60 @@ VIEWS.dojo = function(tab){
   const body = $("#dojoBody", el);
   $$("#dojoTabs button", el).forEach(b => b.addEventListener("click", () => go(`#/dojo/${b.dataset.t}`)));
 
-  /* ================= 1. 财务计算台（6 大私行级交互实验室） ================= */
+  /* ================= 1. 财务计算台（7 大私行级交互实验室） ================= */
   if(tab === "calc"){
     body.innerHTML = `
     <div class="stack" style="gap:18px">
       <div class="glass lab-nav-bar">
-        <span class="kicker" style="margin:0">6 大实战计算器</span>
+        <span class="kicker" style="margin:0">7 大实战计算器</span>
         <div class="lab-jump-pills">
-          <button type="button" class="toc-pill" data-lab="lab-bucket">01 四笔钱分桶</button>
-          <button type="button" class="toc-pill" data-lab="lab-comp">02 复利与费率</button>
-          <button type="button" class="toc-pill" data-lab="lab-mortgage">03 房贷 vs 投资</button>
-          <button type="button" class="toc-pill" data-lab="lab-dupont">04 杜邦 ROE &amp; 估值</button>
-          <button type="button" class="toc-pill" data-lab="lab-stress">05 危机压力测试</button>
-          <button type="button" class="toc-pill" data-lab="lab-risk">06 仓位与止损</button>
+          <button type="button" class="toc-pill gold-pill" data-lab="lab-payday">01 发薪日分账 &amp; 个税</button>
+          <button type="button" class="toc-pill" data-lab="lab-bucket">02 四笔钱分桶</button>
+          <button type="button" class="toc-pill" data-lab="lab-comp">03 复利与费率</button>
+          <button type="button" class="toc-pill" data-lab="lab-mortgage">04 房贷 vs 投资</button>
+          <button type="button" class="toc-pill" data-lab="lab-dupont">05 杜邦 ROE &amp; 估值</button>
+          <button type="button" class="toc-pill" data-lab="lab-stress">06 危机压力测试</button>
+          <button type="button" class="toc-pill" data-lab="lab-risk">07 仓位与止损</button>
         </div>
       </div>
 
-      <!-- 01. 四笔钱分桶配置器 -->
+      <!-- 01. NEW: 月薪发薪日一键分账 & 公积金/个税测算器 -->
+      <div class="glass glass-pad lab-card payday-card" id="lab-payday">
+        <div class="between" style="flex-wrap:wrap;gap:8px;margin-bottom:6px">
+          <div class="card-title" style="margin:0">${icon("coins")} 01 · 月薪发薪日一键分账 &amp; 公积金/个税测算器</div>
+          <span class="tag gold-foil">上班族专属</span>
+        </div>
+        <p class="small muted" style="margin-bottom:14px">输入月薪与公积金，一键算出税后真实到手、个税边际档位、个人养老金是否值得买、年终奖怎么计税更省钱，以及发薪日次日精确分账方案。</p>
+        <div class="grid g3" style="gap:12px">
+          <div>
+            <label class="fld">月工资口径</label>
+            <select class="inp" id="pMode">
+              <option value="gross" selected>税前基本工资（自动算五险一金与个税）</option>
+              <option value="net">已税后到手现金（直接按进卡工资分账）</option>
+            </select>
+          </div>
+          <div><label class="fld">月基本工资（元）</label><input class="inp num" id="pSal" type="number" value="14000" min="2000" step="500"></div>
+          <div><label class="fld">每月公积金总入账（个人+单位，元）</label><input class="inp num" id="pHpf" type="number" value="4000" min="0" step="200"></div>
+          <div><label class="fld">每月房租或房贷现金支出（元）</label><input class="inp num" id="pRent" type="number" value="2500" min="0" step="200"></div>
+          <div><label class="fld">除住以外月必要生活开支（元）</label><input class="inp num" id="pLive" type="number" value="3000" min="500" step="200"></div>
+          <div><label class="fld">个税专项附加扣除月合计（元，如租房1500）</label><input class="inp num" id="pDed" type="number" value="1500" min="0" step="500"></div>
+          <div><label class="fld">预计年终奖（元，测算单独 vs 合并计税）</label><input class="inp num" id="pBonus" type="number" value="20000" min="0" step="5000"></div>
+          <div class="p-plan-span">
+            <label class="fld">未来 1~3 年住房与大额用钱计划</label>
+            <select class="inp" id="pPlan">
+              <option value="none" selected>暂无买房计划（追求长期复利与现金流自由）</option>
+              <option value="buy">1~3 年内计划买房攒首付（需重配稳钱 + 保公积金余额）</option>
+              <option value="loan">已有房贷（公积金优先冲还贷，盈余做长钱配置）</option>
+            </select>
+          </div>
+        </div>
+        <div id="paydayOut" style="margin-top:16px"></div>
+      </div>
+
+      <!-- 02. 四笔钱分桶配置器 -->
       <div class="glass glass-pad lab-card" id="lab-bucket">
-        <div class="card-title">${icon("shield")} 01 · 四笔钱分桶配置器（先算清真正能进市场的长钱）</div>
-        <p class="small muted" style="margin-bottom:14px">输入个人或家庭现金流，立即算出应急活钱、保障预算红线、刚需稳钱与真正可投长钱。</p>
+        <div class="card-title">${icon("shield")} 02 · 四笔钱分桶配置器（先算清真正能进市场的长钱）</div>
+        <p class="small muted" style="margin-bottom:14px">输入个人或家庭现有存量存款，立即算出应急活钱、保障预算红线、刚需稳钱与真正可投长钱。</p>
         <div class="grid g2" style="gap:14px">
           <div><label class="fld">每月必要固定开支（元）</label><input class="inp num" id="bExp" type="number" value="6000" min="0" step="500"></div>
           <div><label class="fld">现有可支配金融存款（元）</label><input class="inp num" id="bCash" type="number" value="150000" min="0" step="5000"></div>
@@ -81,9 +179,9 @@ VIEWS.dojo = function(tab){
         <div id="bucketOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- 02. 定投复利 & 费率损耗模拟器 -->
+      <!-- 03. 定投复利 & 费率损耗模拟器 -->
       <div class="glass glass-pad lab-card" id="lab-comp">
-        <div class="card-title">${icon("trend")} 02 · 定投复利 &amp; 费率损耗模拟器</div>
+        <div class="card-title">${icon("trend")} 03 · 定投复利 &amp; 费率损耗模拟器</div>
         <p class="small muted" style="margin-bottom:14px">拖动参数，亲眼看见「时间复利」和「1% 年费率」在长周期里的巨大差距。</p>
         <div class="grid g2" style="gap:14px">
           <div>
@@ -109,9 +207,9 @@ VIEWS.dojo = function(tab){
         <div id="compOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- 03. NEW: 房贷提前还 vs 投资剪刀差测算器 -->
+      <!-- 04. 房贷提前还 vs 投资剪刀差测算器 -->
       <div class="glass glass-pad lab-card" id="lab-mortgage">
-        <div class="card-title">${icon("scale")} 03 · 房贷提前还 vs 稳健投资剪刀差测算器</div>
+        <div class="card-title">${icon("scale")} 04 · 房贷提前还 vs 稳健投资剪刀差测算器</div>
         <p class="small muted" style="margin-bottom:14px">还掉一笔 r% 的房贷等价于买到零风险免税 r% 理财。输入参数一键对比省息金额与投资复利。</p>
         <div class="grid g3" style="gap:12px">
           <div><label class="fld">拟提前还贷/投资金额（万元）</label><input class="inp num" id="mAmt" type="number" value="20" min="1" step="5"></div>
@@ -124,9 +222,9 @@ VIEWS.dojo = function(tab){
         <div id="mortOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- 04. NEW: 杜邦 ROE 拆解 & 估值安全边际测算器 -->
+      <!-- 05. 杜邦 ROE 拆解 & 估值安全边际测算器 -->
       <div class="glass glass-pad lab-card" id="lab-dupont">
-        <div class="card-title">${icon("chart")} 04 · 杜邦 ROE 拆解 &amp; 估值安全边际测算器</div>
+        <div class="card-title">${icon("chart")} 05 · 杜邦 ROE 拆解 &amp; 估值安全边际测算器</div>
         <p class="small muted" style="margin-bottom:14px">把高 ROE 拆成「盈利能力 × 周转效率 × 财务杠杆」，再结合盈利增速算出 PEG 与估值温度。</p>
         <div class="grid g3" style="gap:12px">
           <div><label class="fld">销售净利率（%）</label><input class="inp num" id="dNpm" type="number" value="22" min="0.5" max="80" step="1"></div>
@@ -139,9 +237,9 @@ VIEWS.dojo = function(tab){
         <div id="dupOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- 05. NEW: 资产组合危机回撤压力测试仪 -->
+      <!-- 06. 资产组合危机回撤压力测试仪 -->
       <div class="glass glass-pad lab-card" id="lab-stress">
-        <div class="card-title">${icon("globe")} 05 · 资产组合极端危机压力测试仪</div>
+        <div class="card-title">${icon("globe")} 06 · 资产组合极端危机压力测试仪</div>
         <p class="small muted" style="margin-bottom:14px">自由调整四类大类资产权重，模拟 4 场历史极端危机下的预估最大回撤，提前检验你能不能睡得着。</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
           <button type="button" class="btn btn-ghost btn-sm" data-preset="60,30,10,0">经典 60/30/10</button>
@@ -170,9 +268,9 @@ VIEWS.dojo = function(tab){
         <div id="stressOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- 06. 单笔仓位 & 止损反推计算器 -->
+      <!-- 07. 单笔仓位 & 止损反推计算器 -->
       <div class="glass glass-pad lab-card" id="lab-risk">
-        <div class="card-title">${icon("target")} 06 · 风险预算仓位反推器（先定止损，再算买多少）</div>
+        <div class="card-title">${icon("target")} 07 · 风险预算仓位反推器（先定止损，再算买多少）</div>
         <p class="small muted" style="margin-bottom:14px">按「单笔最大亏损 ≤ 总资金 1%~2%」铁律，自动按 A 股整百股算出最大可买股数与盈亏比。</p>
         <div class="grid g3" style="gap:12px">
           <div><label class="fld">投资账户总资金（元）</label><input class="inp num" id="rCap" type="number" value="200000" step="10000"></div>
@@ -191,6 +289,159 @@ VIEWS.dojo = function(tab){
     }));
 
     const fmtW = n => Math.abs(n) >= 10000 ? (n/10000).toFixed(1) + " 万" : Math.round(n).toLocaleString() + " 元";
+    const fmtY = n => Math.round(n).toLocaleString() + " 元";
+
+    /* 中国现行 7 级超额累进年度综合所得税表 */
+    function calcAnnualIIT(taxable){
+      const t = Math.max(0, taxable);
+      const brackets = [
+        [36000, 0.03, 0], [144000, 0.10, 2520], [300000, 0.20, 16920],
+        [420000, 0.25, 31920], [660000, 0.30, 52920], [960000, 0.35, 85920], [Infinity, 0.45, 181920]
+      ];
+      if(t <= 0) return { tax:0, rate:0 };
+      for(const [lim, r, qd] of brackets){
+        if(t <= lim) return { tax: Math.max(0, t * r - qd), rate: r };
+      }
+      return { tax:0, rate:0 };
+    }
+    /* 年终奖单独计税表 */
+    function calcBonusSeparate(bonus){
+      if(bonus <= 0) return 0;
+      const m = bonus / 12;
+      const brackets = [
+        [3000, 0.03, 0], [12000, 0.10, 210], [25000, 0.20, 1410],
+        [35000, 0.25, 2660], [55000, 0.30, 4410], [80000, 0.35, 7160], [Infinity, 0.45, 15160]
+      ];
+      for(const [lim, r, qd] of brackets){
+        if(m <= lim) return Math.max(0, bonus * r - qd);
+      }
+      return 0;
+    }
+
+    function calcPayday(){
+      const mode = $("#pMode", body).value;
+      const sal = Math.max(0, +$("#pSal", body).value || 0);
+      const hpfTotal = Math.max(0, +$("#pHpf", body).value || 0);
+      const rent = Math.max(0, +$("#pRent", body).value || 0);
+      const live = Math.max(0, +$("#pLive", body).value || 0);
+      const dedMon = Math.max(0, +$("#pDed", body).value || 0);
+      const bonus = Math.max(0, +$("#pBonus", body).value || 0);
+      const plan = $("#pPlan", body).value;
+
+      const hpfSelf = hpfTotal / 2;
+      const ssSelf = mode === "gross" ? sal * 0.105 : 0; // 养老8%+医疗2%+失业0.5% 近似值
+      const grossEst = mode === "gross" ? sal : (sal + hpfSelf) / 0.88;
+      const annualGross = grossEst * 12;
+      const annualSSHPF = (mode === "gross" ? ssSelf + hpfSelf : grossEst * 0.105 + hpfSelf) * 12;
+      const taxableWithDed = Math.max(0, annualGross - 60000 - annualSSHPF - dedMon * 12);
+      const taxableNoDed = Math.max(0, annualGross - 60000 - annualSSHPF);
+      const iitWith = calcAnnualIIT(taxableWithDed);
+      const iitNo = calcAnnualIIT(taxableNoDed);
+      const dedSavedYr = Math.max(0, iitNo.tax - iitWith.tax);
+      const iitMon = iitWith.tax / 12;
+
+      const netMon = mode === "gross" ? Math.max(0, sal - ssSelf - hpfSelf - iitMon) : sal;
+      const ratePct = Math.round(iitWith.rate * 100);
+
+      /* 年终奖单独 vs 合并计税对比 */
+      const taxSep = calcBonusSeparate(bonus);
+      const taxComb = calcAnnualIIT(taxableWithDed + bonus).tax - iitWith.tax;
+      const bonusBest = taxSep <= taxComb ? "单独计税" : "合并计税";
+      const bonusDiff = Math.abs(taxComb - taxSep);
+      const bonusNet = Math.max(0, bonus - Math.min(taxSep, taxComb));
+
+      /* 个人养老金（12,000/年）套利判定 */
+      const penSaveNow = Math.round(12000 * iitWith.rate);
+      const penNetRate = Math.max(0, ratePct - 3);
+      let penVerdict = "";
+      if(ratePct <= 3){
+        penVerdict = `边际税率 ${ratePct}%（≤3%）：不建议买。取出要扣 3% 税，几乎无净省税却锁死资金至退休，优先保持现金灵活性。`;
+      } else if(ratePct === 10){
+        penVerdict = plan === "buy"
+          ? `边际税率 10%（临界档）：存满 1.2 万当年省税 ${fmtY(penSaveNow)}，净税差 7%（约省 840 元/年）。但你正处于攒首付阶段，资金流动性更值钱，建议暂缓锁仓。`
+          : `边际税率 10%（临界档）：存满 1.2 万当年省税 ${fmtY(penSaveNow)}（净税差 7% ≈ 840 元/年）。应急金存满且现金宽裕后可酌情配置 Y 份额指数，否则不必勉强。`;
+      } else {
+        penVerdict = `边际税率 ${ratePct}%（高套利档 ✓）：强烈建议每年顶格存满 1.2 万！当年立省个税 ${fmtY(penSaveNow)}，扣除未来 3% 领取税仍净赚 ${penNetRate}% 无风险税差，买低费率 Y 份额宽基最佳。`;
+      }
+
+      /* 公积金策略 + 30年贷覆盖能力（按首套约 2.85% 利率，每万月供约 41.36 元） */
+      const loanCoverW = Math.round(hpfTotal / 41.36);
+      const hpfYr = hpfTotal * 12;
+      let hpfAdvice = "";
+      if(plan === "buy"){
+        hpfAdvice = `年入账免税 ${fmtW(hpfYr)}，可覆盖约 ${loanCoverW} 万 30 年公积金贷款月供。因 1~3 年内计划买房，切勿把余额提空，保留余额以撬动最高低息贷款额度。`;
+      } else if(plan === "loan"){
+        hpfAdvice = `年入账免税 ${fmtW(hpfYr)}，优先办理「按月冲还贷」，直接替你的日常工资兜底房贷月供，把省下的现金流全额转入稳钱与长钱复利。`;
+      } else {
+        hpfAdvice = `年入账免税 ${fmtW(hpfYr)}（等价覆盖约 ${loanCoverW} 万 30 年公积金贷）。若短期确定不买房且当地政策不与未来余额挂钩，可合规租房提取活化 1.5% 沉睡资金。`;
+      }
+
+      /* 发薪日次日自动分账方案 */
+      const rigidMon = rent + live;
+      const insMon = Math.round((netMon * 12 * 0.035) / 12); // 纯消费保障约占税后 3.5%
+      const freeCash = Math.max(0, netMon - rigidMon - insMon);
+      const steadyRatio = plan === "buy" ? 0.65 : (plan === "loan" ? 0.25 : 0.30);
+      const steadyMon = Math.round(freeCash * steadyRatio);
+      const longMon = Math.max(0, freeCash - steadyMon);
+      const emergTarget = rigidMon * 6;
+      const annualComp = netMon * 12 + bonusNet + hpfYr;
+
+      const pRigid = netMon > 0 ? Math.min(100, rigidMon / netMon * 100) : 0;
+      const pIns = netMon > 0 ? Math.min(100 - pRigid, insMon / netMon * 100) : 0;
+      const pSteady = netMon > 0 ? Math.min(100 - pRigid - pIns, steadyMon / netMon * 100) : 0;
+      const pLong = Math.max(0, 100 - pRigid - pIns - pSteady);
+
+      /* 长钱哑铃细分（50%宽基 / 30%债底红利 / 10%黄金 / 10%现金弹药） */
+      const lEq = Math.round(longMon * 0.50);
+      const lBd = Math.round(longMon * 0.30);
+      const lAu = Math.round(longMon * 0.10);
+      const lCs = Math.max(0, longMon - lEq - lBd - lAu);
+
+      $("#paydayOut", body).innerHTML = `
+        <div class="calc-kpis">
+          <div class="calc-kpi"><b>${fmtY(netMon)}</b><span>${mode==="gross"?"估算月税后到手（月均个税 "+fmtY(iitMon)+"）":"当前月到手现金"}</span></div>
+          <div class="calc-kpi gold"><b>${fmtW(annualComp)} / 年</b><span>真实综合年包（含免税公积金 ${fmtW(hpfYr)}）</span></div>
+          <div class="calc-kpi"><b>${ratePct}% 档</b><span>个税最高边际税率（专项扣除省 ${fmtY(dedSavedYr)}/年）</span></div>
+        </div>
+
+        <div class="bucket-bars" style="margin:12px 0 10px" title="发薪日自动分账结构">
+          <div style="width:${pRigid.toFixed(1)}%;background:#C7C0D6" title="必要开支"></div>
+          <div style="width:${pIns.toFixed(1)}%;background:#8B5CF6" title="保障预算"></div>
+          <div style="width:${pSteady.toFixed(1)}%;background:#4C1D95" title="1~3年稳钱"></div>
+          <div style="width:${pLong.toFixed(1)}%;background:linear-gradient(90deg,#A67B26,#DFC072)" title="长钱定投"></div>
+        </div>
+
+        <div class="bucket-legend">
+          <div class="bl-item">
+            <b>① 日常消费账户：${fmtY(rigidMon)} / 月</b>
+            <span class="muted">含住 ${fmtY(rent)} + 生活 ${fmtY(live)}；应急活钱目标须先攒满 <b style="display:inline;color:var(--purple)">${fmtW(emergTarget)}</b>（6 个月刚性开支）</span>
+          </div>
+          <div class="bl-item">
+            <b>② 纯消费保障预留：${fmtY(insMon)} / 月（约 ${fmtY(insMon*12)}/年）</b>
+            <span class="muted">配齐医保 + 百万医疗 + 综合意外（有家庭责任加定寿），拒绝返还型/高保费储蓄险</span>
+          </div>
+          <div class="bl-item">
+            <b>③ 1~3 年稳钱自动转入：${fmtY(steadyMon)} / 月</b>
+            <span class="muted">${plan==="buy"?"攒首付优先档（占结余 65%）：放银行定存 / 短债 / 同业存单 / 季末逆回购，严防回撤":"短期大额备付（占结余 "+Math.round(steadyRatio*100)+"%）：放短债或同业存单，应急不割肉"}</span>
+          </div>
+          <div class="bl-item gold-hi">
+            <b style="color:var(--gold-deep)">④ 3~5 年长钱自动定投：${fmtY(longMon)} / 月</b>
+            <span class="muted">${longMon>0 ? `建议发薪次日自动扣：宽基 ${fmtY(lEq)} · 债底/红利 ${fmtY(lBd)} · 黄金 ${fmtY(lAu)} · 机动 ${fmtY(lCs)}` : "当前月结余为 0，先压缩非必要开支或降低房租占比后再启动长钱定投"}</span>
+          </div>
+        </div>
+
+        <div class="tax-verdict-grid">
+          <div class="tv-card">
+            <span class="tag gold-foil">个税与个人养老金</span>
+            <p>${penVerdict}</p>
+            ${bonus>0 ? `<p style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(196,154,62,.3)"><b>年终奖 ${fmtW(bonus)} 计税建议：</b>选「<b>${bonusBest}</b>」（单独扣 ${fmtY(taxSep)} vs 合并扣 ${fmtY(taxComb)}），${bonusDiff>=10 ? `一键切换立省 <b class="num" style="color:var(--gold-deep)">${fmtY(bonusDiff)}</b>！` : "两种方式税额几乎一致。"}</p>` : ""}
+          </div>
+          <div class="tv-card">
+            <span class="tag">公积金支配策略</span>
+            <p>${hpfAdvice}</p>
+          </div>
+        </div>`;
+    }
 
     function calcBucket(){
       const exp = Math.max(0, +$("#bExp", body).value || 0);
@@ -403,6 +654,8 @@ VIEWS.dojo = function(tab){
         </div>`;
     }
 
+    ["pSal","pHpf","pRent","pLive","pDed","pBonus"].forEach(id => $("#"+id, body).addEventListener("input", calcPayday));
+    ["pMode","pPlan"].forEach(id => $("#"+id, body).addEventListener("change", calcPayday));
     ["bExp","bCash","bShort","bInc"].forEach(id => $("#"+id, body).addEventListener("input", calcBucket));
     ["cInit","cMon","cRate","cYr","cFee"].forEach(id => $("#"+id, body).addEventListener("input", calcComp));
     ["mAmt","mRate","mYrs","mInv","mLeft","mExp"].forEach(id => $("#"+id, body).addEventListener("input", calcMortgage));
@@ -414,7 +667,89 @@ VIEWS.dojo = function(tab){
       $("#sEq", body).value = e; $("#sBd", body).value = b; $("#sAu", body).value = a; $("#sCs", body).value = c;
       calcStress();
     }));
-    calcBucket(); calcComp(); calcMortgage(); calcDupont(); calcStress(); calcRisk();
+    calcPayday(); calcBucket(); calcComp(); calcMortgage(); calcDupont(); calcStress(); calcRisk();
+  }
+
+  /* ================= 1B. 职场人 30 天落地执行路线 ================= */
+  if(tab === "roadmap"){
+    S.roadmap = S.roadmap || {};
+    const allItems = ROADMAP_WEEKS.flatMap(w => w.items);
+    const totalN = allItems.length;
+
+    function renderRoadmap(){
+      const doneN = allItems.filter(it => !!S.roadmap[it.id]).length;
+      const pct = Math.round(doneN / totalN * 100);
+      body.innerHTML = `
+      <div class="stack" style="gap:18px">
+        <div class="glass glass-pad rm-hero">
+          <div style="flex:1;min-width:240px">
+            <div class="kicker" style="margin-bottom:6px">SALARIED 30-DAY EXECUTION</div>
+            <h2 style="font-size:22px;font-weight:600;color:var(--ink)">职场人 30 天发薪日财务落地清单</h2>
+            <p class="small muted" style="margin-top:6px;max-width:64ch;line-height:1.72">专为拿固定月薪 + 公积金的普通上班族设计：每周只干 3 件小事，用 30 天把个税止血、发薪日自动分账、安全垫、低费定投与投资宪法全部跑通。</p>
+            <div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center">
+              <div class="bar gold" style="width:200px"><i data-w="${pct}"></i></div>
+              <span class="tag gold-foil num">已完成 ${doneN} / ${totalN} 项（${pct}%）</span>
+              <button type="button" class="btn btn-gold btn-sm" data-go="#/dojo/calc">${icon("coins")} 先算发薪日分账</button>
+              ${doneN > 0 ? `<button type="button" class="btn btn-ghost btn-sm" id="rmReset">重置进度</button>` : ""}
+            </div>
+          </div>
+          <div style="flex:none">${ring(pct, 108, "落地进度", `${doneN}/${totalN}`)}</div>
+        </div>
+
+        ${ROADMAP_WEEKS.map(wk => {
+          const wDone = wk.items.filter(it => !!S.roadmap[it.id]).length;
+          return `
+          <section class="glass rm-week">
+            <div class="rm-week-head">
+              <div class="row" style="gap:10px;flex-wrap:wrap">
+                <span class="tag ${wDone===wk.items.length?"gold-foil":""}">${esc(wk.wk)}</span>
+                <b style="font-size:16.5px;color:var(--purple)">${esc(wk.tag)}</b>
+              </div>
+              <span class="tiny num" style="color:var(--gold-deep);font-weight:600">${wDone}/${wk.items.length} 完成</span>
+              <p class="small muted" style="width:100%;margin-top:4px">${esc(wk.sub)}</p>
+            </div>
+            <div class="rm-list">
+              ${wk.items.map(it => {
+                const isDone = !!S.roadmap[it.id];
+                return `
+                <div class="rm-item ${isDone?"done":""}" data-rm-row="${it.id}">
+                  <button type="button" class="rm-chk" data-rm="${it.id}" aria-label="勾选 ${esc(it.t)}">${icon("check")}</button>
+                  <div class="rm-body">
+                    <div class="rm-top">
+                      <span class="rm-day">${esc(it.day)}</span>
+                      <b>${esc(it.t)}</b>
+                      ${isDone ? `<span class="tiny" style="color:var(--gold-deep)">✓ ${esc(S.roadmap[it.id])}</span>` : ""}
+                    </div>
+                    <p>${esc(it.d)}</p>
+                  </div>
+                  <a class="rm-go" href="${it.go}">${esc(it.goTxt)} ${icon("chevR")}</a>
+                </div>`;
+              }).join("")}
+            </div>
+          </section>`;
+        }).join("")}
+      </div>`;
+
+      $$("[data-rm]", body).forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.dataset.rm;
+        if(S.roadmap[id]){
+          delete S.roadmap[id];
+          save();
+        } else {
+          S.roadmap[id] = dayKey();
+          markActionDone();
+          award(5, "完成 30 天职场落地项");
+          const nowDone = allItems.filter(it => !!S.roadmap[it.id]).length;
+          if(nowDone === totalN){ toast("恭喜！30 天职场财务落地清单全部通关！", "gold"); confetti(28); }
+        }
+        renderRoadmap();
+      }));
+      const rst = $("#rmReset", body);
+      if(rst) rst.addEventListener("click", () => { S.roadmap = {}; save(); toast("已重置 30 天清单进度"); renderRoadmap(); });
+      $$("[data-go]", body).forEach(n => n.addEventListener("click", () => go(n.dataset.go)));
+      mountAnimations(body);
+    }
+    renderRoadmap();
   }
 
   /* ================= 2. 个人投资宪法 ================= */
