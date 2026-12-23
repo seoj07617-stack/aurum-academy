@@ -36,29 +36,31 @@ const ICONS = {
 };
 const icon = (n, cls="") => `<span class="ic ${cls}">${ICONS[n]||""}</span>`;
 
-/* SVG 渐变定义 */
+/* SVG 渐变定义（拉丝香槟金箔 + 皇室紫金） */
 const GOLD_DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="aurum-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#4C1D95"/>
-  <stop offset="65%" stop-color="#7C3AED"/>
-  <stop offset="100%" stop-color="#C4A259"/>
+  <stop offset="0%" stop-color="#A67B26"/>
+  <stop offset="52%" stop-color="#D7B25B"/>
+  <stop offset="100%" stop-color="#F5E5B8"/>
 </linearGradient>
 <linearGradient id="gold-grad-def" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#4C1D95"/>
-  <stop offset="100%" stop-color="#C4A259"/>
+  <stop offset="0%" stop-color="#9A7222"/>
+  <stop offset="50%" stop-color="#CFA64C"/>
+  <stop offset="100%" stop-color="#EAD296"/>
 </linearGradient>
 </defs></svg>`;
 
-/* 极简现代几何徽标：外圆内方纯线稿，无底框直印在纯紫顶栏上 */
+/* 高定无底框直印鎏金方孔钱徽标 */
 const COIN_EMBLEM = `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-  <circle cx="18" cy="18" r="15.5" stroke="#E6D3A3" stroke-width="1.6"/>
-  <circle cx="18" cy="18" r="12.2" stroke="rgba(255,255,255,.32)" stroke-width="0.9"/>
-  <rect x="13" y="13" width="10" height="10" rx="2" stroke="#FFFFFF" stroke-width="1.6"/>
-  <circle cx="18" cy="18" r="1.4" fill="#E6D3A3"/>
+  <circle cx="18" cy="18" r="15.5" stroke="#EAD296" stroke-width="1.7"/>
+  <circle cx="18" cy="18" r="12.2" stroke="rgba(234,210,150,.42)" stroke-width="0.9"/>
+  <rect x="13" y="13" width="10" height="10" rx="2.2" stroke="#FFFFFF" stroke-width="1.6"/>
+  <path d="M18 2.5v3M18 30.5v3M2.5 18h3M30.5 18h3" stroke="#D7B25B" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="1.6" fill="#EAD296"/>
 </svg>`;
 function coinEmblem(){ return COIN_EMBLEM; }
 
-/* 极简现代环形进度 */
+/* 极简现代香槟金环形进度 */
 function ring(pct, size=112, label="", sub="", sw=7.5){
   const r = (size - sw)/2, c = 2*Math.PI*r;
   const clamped = Math.max(0, Math.min(100, pct));

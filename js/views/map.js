@@ -40,10 +40,10 @@ VIEWS.map = function(){
     <div class="glass glass-pad" style="margin-bottom:18px">
       <div class="between" style="flex-wrap:wrap;gap:10px">
         <div>
-          <b style="font-size:16px;color:var(--purple)">14 天极速落地路线 · 12 节核心课</b>
-          <p class="small muted" style="margin-top:4px">每天只需 15 分钟攻克 1 课，第 7 天与第 14 天用于复习卡片与填写《投资宪法》。12 课全部开放，顺序推进效率最高。</p>
+          <b style="font-size:16px;color:var(--purple)">14 天极速落地路线 · ${tr.lessons.length} 节核心课</b>
+          <p class="small muted" style="margin-top:4px">每天只需 15 分钟攻克 1 课，打通「保底税务防骗 → 宽基配置与红利稳健 → 黄金全球与危机纪律」完整闭环。全部核心课直接开放。</p>
         </div>
-        <span class="tag done num">进度 ${doneCnt}/${tr.lessons.length}</span>
+        <span class="tag gold-foil num">进度 ${doneCnt}/${tr.lessons.length}</span>
       </div>
     </div>
     <div class="sprint-list">
@@ -93,8 +93,8 @@ VIEWS.map = function(){
   el.innerHTML = `
   <div class="wrap st">
     <div class="page-head">
-      <div class="kicker">CURRICULUM · 11 阶段 45 课</div>
-      <h1 style="font-size:27px;margin-top:8px">金融知识体系与学习路线</h1>
+      <div class="kicker">CURRICULUM · ${CURRICULUM.length} 阶段 ${ORDER.length} 课</div>
+      <h1 style="font-size:28px;margin-top:8px">金融知识体系与学习路线</h1>
       <p class="muted small" style="margin-top:6px;max-width:72ch">${esc(tr.sub)}</p>
       <div class="between" style="margin-top:16px;flex-wrap:wrap;gap:10px">
         <div class="seg" id="trackSeg">
@@ -104,6 +104,7 @@ VIEWS.map = function(){
         </div>
         <div class="row" style="gap:8px;flex-wrap:wrap">
           <button class="btn btn-ghost btn-sm" id="freeToggle">${S.free ? "✓ 自由浏览模式" : "开启自由浏览"}</button>
+          <button class="btn btn-ghost btn-sm" data-go="#/cases">${icon("globe")} 案例馆</button>
           <button class="btn btn-ghost btn-sm" data-go="#/glossary">${icon("search")} 词典</button>
         </div>
       </div>
@@ -117,7 +118,7 @@ VIEWS.map = function(){
   }));
   $("#freeToggle", el).addEventListener("click", () => {
     S.free = !S.free; save();
-    toast(S.free ? "已开启自由浏览：全部 11 阶段可直达" : "已切换为循序闯关模式", "gold");
+    toast(S.free ? `已开启自由浏览：全部 ${CURRICULUM.length} 阶段可直达` : "已切换为循序闯关模式", "gold");
     App.route();
   });
   $$(".stage-node", el).forEach(n => n.addEventListener("click", () => {

@@ -52,14 +52,26 @@ VIEWS.dojo = function(tab){
   const body = $("#dojoBody", el);
   $$("#dojoTabs button", el).forEach(b => b.addEventListener("click", () => go(`#/dojo/${b.dataset.t}`)));
 
-  /* ================= 1. 财务计算台 ================= */
+  /* ================= 1. 财务计算台（6 大私行级交互实验室） ================= */
   if(tab === "calc"){
     body.innerHTML = `
     <div class="stack" style="gap:18px">
-      <!-- A. 四笔钱分桶配置器 -->
-      <div class="glass glass-pad">
-        <div class="card-title">${icon("shield")} 四笔钱分桶配置器（先算清真正能进市场的长钱）</div>
-        <p class="small muted" style="margin-bottom:14px">输入你的个人或家庭现金流，立即算出应急活钱、保障预算红线、刚需稳钱与真正可投长钱。</p>
+      <div class="glass lab-nav-bar">
+        <span class="kicker" style="margin:0">6 大实战计算器</span>
+        <div class="lab-jump-pills">
+          <button type="button" class="toc-pill" data-lab="lab-bucket">01 四笔钱分桶</button>
+          <button type="button" class="toc-pill" data-lab="lab-comp">02 复利与费率</button>
+          <button type="button" class="toc-pill" data-lab="lab-mortgage">03 房贷 vs 投资</button>
+          <button type="button" class="toc-pill" data-lab="lab-dupont">04 杜邦 ROE &amp; 估值</button>
+          <button type="button" class="toc-pill" data-lab="lab-stress">05 危机压力测试</button>
+          <button type="button" class="toc-pill" data-lab="lab-risk">06 仓位与止损</button>
+        </div>
+      </div>
+
+      <!-- 01. 四笔钱分桶配置器 -->
+      <div class="glass glass-pad lab-card" id="lab-bucket">
+        <div class="card-title">${icon("shield")} 01 · 四笔钱分桶配置器（先算清真正能进市场的长钱）</div>
+        <p class="small muted" style="margin-bottom:14px">输入个人或家庭现金流，立即算出应急活钱、保障预算红线、刚需稳钱与真正可投长钱。</p>
         <div class="grid g2" style="gap:14px">
           <div><label class="fld">每月必要固定开支（元）</label><input class="inp num" id="bExp" type="number" value="6000" min="0" step="500"></div>
           <div><label class="fld">现有可支配金融存款（元）</label><input class="inp num" id="bCash" type="number" value="150000" min="0" step="5000"></div>
@@ -69,25 +81,25 @@ VIEWS.dojo = function(tab){
         <div id="bucketOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- B. 定投复利 & 费率损耗模拟器 -->
-      <div class="glass glass-pad">
-        <div class="card-title">${icon("trend")} 定投复利 & 费率损耗模拟器</div>
+      <!-- 02. 定投复利 & 费率损耗模拟器 -->
+      <div class="glass glass-pad lab-card" id="lab-comp">
+        <div class="card-title">${icon("trend")} 02 · 定投复利 &amp; 费率损耗模拟器</div>
         <p class="small muted" style="margin-bottom:14px">拖动参数，亲眼看见「时间复利」和「1% 年费率」在长周期里的巨大差距。</p>
         <div class="grid g2" style="gap:14px">
           <div>
-            <div class="between"><label class="fld" style="margin:0">初始本金</label><b class="num purple-text" id="vInit">2 万元</b></div>
+            <div class="between"><label class="fld" style="margin:0">初始本金</label><b class="num gold-text" id="vInit">2 万元</b></div>
             <input class="rng" id="cInit" type="range" min="0" max="50" step="1" value="2">
           </div>
           <div>
-            <div class="between"><label class="fld" style="margin:0">每月定投</label><b class="num purple-text" id="vMon">3,000 元</b></div>
+            <div class="between"><label class="fld" style="margin:0">每月定投</label><b class="num gold-text" id="vMon">3,000 元</b></div>
             <input class="rng" id="cMon" type="range" min="0" max="20000" step="500" value="3000">
           </div>
           <div>
-            <div class="between"><label class="fld" style="margin:0">预期毛年化收益</label><b class="num purple-text" id="vRate">8.0%</b></div>
+            <div class="between"><label class="fld" style="margin:0">预期毛年化收益</label><b class="num gold-text" id="vRate">8.0%</b></div>
             <input class="rng" id="cRate" type="range" min="2" max="15" step="0.5" value="8">
           </div>
           <div>
-            <div class="between"><label class="fld" style="margin:0">定投年限 / 对比费率</label><b class="num purple-text" id="vYr">20 年 · 1.5%</b></div>
+            <div class="between"><label class="fld" style="margin:0">定投年限 / 对比费率</label><b class="num gold-text" id="vYr">20 年 · 1.5%</b></div>
             <div class="row" style="gap:10px">
               <input class="rng" id="cYr" type="range" min="5" max="35" step="1" value="20">
               <input class="rng" id="cFee" type="range" min="0.2" max="2.5" step="0.1" value="1.5">
@@ -97,9 +109,70 @@ VIEWS.dojo = function(tab){
         <div id="compOut" style="margin-top:14px"></div>
       </div>
 
-      <!-- C. 单笔仓位 & 止损反推计算器 -->
-      <div class="glass glass-pad">
-        <div class="card-title">${icon("target")} 风险预算仓位反推器（先定止损，再算买多少）</div>
+      <!-- 03. NEW: 房贷提前还 vs 投资剪刀差测算器 -->
+      <div class="glass glass-pad lab-card" id="lab-mortgage">
+        <div class="card-title">${icon("scale")} 03 · 房贷提前还 vs 稳健投资剪刀差测算器</div>
+        <p class="small muted" style="margin-bottom:14px">还掉一笔 r% 的房贷等价于买到零风险免税 r% 理财。输入参数一键对比省息金额与投资复利。</p>
+        <div class="grid g3" style="gap:12px">
+          <div><label class="fld">拟提前还贷/投资金额（万元）</label><input class="inp num" id="mAmt" type="number" value="20" min="1" step="5"></div>
+          <div><label class="fld">当前房贷实际年利率（%）</label><input class="inp num" id="mRate" type="number" value="3.5" min="1" max="8" step="0.1"></div>
+          <div><label class="fld">剩余贷款年限（年）</label><input class="inp num" id="mYrs" type="number" value="20" min="1" max="30" step="1"></div>
+          <div><label class="fld">你的稳健投资预期年化（%）</label><input class="inp num" id="mInv" type="number" value="2.5" min="0.5" max="12" step="0.2"></div>
+          <div><label class="fld">还完后手里剩余应急现金（万元）</label><input class="inp num" id="mLeft" type="number" value="6" min="0" step="1"></div>
+          <div><label class="fld">家庭月必要刚性开支（元）</label><input class="inp num" id="mExp" type="number" value="8000" min="1000" step="1000"></div>
+        </div>
+        <div id="mortOut" style="margin-top:14px"></div>
+      </div>
+
+      <!-- 04. NEW: 杜邦 ROE 拆解 & 估值安全边际测算器 -->
+      <div class="glass glass-pad lab-card" id="lab-dupont">
+        <div class="card-title">${icon("chart")} 04 · 杜邦 ROE 拆解 &amp; 估值安全边际测算器</div>
+        <p class="small muted" style="margin-bottom:14px">把高 ROE 拆成「盈利能力 × 周转效率 × 财务杠杆」，再结合盈利增速算出 PEG 与估值温度。</p>
+        <div class="grid g3" style="gap:12px">
+          <div><label class="fld">销售净利率（%）</label><input class="inp num" id="dNpm" type="number" value="22" min="0.5" max="80" step="1"></div>
+          <div><label class="fld">总资产周转率（次/年）</label><input class="inp num" id="dAto" type="number" value="0.65" min="0.05" max="5" step="0.05"></div>
+          <div><label class="fld">权益乘数（总资产÷净资产）</label><input class="inp num" id="dLev" type="number" value="1.5" min="1" max="15" step="0.1"></div>
+          <div><label class="fld">当前市盈率 PE（倍）</label><input class="inp num" id="dPe" type="number" value="18" min="1" max="200" step="1"></div>
+          <div><label class="fld">未来 3 年保守盈利增速（%）</label><input class="inp num" id="dG" type="number" value="15" min="1" max="80" step="1"></div>
+          <div><label class="fld">当前 10 年期国债收益率（%）</label><input class="inp num" id="dRf" type="number" value="2.0" min="0.5" max="6" step="0.1"></div>
+        </div>
+        <div id="dupOut" style="margin-top:14px"></div>
+      </div>
+
+      <!-- 05. NEW: 资产组合危机回撤压力测试仪 -->
+      <div class="glass glass-pad lab-card" id="lab-stress">
+        <div class="card-title">${icon("globe")} 05 · 资产组合极端危机压力测试仪</div>
+        <p class="small muted" style="margin-bottom:14px">自由调整四类大类资产权重，模拟 4 场历史极端危机下的预估最大回撤，提前检验你能不能睡得着。</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button type="button" class="btn btn-ghost btn-sm" data-preset="60,30,10,0">经典 60/30/10</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-preset="30,45,15,10">全天候稳健</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-preset="85,10,5,0">进取权益型</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-preset="20,60,10,10">退休防御型</button>
+        </div>
+        <div class="grid g2" style="gap:14px">
+          <div>
+            <div class="between"><label class="fld" style="margin:0">全球/本土权益宽基</label><b class="num purple-text" id="svEq">60%</b></div>
+            <input class="rng" id="sEq" type="range" min="0" max="100" step="5" value="60">
+          </div>
+          <div>
+            <div class="between"><label class="fld" style="margin:0">高等级纯债底仓</label><b class="num purple-text" id="svBd">30%</b></div>
+            <input class="rng" id="sBd" type="range" min="0" max="100" step="5" value="30">
+          </div>
+          <div>
+            <div class="between"><label class="fld" style="margin:0">黄金 ETF（抗滞胀）</label><b class="num gold-text" id="svAu">10%</b></div>
+            <input class="rng" id="sAu" type="range" min="0" max="40" step="5" value="10">
+          </div>
+          <div>
+            <div class="between"><label class="fld" style="margin:0">现金 / 短债活钱</label><b class="num gold-text" id="svCs">0%</b></div>
+            <input class="rng" id="sCs" type="range" min="0" max="60" step="5" value="0">
+          </div>
+        </div>
+        <div id="stressOut" style="margin-top:14px"></div>
+      </div>
+
+      <!-- 06. 单笔仓位 & 止损反推计算器 -->
+      <div class="glass glass-pad lab-card" id="lab-risk">
+        <div class="card-title">${icon("target")} 06 · 风险预算仓位反推器（先定止损，再算买多少）</div>
         <p class="small muted" style="margin-bottom:14px">按「单笔最大亏损 ≤ 总资金 1%~2%」铁律，自动按 A 股整百股算出最大可买股数与盈亏比。</p>
         <div class="grid g3" style="gap:12px">
           <div><label class="fld">投资账户总资金（元）</label><input class="inp num" id="rCap" type="number" value="200000" step="10000"></div>
@@ -112,7 +185,12 @@ VIEWS.dojo = function(tab){
       </div>
     </div>`;
 
-    const fmtW = n => n >= 10000 ? (n/10000).toFixed(1) + " 万" : Math.round(n).toLocaleString() + " 元";
+    $$("[data-lab]", body).forEach(btn => btn.addEventListener("click", () => {
+      const target = $("#" + btn.dataset.lab, body);
+      if(target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+    }));
+
+    const fmtW = n => Math.abs(n) >= 10000 ? (n/10000).toFixed(1) + " 万" : Math.round(n).toLocaleString() + " 元";
 
     function calcBucket(){
       const exp = Math.max(0, +$("#bExp", body).value || 0);
@@ -130,15 +208,15 @@ VIEWS.dojo = function(tab){
       const gap = Math.max(0, liveNeed - cash);
       $("#bucketOut", body).innerHTML = `
         <div class="bucket-bars">
-          <div style="width:${p1.toFixed(1)}%;background:#C4A259" title="活钱"></div>
-          <div style="width:${p2.toFixed(1)}%;background:#8B5CF6" title="稳钱"></div>
+          <div style="width:${p1.toFixed(1)}%;background:linear-gradient(90deg,#B38728,#DFC072)" title="活钱"></div>
+          <div style="width:${p2.toFixed(1)}%;background:#7C3AED" title="稳钱"></div>
           <div style="width:${p3.toFixed(1)}%;background:#4C1D95" title="长钱"></div>
         </div>
         <div class="bucket-legend">
           <div class="bl-item"><b>01 · 应急活钱：${fmtW(liveAlloc)}</b><span class="muted">建议留足 6 个月刚性支出 ${fmtW(liveNeed)}${gap>0?`（当前还差 ${fmtW(gap)}，先补满再重仓权益）`:"（已达安全垫标准 ✓）"}</span></div>
           <div class="bl-item"><b>02 · 保障年预算上限：${fmtW(insCap)} / 年</b><span class="muted">按年收入 5%~8% 红线测算，优先医保 + 百万医疗 + 意外 + 定寿</span></div>
           <div class="bl-item"><b>03 · 1~3 年稳钱：${fmtW(steadyAlloc)}</b><span class="muted">匹配定期存款 / 短债 / 同业存单，严防刚需用钱时遇市场回撤</span></div>
-          <div class="bl-item" style="border-color:var(--purple);background:var(--purple-soft)"><b style="color:var(--purple)">04 · 可投长钱：${fmtW(longAlloc)}</b><span class="muted">${longAlloc>0?"这笔钱确定 3~5 年不用，可按股债配置骨架分批投入宽基 ETF":"先补齐应急金与短期刚需后，再用每月新增结余开始定投"}</span></div>
+          <div class="bl-item gold-hi"><b style="color:var(--gold-deep)">04 · 可投长钱：${fmtW(longAlloc)}</b><span class="muted">${longAlloc>0?"这笔钱确定 3~5 年不用，可按股债金配置骨架分批投入宽基 ETF":"先补齐应急金与短期刚需后，再用每月新增结余开始定投"}</span></div>
         </div>`;
     }
 
@@ -175,6 +253,7 @@ VIEWS.dojo = function(tab){
       const X = i => pL + (W - pL - pR) * i / yrs;
       const Y = v => pT + (H - pT - pB) * (1 - v / maxV);
       const pathOf = arr => arr.map((v,i) => (i?"L":"M") + X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
+      const areaLow = pathOf(lowPts) + ` L${X(yrs).toFixed(1)},${Y(0).toFixed(1)} L${X(0).toFixed(1)},${Y(0).toFixed(1)} Z`;
       $("#compOut", body).innerHTML = `
         <div class="calc-kpis">
           <div class="calc-kpi"><b>${fmtW(endLow)}</b><span>低费宽基终值（费率 0.2%）</span></div>
@@ -183,6 +262,7 @@ VIEWS.dojo = function(tab){
         </div>
         <div class="chart-card" style="padding:10px 8px 6px">
           <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+            <defs><linearGradient id="compFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4AF5A" stop-opacity=".22"/><stop offset="100%" stop-color="#D4AF5A" stop-opacity="0"/></linearGradient></defs>
             <line class="kgrid" x1="${pL}" x2="${W-pR}" y1="${Y(maxV)}" y2="${Y(maxV)}"/>
             <line class="kgrid" x1="${pL}" x2="${W-pR}" y1="${Y(maxV/2)}" y2="${Y(maxV/2)}"/>
             <text x="6" y="${Y(maxV)+4}" font-size="10">${fmtW(maxV)}</text>
@@ -190,16 +270,111 @@ VIEWS.dojo = function(tab){
             <text x="${X(0)}" y="${H-6}" font-size="10">0年</text>
             <text x="${X(Math.round(yrs/2))}" y="${H-6}" text-anchor="middle" font-size="10">${Math.round(yrs/2)}年</text>
             <text x="${X(yrs)}" y="${H-6}" text-anchor="end" font-size="10">${yrs}年</text>
+            <path d="${areaLow}" fill="url(#compFill)"/>
             <path d="${pathOf(prinPts)}" fill="none" stroke="#89849B" stroke-width="1.6" stroke-dasharray="4 4"/>
-            <path d="${pathOf(highPts)}" fill="none" stroke="#C4A259" stroke-width="2.2"/>
+            <path d="${pathOf(highPts)}" fill="none" stroke="#B38728" stroke-width="2.2"/>
             <path d="${pathOf(lowPts)}" fill="none" stroke="#4C1D95" stroke-width="2.8"/>
           </svg>
           <div class="row tiny" style="justify-content:center;gap:16px;margin-top:4px">
             <span><b style="color:#4C1D95">━</b> 低费率 0.2%</span>
-            <span><b style="color:#C4A259">━</b> 高费率 ${(feeHigh*100).toFixed(1)}%</span>
+            <span><b style="color:#B38728">━</b> 高费率 ${(feeHigh*100).toFixed(1)}%</span>
             <span><b style="color:#89849B">┅</b> 累计纯本金</span>
           </div>
         </div>`;
+    }
+
+    function calcMortgage(){
+      const amt = Math.max(1, +$("#mAmt", body).value || 20) * 10000;
+      const rLoan = Math.max(0.1, +$("#mRate", body).value || 3.5) / 100;
+      const yrs = Math.max(1, Math.min(35, +$("#mYrs", body).value || 20));
+      const rInv = Math.max(0, +$("#mInv", body).value || 2.5) / 100;
+      const leftCash = Math.max(0, +$("#mLeft", body).value || 0) * 10000;
+      const exp = Math.max(1000, +$("#mExp", body).value || 8000);
+      const n = yrs * 12, rm = rLoan / 12;
+      const pmt = amt * rm * Math.pow(1 + rm, n) / (Math.pow(1 + rm, n) - 1);
+      const savedInt = pmt * n - amt;
+      const invGain = amt * (Math.pow(1 + rInv, yrs) - 1);
+      const diff = savedInt - invGain;
+      const liqNeed = exp * 6;
+      const liqOk = leftCash >= liqNeed;
+      let verdict = "", cls = "good";
+      if(!liqOk){
+        verdict = `流动性红灯：还完后仅剩 ${fmtW(leftCash)}，低于 6 个月应急底线 ${fmtW(liqNeed)}。先留足应急金，仅用超出部分提前还贷。`;
+        cls = "bad";
+      } else if(rLoan > rInv + 0.003){
+        verdict = `建议优先提前还贷：锁定 ${ (rLoan*100).toFixed(1) }% 无风险免税回报，高于你当前 ${(rInv*100).toFixed(1)}% 的稳健预期（${yrs} 年累计省息 ${fmtW(savedInt)}），且流动性充足 ✓`;
+      } else {
+        verdict = `可不急于全额还清：房贷利率 ${(rLoan*100).toFixed(1)}% 低于你的稳健长期预期 ${(rInv*100).toFixed(1)}%，保留低息长债并将资金按配置纪律分批投入更优。`;
+      }
+      $("#mortOut", body).innerHTML = `
+        <div class="calc-kpis">
+          <div class="calc-kpi gold"><b>${fmtW(savedInt)}</b><span>提前还贷 ${yrs} 年节省利息</span></div>
+          <div class="calc-kpi"><b>${fmtW(invGain)}</b><span>同等金额 ${(rInv*100).toFixed(1)}% 复利净收益</span></div>
+          <div class="calc-kpi"><b style="color:${diff>=0?"var(--purple)":"var(--gold-deep)"}">${(rLoan-rInv)>=0?"+":""}${((rLoan-rInv)*100).toFixed(1)}%</b><span>房贷 − 稳健收益利差</span></div>
+        </div>
+        <div class="q-why ${cls}" style="margin-top:8px"><b>三道闸门测算结论</b><br>${verdict}</div>`;
+    }
+
+    function calcDupont(){
+      const npm = Math.max(0.1, +$("#dNpm", body).value || 20) / 100;
+      const ato = Math.max(0.05, +$("#dAto", body).value || 0.65);
+      const lev = Math.max(1, +$("#dLev", body).value || 1.5);
+      const pe = Math.max(1, +$("#dPe", body).value || 18);
+      const g = Math.max(0.5, +$("#dG", body).value || 15);
+      const rf = Math.max(0.1, +$("#dRf", body).value || 2.0);
+      const roe = npm * ato * lev * 100;
+      const peg = pe / g;
+      const erp = (100 / pe) - rf;
+      let driver = "均衡稳健型";
+      if(lev >= 3.5) driver = "高杠杆驱动型（严查负债与现金流风险）";
+      else if(npm >= 0.20 && lev < 2.2) driver = "高护城河厚利型（优质茅台模式 ✓）";
+      else if(ato >= 1.2) driver = "高周转运营型（效率驱动 ✓）";
+      const valNote = peg <= 0.85 ? "安全边际充足（偏低估）" : peg <= 1.25 ? "估值大致合理（看护城河与现金流）" : "估值偏贵（透支未来增速，慎追高）";
+      $("#dupOut", body).innerHTML = `
+        <div class="calc-kpis">
+          <div class="calc-kpi gold"><b>${roe.toFixed(1)}%</b><span>杜邦合成 ROE（净利率×周转×杠杆）</span></div>
+          <div class="calc-kpi"><b>${peg.toFixed(2)}</b><span>PEG = PE ÷ 增速（${peg<=1?"≤1 具性价比":"偏高"}）</span></div>
+          <div class="calc-kpi"><b>${erp>=0?"+":""}${erp.toFixed(2)}%</b><span>相对国债风险溢价 ERP（盈利收益率 − 国债）</span></div>
+        </div>
+        <div class="q-why ${lev>=3.5 || peg>1.4 ? "bad" : "good"}" style="margin-top:8px"><b>质量与估值诊断</b><br>ROE 驱动基因：<b>${driver}</b>；估值温度：<b>${valNote}</b>。</div>`;
+    }
+
+    function calcStress(){
+      const e = +$("#sEq", body).value || 0, b = +$("#sBd", body).value || 0, a = +$("#sAu", body).value || 0, c = +$("#sCs", body).value || 0;
+      const sum = Math.max(1, e + b + a + c);
+      const wE = e/sum, wB = b/sum, wA = a/sum, wC = c/sum;
+      $("#svEq", body).textContent = `${Math.round(wE*100)}%`;
+      $("#svBd", body).textContent = `${Math.round(wB*100)}%`;
+      $("#svAu", body).textContent = `${Math.round(wA*100)}%`;
+      $("#svCs", body).textContent = `${Math.round(wC*100)}%`;
+      /* 四场真实历史情景模拟各资产近似阶段涨跌幅 */
+      const scenarios = [
+        { name:"2008 全球次贷危机", desc:"权益暴跌 · 纯债黄金避险", eq:-0.52, bd:0.12, au:0.06, cs:0.03 },
+        { name:"2015 A股杠杆回调", desc:"权益腰斩 · 债底稳健托底", eq:-0.45, bd:0.08, au:-0.02, cs:0.03 },
+        { name:"2022 全球股债双杀", desc:"高通胀暴力加息 · 黄金现金救场", eq:-0.20, bd:-0.12, au:0.10, cs:0.02 },
+        { name:"经典滞胀与地缘冲击", desc:"增长放缓+通胀粘性", eq:-0.26, bd:-0.06, au:0.18, cs:0.03 }
+      ];
+      const results = scenarios.map(sc => ({
+        ...sc,
+        dd: (wE*sc.eq + wB*sc.bd + wA*sc.au + wC*sc.cs) * 100
+      }));
+      const worst = Math.min(...results.map(r => r.dd));
+      const sleepTag = worst > -15 ? "安睡防御级（回撤极温和）" : worst > -26 ? "稳健均衡级（多数人拿得住）" : "高波进取级（须做好腰斩级心理准备）";
+      $("#stressOut", body).innerHTML = `
+        <div class="bucket-bars" style="margin:6px 0 12px">
+          <div style="width:${(wE*100).toFixed(1)}%;background:#4C1D95"></div>
+          <div style="width:${(wB*100).toFixed(1)}%;background:#7C3AED"></div>
+          <div style="width:${(wA*100).toFixed(1)}%;background:#C4A259"></div>
+          <div style="width:${(wC*100).toFixed(1)}%;background:#D6D3E3"></div>
+        </div>
+        <div class="stress-grid">
+          ${results.map(r => `
+          <div class="stress-cell">
+            <div class="between"><b style="font-size:13px">${r.name}</b><span class="num" style="font-weight:600;color:${r.dd<-25?"var(--warn)":r.dd<-12?"var(--purple)":"var(--gold-deep)"}">${r.dd>=0?"+":""}${r.dd.toFixed(1)}%</span></div>
+            <div class="tiny" style="margin-top:3px">${r.desc}</div>
+          </div>`).join("")}
+        </div>
+        <div class="q-why ${worst<-28?"bad":"good"}" style="margin-top:10px"><b>组合抗震评级：${sleepTag}</b><br>最极端情景预估回撤约 <b class="num">${worst.toFixed(1)}%</b>（需涨 <b class="num">${(100/(1+worst/100)-100).toFixed(0)}%</b> 回本）。若这个数字让你睡不着，现在就降权益、增债底与黄金。</div>`;
     }
 
     function calcRisk(){
@@ -230,8 +405,16 @@ VIEWS.dojo = function(tab){
 
     ["bExp","bCash","bShort","bInc"].forEach(id => $("#"+id, body).addEventListener("input", calcBucket));
     ["cInit","cMon","cRate","cYr","cFee"].forEach(id => $("#"+id, body).addEventListener("input", calcComp));
+    ["mAmt","mRate","mYrs","mInv","mLeft","mExp"].forEach(id => $("#"+id, body).addEventListener("input", calcMortgage));
+    ["dNpm","dAto","dLev","dPe","dG","dRf"].forEach(id => $("#"+id, body).addEventListener("input", calcDupont));
+    ["sEq","sBd","sAu","sCs"].forEach(id => $("#"+id, body).addEventListener("input", calcStress));
     ["rCap","rPct","rIn","rSl","rTp"].forEach(id => $("#"+id, body).addEventListener("input", calcRisk));
-    calcBucket(); calcComp(); calcRisk();
+    $$("[data-preset]", body).forEach(btn => btn.addEventListener("click", () => {
+      const [e,b,a,c] = btn.dataset.preset.split(",").map(Number);
+      $("#sEq", body).value = e; $("#sBd", body).value = b; $("#sAu", body).value = a; $("#sCs", body).value = c;
+      calcStress();
+    }));
+    calcBucket(); calcComp(); calcMortgage(); calcDupont(); calcStress(); calcRisk();
   }
 
   /* ================= 2. 个人投资宪法 ================= */
