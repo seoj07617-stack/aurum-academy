@@ -1,6 +1,6 @@
 /* ============================================================
    charts.js — 轻量图表渲染器（纯 SVG，紫金克制配色）
-   阳线：香槟金 (#C4A259) | 阴线：皇家紫 (#4C1D95)
+   阳线：香槟金 (#C4A259) | 阴线：皇家紫 (#1E1A16)
    ============================================================ */
 "use strict";
 function klineSVG(cs, w=360, h=200){
@@ -17,8 +17,8 @@ function klineSVG(cs, w=360, h=200){
   cs.forEach((c, i) => {
     const x = Math.round(pad + cw*i + cw/2);
     const up = c.c >= c.o;
-    const col = up ? "#B8903E" : "#4C1D95";
-    const fill = up ? "#E6D3A3" : "#4C1D95";
+    const col = up ? "#B8903E" : "#1E1A16";
+    const fill = up ? "#E6D3A3" : "#1E1A16";
     const bw = Math.max(5, Math.round(cw * 0.54));
     const y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c));
     s += `<line x1="${x}" x2="${x}" y1="${Y(c.h)}" y2="${Y(c.l)}" stroke="${col}" stroke-width="1.6"/>`;
@@ -47,11 +47,11 @@ function lineSVG(series, labels, w=360, h=190){
     s += `<line class="kgrid" x1="${padL}" x2="${w-padR}" y1="${y}" y2="${y}"/>`;
   }
   const pts = series.map((v,i) => `${X(i)},${Y(v)}`).join(" ");
-  s += `<polyline points="${pts}" fill="none" stroke="#4C1D95" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<polyline points="${pts}" fill="none" stroke="#1E1A16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   series.forEach((v,i) => {
     s += `<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#FFFFFF" stroke="#C4A259" stroke-width="2"/>`;
     if(labels[i]) s += `<text x="${X(i)}" y="${h-10}" text-anchor="middle" font-size="11" fill="#524E63">${esc(labels[i])}</text>`;
-    s += `<text x="${X(i)}" y="${Y(v)-10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C1D95">${v}%</text>`;
+    s += `<text x="${X(i)}" y="${Y(v)-10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E1A16">${v}%</text>`;
   });
   s += `</svg>`;
   return s;

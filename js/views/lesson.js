@@ -246,17 +246,45 @@ VIEWS.lesson = function(lid){
     }
   }catch(e){}
 
-  /* 顶部极细阅读进度条（路由离开时由 App.cleanupOverlays 自动销毁） */
+  /* 顶部极细阅读进度条 + 实时章节浮标（路由离开时由 App.cleanupOverlays 自动销毁） */
   try{
     const bar = document.createElement("div"); bar.id = "readProg"; document.body.appendChild(bar);
+    const bub = document.createElement("button"); bub.id = "secBubble"; bub.type = "button";
+    bub.title = "点击返回本课目录";
+    bub.addEventListener("click", () => {
+      const toc = $(".toc-pills", el);
+      if(toc) toc.scrollIntoView({ behavior:"smooth", block:"center" });
+      else window.scrollTo({ top:0, behavior:"smooth" });
+    });
+    document.body.appendChild(bub);
+
     const onScroll = () => {
-      if(!document.body.contains(bar)){ clearInterval(iv); return; }
+      if(!document.body.contains(bar)){ window.removeEventListener("scroll", onScroll); return; }
       const total = document.documentElement.scrollHeight - window.innerHeight;
       const pct = total > 0 ? Math.min(100, Math.max(0, window.scrollY / total * 100)) : 0;
       bar.style.width = pct.toFixed(1) + "%";
+      if(window.scrollY < 260 || !bub.textContent.trim()) bub.classList.remove("show");
     };
-    const iv = setInterval(onScroll, 220);
+    window.addEventListener("scroll", onScroll, { passive:true });
     onScroll();
+
+    if("IntersectionObserver" in window){
+      const secs = $$(".sec", el);
+      const io = new IntersectionObserver(entries => {
+        if(!document.body.contains(bub)){ io.disconnect(); return; }
+        entries.forEach(en => {
+          if(en.isIntersecting && window.scrollY >= 260){
+            const no = $(".no", en.target), h = $("h3", en.target);
+            const txt = (no && h) ? `${no.textContent} · ${h.textContent.slice(0, 18)}` : "";
+            if(txt){
+              bub.textContent = txt;
+              bub.classList.add("show");
+            }
+          }
+        });
+      }, { rootMargin:"-20% 0px -65% 0px", threshold:0.01 });
+      secs.forEach(s => io.observe(s));
+    }
   }catch(e){}
   return el;
 };

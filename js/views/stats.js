@@ -58,11 +58,11 @@ VIEWS.stats = function(){
         <div class="heat">${cells.join("")}</div>
         <div class="row" style="gap:6px;margin-top:12px">
           <span class="tiny">少</span>
-          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(76,29,149,.07);display:inline-block"></i>
-          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(76,29,149,.22);display:inline-block"></i>
-          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(76,29,149,.45);display:inline-block"></i>
-          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(76,29,149,.72);display:inline-block"></i>
-          <i style="width:11px;height:11px;border-radius:3.5px;background:#4C1D95;display:inline-block"></i>
+          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(30,26,22,.07);display:inline-block"></i>
+          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(30,26,22,.22);display:inline-block"></i>
+          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(30,26,22,.45);display:inline-block"></i>
+          <i style="width:11px;height:11px;border-radius:3.5px;background:rgba(30,26,22,.72);display:inline-block"></i>
+          <i style="width:11px;height:11px;border-radius:3.5px;background:#1E1A16;display:inline-block"></i>
           <span class="tiny">多</span>
         </div>
       </div>

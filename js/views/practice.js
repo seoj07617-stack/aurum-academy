@@ -96,9 +96,9 @@ function renderAnswer(mount, q, cb, noIdx = 0){
       r.addEventListener("click", () => {
         if(done) return; done = true;
         const ok = i === q.a;
-        r.setAttribute("stroke", ok ? "#4C1D95" : "#9A6024");
+        r.setAttribute("stroke", ok ? "#1E1A16" : "#9A6024");
         r.setAttribute("stroke-width", "3");
-        if(!ok && candles[q.a]){ candles[q.a].setAttribute("stroke", "#4C1D95"); candles[q.a].setAttribute("stroke-width", "3"); }
+        if(!ok && candles[q.a]){ candles[q.a].setAttribute("stroke", "#1E1A16"); candles[q.a].setAttribute("stroke-width", "3"); }
         grade(ok, q.why);
       });
     });
@@ -450,12 +450,12 @@ VIEWS.practice = function(mode){
       const bars = upto? d.bars.slice(0, upto) : d.bars;
       try{
         kc = klinecharts.init(host, { styles: {
-          grid:{ vertLines:{ color:"rgba(76,29,149,.07)" }, horzLines:{ color:"rgba(76,29,149,.07)" } },
-          candle:{ bar:{ upColor:"#C4A259", downColor:"#4C1D95", noChangeColor:"#89849B", upBorderColor:"#A9863D", downBorderColor:"#4C1D95", upWickColor:"#A9863D", downWickColor:"#4C1D95" } },
-          xAxis:{ axisLine:{ color:"rgba(76,29,149,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
-          yAxis:{ axisLine:{ color:"rgba(76,29,149,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
-          separator:{ color:"rgba(76,29,149,.12)" },
-          crosshair:{ horizontal:{ line:{ color:"rgba(76,29,149,.35)" } }, vertical:{ line:{ color:"rgba(76,29,149,.35)" } } }
+          grid:{ vertLines:{ color:"rgba(30,26,22,.07)" }, horzLines:{ color:"rgba(30,26,22,.07)" } },
+          candle:{ bar:{ upColor:"#C4A259", downColor:"#1E1A16", noChangeColor:"#89849B", upBorderColor:"#A9863D", downBorderColor:"#1E1A16", upWickColor:"#A9863D", downWickColor:"#1E1A16" } },
+          xAxis:{ axisLine:{ color:"rgba(30,26,22,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
+          yAxis:{ axisLine:{ color:"rgba(30,26,22,.16)" }, tickText:{ color:"#524E63", textSize:10 } },
+          separator:{ color:"rgba(30,26,22,.12)" },
+          crosshair:{ horizontal:{ line:{ color:"rgba(30,26,22,.35)" } }, vertical:{ line:{ color:"rgba(30,26,22,.35)" } } }
         }});
         kc.setSymbol({ ticker: d.sym, pricePrecision: 3, volumePrecision: 0 });
         kc.setPeriod({ span: 1, type: "day" });
@@ -473,15 +473,15 @@ VIEWS.practice = function(mode){
     function syncChips(){
       $$("#mkSyms .btn", body).forEach(b => {
         const on = b.dataset.s === curSym;
-        b.style.borderColor = on ? "#4C1D95" : "";
-        b.style.background = on ? "rgba(76,29,149,.09)" : "";
-        b.style.color = on ? "#4C1D95" : "";
+        b.style.borderColor = on ? "#1E1A16" : "";
+        b.style.background = on ? "rgba(30,26,22,.09)" : "";
+        b.style.color = on ? "#1E1A16" : "";
       });
       $$("#mkInds .btn", body).forEach(b => {
         const on = !!ind[b.dataset.i];
-        b.style.borderColor = on ? "#4C1D95" : "";
-        b.style.background = on ? "rgba(76,29,149,.09)" : "";
-        b.style.color = on ? "#4C1D95" : "";
+        b.style.borderColor = on ? "#1E1A16" : "";
+        b.style.background = on ? "rgba(30,26,22,.09)" : "";
+        b.style.color = on ? "#1E1A16" : "";
       });
     }
 
@@ -606,15 +606,15 @@ VIEWS.practice = function(mode){
       chart = LightweightCharts.createChart(host, {
         width: host.clientWidth, height: 340,
         layout:{ background:{ type:"solid", color:"#FAF9FD" }, textColor:"#524E63", fontSize:11 },
-        grid:{ vertLines:{ color:"rgba(76,29,149,.07)" }, horzLines:{ color:"rgba(76,29,149,.07)" } },
-        rightPriceScale:{ borderColor:"rgba(76,29,149,.14)" },
-        timeScale:{ borderColor:"rgba(76,29,149,.14)", timeVisible:false },
-        crosshair:{ mode:0, vertLine:{ color:"rgba(76,29,149,.35)", labelBackgroundColor:"#4C1D95" }, horzLine:{ color:"rgba(76,29,149,.35)", labelBackgroundColor:"#4C1D95" } }
+        grid:{ vertLines:{ color:"rgba(30,26,22,.07)" }, horzLines:{ color:"rgba(30,26,22,.07)" } },
+        rightPriceScale:{ borderColor:"rgba(30,26,22,.14)" },
+        timeScale:{ borderColor:"rgba(30,26,22,.14)", timeVisible:false },
+        crosshair:{ mode:0, vertLine:{ color:"rgba(30,26,22,.35)", labelBackgroundColor:"#1E1A16" }, horzLine:{ color:"rgba(30,26,22,.35)", labelBackgroundColor:"#1E1A16" } }
       });
       series = chart.addCandlestickSeries({
-        upColor:"#C4A259", downColor:"#4C1D95", borderVisible:true,
-        borderUpColor:"#A9863D", borderDownColor:"#4C1D95",
-        wickUpColor:"#A9863D", wickDownColor:"#4C1D95"
+        upColor:"#C4A259", downColor:"#1E1A16", borderVisible:true,
+        borderUpColor:"#A9863D", borderDownColor:"#1E1A16",
+        wickUpColor:"#A9863D", wickDownColor:"#1E1A16"
       });
       series.setData(cs);
       chart.timeScale().fitContent();

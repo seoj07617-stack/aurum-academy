@@ -263,7 +263,7 @@
      ============================================================ */
   window.CURRICULUM.push({
     id:"s11", cn:"全", num:"全球视野与危机史", title:"全球视野与危机史", tagline:"跳出单一市场局限：跨国分散、黄金避险与百年金融危机生存法则",
-    hue:"#4C1D95", icon:"globe",
+    hue:"#1E1A16", icon:"globe",
     intro:"把全部身家押在单一国家、单一货币与单一行业上，就像把船锚系在一块浮冰上。本阶段带你建立全球跨市场配置视角，掌握 QDII 与黄金的真实定价和避坑规则，并从百年金融危机史中提炼穿越周期的生存铁律。",
     lessons:[
       {
@@ -498,7 +498,7 @@
     <g font-family="var(--sans)">
       <text x="32" y="30" font-size="12.5" font-weight="600" fill="#4A4658">每年存满 12,000 元个人养老金 · 不同个税档位当年立省税额（领取按 3% 粗估净优势）</text>
       <text x="32" y="70" font-size="12" fill="#524E63">3% 档（低税率）</text>
-      <rect x="190" y="54" width="44" height="22" rx="6" fill="rgba(76,29,149,.18)"/>
+      <rect x="190" y="54" width="44" height="22" rx="6" fill="rgba(30,26,22,.18)"/>
       <text x="244" y="70" font-size="12" fill="#524E63">当年省 360 元 · 净税差 ≈ 0（不建议锁死流动性）</text>
 
       <text x="32" y="108" font-size="12" fill="#14121B">10% 档（中等收入）</text>
@@ -506,11 +506,11 @@
       <text x="330" y="108" font-size="12" font-weight="600" fill="#8A641E">当年省 1,200 元 · 税差 7%（视流动性适度配置）</text>
 
       <text x="32" y="146" font-size="12" fill="#14121B">20% 档（中高收入）</text>
-      <rect x="190" y="130" width="248" height="22" rx="6" fill="#6D28D9"/>
-      <text x="448" y="146" font-size="12" font-weight="600" fill="#4C1D95">当年省 2,400 元 · 税差 17%（高性价比节税）</text>
+      <rect x="190" y="130" width="248" height="22" rx="6" fill="#594F44"/>
+      <text x="448" y="146" font-size="12" font-weight="600" fill="#1E1A16">当年省 2,400 元 · 税差 17%（高性价比节税）</text>
 
       <text x="32" y="184" font-size="12" fill="#14121B">30%~45% 高税率档</text>
-      <rect x="190" y="168" width="340" height="22" rx="6" fill="#4C1D95"/>
+      <rect x="190" y="168" width="340" height="22" rx="6" fill="#1E1A16"/>
       <text x="540" y="184" font-size="12" font-weight="600" fill="#8A641E">当年省 3,600~5,400 元（必用）</text>
     </g>
   </svg>`;
@@ -518,8 +518,8 @@
 
   window.FIGS["fig-scam-firewall"] = `<svg viewBox="0 0 720 215" class="lesson-fig" role="img" aria-label="资金转出前四道防骗防火墙">
     <g font-family="var(--sans)" text-anchor="middle">
-      <rect x="18" y="32" width="158" height="148" rx="14" fill="rgba(76,29,149,.06)" stroke="#4C1D95" stroke-width="1.5"/>
-      <text x="97" y="64" font-size="13.5" font-weight="600" fill="#4C1D95">01 · 验牌照</text>
+      <rect x="18" y="32" width="158" height="148" rx="14" fill="rgba(30,26,22,.06)" stroke="#1E1A16" stroke-width="1.5"/>
+      <text x="97" y="64" font-size="13.5" font-weight="600" fill="#1E1A16">01 · 验牌照</text>
       <text x="97" y="96" font-size="11.5" fill="#524E63">证监会/基金业协会</text>
       <text x="97" y="116" font-size="11.5" fill="#524E63">金融监管总局官网查</text>
       <text x="97" y="154" font-size="11" font-weight="600" fill="#8A641E">无牌照 = 一票否决</text>
@@ -528,10 +528,10 @@
       <text x="271" y="64" font-size="13.5" font-weight="600" fill="#8A641E">02 · 验托管</text>
       <text x="271" y="96" font-size="11.5" fill="#524E63">官方商店正规 App</text>
       <text x="271" y="116" font-size="11.5" fill="#524E63">银行第三方资金存管</text>
-      <text x="271" y="154" font-size="11" font-weight="600" fill="#4C1D95">转个人/商贸 = 诈骗</text>
+      <text x="271" y="154" font-size="11" font-weight="600" fill="#1E1A16">转个人/商贸 = 诈骗</text>
 
-      <rect x="366" y="32" width="158" height="148" rx="14" fill="rgba(76,29,149,.06)" stroke="#6D28D9" stroke-width="1.5"/>
-      <text x="445" y="64" font-size="13.5" font-weight="600" fill="#5B21B6">03 · 验现金流</text>
+      <rect x="366" y="32" width="158" height="148" rx="14" fill="rgba(30,26,22,.06)" stroke="#594F44" stroke-width="1.5"/>
+      <text x="445" y="64" font-size="13.5" font-weight="600" fill="#3B342C">03 · 验现金流</text>
       <text x="445" y="96" font-size="11.5" fill="#524E63">底层资产清晰透明</text>
       <text x="445" y="116" font-size="11.5" fill="#524E63">超国债收益必有风险</text>
       <text x="445" y="154" font-size="11" font-weight="600" fill="#8A641E">保本高息 = 必然有坑</text>
@@ -540,7 +540,7 @@
       <text x="621" y="64" font-size="13.5" font-weight="600" fill="#8A641E">04 · 24h 冷静</text>
       <text x="621" y="96" font-size="11.5" fill="#524E63">拒绝「最后十分钟」</text>
       <text x="621" y="116" font-size="11.5" fill="#524E63">向冷静家人复述一遍</text>
-      <text x="621" y="154" font-size="11" font-weight="600" fill="#4C1D95">要求保密 = 100% 雷</text>
+      <text x="621" y="154" font-size="11" font-weight="600" fill="#1E1A16">要求保密 = 100% 雷</text>
     </g>
   </svg>`;
   window.FIGHOW["fig-scam-firewall"] = "大额资金转出前，按从左到右四道门依次过检。只要任何一道门亮红灯，立刻关掉页面——保住本金比多赚几个点重要一万倍。";
@@ -554,16 +554,16 @@
       <rect x="196" y="106" width="156" height="88" rx="10" fill="rgba(196,162,89,.20)" stroke="#B38728" stroke-width="1.4"/>
       <text x="274" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8A641E">2 档 · 逆回购 / 同业存单</text>
       <text x="274" y="158" text-anchor="middle" font-size="11" fill="#524E63">节前脉冲 + AAA 低波</text>
-      <text x="274" y="178" text-anchor="middle" font-size="11" fill="#4C1D95">适合 1~6 个月闲钱</text>
+      <text x="274" y="178" text-anchor="middle" font-size="11" fill="#1E1A16">适合 1~6 个月闲钱</text>
 
-      <rect x="370" y="68" width="156" height="126" rx="10" fill="rgba(76,29,149,.09)" stroke="#6D28D9" stroke-width="1.4"/>
-      <text x="448" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4C1D95">3 档 · 高评级短债</text>
+      <rect x="370" y="68" width="156" height="126" rx="10" fill="rgba(30,26,22,.09)" stroke="#594F44" stroke-width="1.4"/>
+      <text x="448" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E1A16">3 档 · 高评级短债</text>
       <text x="448" y="130" text-anchor="middle" font-size="11" fill="#524E63">久期 0.5~1.5 年</text>
       <text x="448" y="152" text-anchor="middle" font-size="11" fill="#524E63">回撤通常 &lt;1%</text>
       <text x="448" y="176" text-anchor="middle" font-size="11" fill="#8A641E">适合 6~24 个月稳钱</text>
 
-      <rect x="544" y="28" width="154" height="166" rx="10" fill="rgba(76,29,149,.14)" stroke="#4C1D95" stroke-width="1.6"/>
-      <text x="621" y="74" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4C1D95">4 档 · 中长纯债底仓</text>
+      <rect x="544" y="28" width="154" height="166" rx="10" fill="rgba(30,26,22,.14)" stroke="#1E1A16" stroke-width="1.6"/>
+      <text x="621" y="74" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E1A16">4 档 · 中长纯债底仓</text>
       <text x="621" y="102" text-anchor="middle" font-size="11" fill="#524E63">利率债 / 政金债</text>
       <text x="621" y="126" text-anchor="middle" font-size="11" fill="#524E63">久期 3~7 年</text>
       <text x="621" y="150" text-anchor="middle" font-size="11" fill="#524E63">对冲股市大跌</text>
@@ -574,18 +574,18 @@
 
   window.FIGS["fig-dividend-check"] = `<svg viewBox="0 0 720 200" class="lesson-fig" role="img" aria-label="真假红利三步排雷检验">
     <g font-family="var(--sans)" text-anchor="middle">
-      <rect x="28" y="34" width="204" height="132" rx="14" fill="rgba(76,29,149,.06)" stroke="#4C1D95" stroke-width="1.5"/>
-      <text x="130" y="68" font-size="13.5" font-weight="600" fill="#4C1D95">第一关 · 自由现金流</text>
+      <rect x="28" y="34" width="204" height="132" rx="14" fill="rgba(30,26,22,.06)" stroke="#1E1A16" stroke-width="1.5"/>
+      <text x="130" y="68" font-size="13.5" font-weight="600" fill="#1E1A16">第一关 · 自由现金流</text>
       <text x="130" y="98" font-size="11.5" fill="#524E63">FCF ≥ 现金分红总额</text>
       <text x="130" y="122" font-size="11" fill="#8A641E">排除借债分红与纸面利润</text>
 
       <rect x="258" y="34" width="204" height="132" rx="14" fill="rgba(196,162,89,.12)" stroke="#C4A259" stroke-width="1.6"/>
       <text x="360" y="68" font-size="13.5" font-weight="600" fill="#8A641E">第二关 · 连续与低波</text>
       <text x="360" y="98" font-size="11.5" fill="#524E63">连续 3~5 年稳定派息</text>
-      <text x="360" y="122" font-size="11" fill="#4C1D95">低波因子过滤暴涨暴跌周期股</text>
+      <text x="360" y="122" font-size="11" fill="#1E1A16">低波因子过滤暴涨暴跌周期股</text>
 
-      <rect x="488" y="34" width="204" height="132" rx="14" fill="rgba(76,29,149,.09)" stroke="#6D28D9" stroke-width="1.5"/>
-      <text x="590" y="68" font-size="13.5" font-weight="600" fill="#4C1D95">第三关 · 税后与估值</text>
+      <rect x="488" y="34" width="204" height="132" rx="14" fill="rgba(30,26,22,.09)" stroke="#594F44" stroke-width="1.5"/>
+      <text x="590" y="68" font-size="13.5" font-weight="600" fill="#1E1A16">第三关 · 税后与估值</text>
       <text x="590" y="98" font-size="11.5" fill="#524E63">港股通先扣 20%~28% 税</text>
       <text x="590" y="122" font-size="11" fill="#8A641E">股息率显著高于十年国债</text>
     </g>
@@ -594,15 +594,15 @@
 
   window.FIGS["fig-cb-reit"] = `<svg viewBox="0 0 720 205" class="lesson-fig" role="img" aria-label="可转债非对称收益曲线与强赎线">
     <g font-family="var(--sans)">
-      <line x1="64" y1="168" x2="660" y2="168" stroke="rgba(76,29,149,.22)" stroke-width="1.2"/>
-      <line x1="64" y1="24" x2="64" y2="168" stroke="rgba(76,29,149,.22)" stroke-width="1.2"/>
+      <line x1="64" y1="168" x2="660" y2="168" stroke="rgba(30,26,22,.22)" stroke-width="1.2"/>
+      <line x1="64" y1="24" x2="64" y2="168" stroke="rgba(30,26,22,.22)" stroke-width="1.2"/>
       <line x1="64" y1="126" x2="660" y2="126" stroke="#C4A259" stroke-width="1.3" stroke-dasharray="5 4"/>
       <text x="72" y="120" font-size="11" font-weight="600" fill="#8A641E">100 元债底保护区（低信用风险前提下）</text>
       <line x1="64" y1="54" x2="660" y2="54" stroke="#9A6024" stroke-width="1.2" stroke-dasharray="4 4"/>
       <text x="72" y="47" font-size="11" font-weight="600" fill="#9A6024">130 元强赎警戒线（正股连续 15/30 日达标触发强赎）</text>
-      <path d="M84,132 Q220,128 320,114 T480,68 T620,30" fill="none" stroke="#4C1D95" stroke-width="3"/>
+      <path d="M84,132 Q220,128 320,114 T480,68 T620,30" fill="none" stroke="#1E1A16" stroke-width="3"/>
       <circle cx="310" cy="116" r="6" fill="#C4A259" stroke="#FFFFFF" stroke-width="2"/>
-      <text x="310" y="152" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4C1D95">双低甜蜜区（105~118元 · 攻守兼备）</text>
+      <text x="310" y="152" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E1A16">双低甜蜜区（105~118元 · 攻守兼备）</text>
       <text x="648" y="186" text-anchor="end" font-size="11" fill="#524E63">正股价格上涨 →</text>
     </g>
   </svg>`;
@@ -610,20 +610,20 @@
 
   window.FIGS["fig-global-corr"] = `<svg viewBox="0 0 720 200" class="lesson-fig" role="img" aria-label="全球跨市场低相关性配置矩阵">
     <g font-family="var(--sans)" text-anchor="middle">
-      <rect x="26" y="34" width="154" height="128" rx="14" fill="rgba(76,29,149,.11)" stroke="#4C1D95" stroke-width="1.5"/>
-      <text x="103" y="68" font-size="13.5" font-weight="600" fill="#4C1D95">A 股 / 港股宽基</text>
+      <rect x="26" y="34" width="154" height="128" rx="14" fill="rgba(30,26,22,.11)" stroke="#1E1A16" stroke-width="1.5"/>
+      <text x="103" y="68" font-size="13.5" font-weight="600" fill="#1E1A16">A 股 / 港股宽基</text>
       <text x="103" y="96" font-size="11.5" fill="#524E63">内需制造 · 估值弹性</text>
       <text x="103" y="128" font-size="12" font-weight="600" fill="#8A641E">本土核心权益</text>
 
       <rect x="198" y="34" width="154" height="128" rx="14" fill="rgba(196,162,89,.13)" stroke="#C4A259" stroke-width="1.5"/>
       <text x="275" y="68" font-size="13.5" font-weight="600" fill="#8A641E">海外发达宽基</text>
       <text x="275" y="96" font-size="11.5" fill="#524E63">标普 500 / 全球科技</text>
-      <text x="275" y="128" font-size="12" font-weight="600" fill="#4C1D95">跨周期低相关</text>
+      <text x="275" y="128" font-size="12" font-weight="600" fill="#1E1A16">跨周期低相关</text>
 
-      <rect x="370" y="34" width="154" height="128" rx="14" fill="rgba(76,29,149,.06)" stroke="#6D28D9" stroke-width="1.4"/>
-      <text x="447" y="68" font-size="13.5" font-weight="600" fill="#5B21B6">高等级纯债底仓</text>
+      <rect x="370" y="34" width="154" height="128" rx="14" fill="rgba(30,26,22,.06)" stroke="#594F44" stroke-width="1.4"/>
+      <text x="447" y="68" font-size="13.5" font-weight="600" fill="#3B342C">高等级纯债底仓</text>
       <text x="447" y="96" font-size="11.5" fill="#524E63">国债 / 短中纯债</text>
-      <text x="447" y="128" font-size="12" font-weight="600" fill="#4C1D95">衰退期防震盾</text>
+      <text x="447" y="128" font-size="12" font-weight="600" fill="#1E1A16">衰退期防震盾</text>
 
       <rect x="542" y="34" width="152" height="128" rx="14" fill="rgba(196,162,89,.18)" stroke="#B38728" stroke-width="1.6"/>
       <text x="618" y="68" font-size="13.5" font-weight="600" fill="#8A641E">黄金 ETF 5%~10%</text>
@@ -641,10 +641,10 @@
       <text x="46" y="54" font-size="13" font-weight="600" fill="#8A641E">定价第一锚 · 实际利率（TIPS）</text>
       <text x="46" y="82" font-size="12" fill="#524E63">• 降息 / 通胀粘性 → 实际利率↓ → 黄金顺风</text>
       <text x="46" y="108" font-size="12" fill="#524E63">• 强加息 / 实际利率飙升 → 持有无息成本↑</text>
-      <text x="46" y="142" font-size="11.5" font-weight="600" fill="#4C1D95">渠道首选：黄金 ETF（年费 ~0.6%，近零点差）</text>
+      <text x="46" y="142" font-size="11.5" font-weight="600" fill="#1E1A16">渠道首选：黄金 ETF（年费 ~0.6%，近零点差）</text>
 
-      <rect x="372" y="26" width="322" height="144" rx="14" fill="rgba(76,29,149,.07)" stroke="#4C1D95" stroke-width="1.5"/>
-      <text x="392" y="54" font-size="13" font-weight="600" fill="#4C1D95">定价第二锚 · 主权信用与央行购金</text>
+      <rect x="372" y="26" width="322" height="144" rx="14" fill="rgba(30,26,22,.07)" stroke="#1E1A16" stroke-width="1.5"/>
+      <text x="392" y="54" font-size="13" font-weight="600" fill="#1E1A16">定价第二锚 · 主权信用与央行购金</text>
       <text x="392" y="82" font-size="12" fill="#524E63">• 主权债务膨胀 + 地缘冲突 → 避险溢价↑</text>
       <text x="392" y="108" font-size="12" fill="#524E63">• 全球央行多元化储备 → 夯实长期价格底部</text>
       <text x="392" y="142" font-size="11.5" font-weight="600" fill="#9A6024">渠道避坑：金店首饰溢价 15%~25% 属消费</text>
@@ -654,17 +654,17 @@
 
   window.FIGS["fig-crisis-cycle"] = `<svg viewBox="0 0 720 205" class="lesson-fig" role="img" aria-label="百年金融危机五阶段演化链">
     <g font-family="var(--sans)" text-anchor="middle">
-      <path d="M40,148 C130,140 190,52 290,34 C370,22 410,162 495,168 C565,172 620,108 688,68" fill="none" stroke="#4C1D95" stroke-width="2.6"/>
+      <path d="M40,148 C130,140 190,52 290,34 C370,22 410,162 495,168 C565,172 620,108 688,68" fill="none" stroke="#1E1A16" stroke-width="2.6"/>
       <circle cx="95" cy="134" r="5.5" fill="#C4A259"/>
       <text x="95" y="114" font-size="11.5" font-weight="600" fill="#8A641E">① 低息新叙事</text>
       <circle cx="290" cy="34" r="6" fill="#9A6024"/>
       <text x="290" y="20" font-size="11.5" font-weight="600" fill="#9A6024">② 杠杆狂欢 · 这次不一样</text>
-      <circle cx="388" cy="108" r="5.5" fill="#4C1D95"/>
-      <text x="444" y="102" font-size="11.5" font-weight="600" fill="#4C1D95">③ 紧缩刺破 · 流动性踩踏</text>
-      <circle cx="495" cy="168" r="6.5" fill="#C4A259" stroke="#4C1D95" stroke-width="2"/>
+      <circle cx="388" cy="108" r="5.5" fill="#1E1A16"/>
+      <text x="444" y="102" font-size="11.5" font-weight="600" fill="#1E1A16">③ 紧缩刺破 · 流动性踩踏</text>
+      <circle cx="495" cy="168" r="6.5" fill="#C4A259" stroke="#1E1A16" stroke-width="2"/>
       <text x="495" y="192" font-size="11.5" font-weight="600" fill="#8A641E">④ 冰点黄金坑（再平衡低吸）</text>
-      <circle cx="656" cy="84" r="5.5" fill="#4C1D95"/>
-      <text x="642" y="60" font-size="11.5" font-weight="600" fill="#4C1D95">⑤ 幸存者复利</text>
+      <circle cx="656" cy="84" r="5.5" fill="#1E1A16"/>
+      <text x="642" y="60" font-size="11.5" font-weight="600" fill="#1E1A16">⑤ 幸存者复利</text>
     </g>
   </svg>`;
   window.FIGHOW["fig-crisis-cycle"] = "每次危机都走完同一条曲线：② 狂热期借再平衡锁利降杠杆，③ 暴跌期靠 0 杠杆与应急金扛住不割，④ 冰点期分批捡带血的宽基筹码。";

@@ -111,7 +111,7 @@ const UI = { toast };
 
 /* 克制紫金微粒庆祝 */
 function confetti(n=22){
-  const colors = ["#4C1D95","#7C3AED","#C4A259","#E6D3A3"];
+  const colors = ["#1E1A16","#6F6457","#C4A259","#E6D3A3"];
   for(let i=0;i<n;i++){
     const d = document.createElement("i");
     const sz = 6 + Math.random()*6;
@@ -172,4 +172,158 @@ function stageBadge(st){
       </div>
       <div class="bar thin ${doneAll?"gold":""}" style="margin-top:5px"><i data-w="${info.pct}"></i></div>
     </div></div>`;
+}
+
+/* ---------- 全局快捷检索面板（Cmd/Ctrl + K） ---------- */
+function initCommandPalette(){
+  if($("#cmdMask")) return;
+  const mask = document.createElement("div");
+  mask.id = "cmdMask";
+  mask.className = "cmd-mask";
+  mask.setAttribute("role", "dialog");
+  mask.setAttribute("aria-modal", "true");
+  mask.setAttribute("aria-label", "全站快捷检索");
+  mask.innerHTML = `
+    <div class="cmd-box">
+      <div class="cmd-head">
+        ${icon("search")}
+        <input id="cmdInp" type="text" placeholder="搜课程、金融史案例、计算器、实战场景或术语…" autocomplete="off">
+        <button type="button" class="cmd-esc" id="cmdClose">ESC</button>
+      </div>
+      <div class="cmd-cats" id="cmdCats">
+        <button type="button" data-c="all" class="on">全部</button>
+        <button type="button" data-c="tool">工具</button>
+        <button type="button" data-c="lesson">课程</button>
+        <button type="button" data-c="case">案例</button>
+        <button type="button" data-c="playbook">路由</button>
+        <button type="button" data-c="term">词典</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-foot">
+        <span>↑↓ 选择 · Enter 直达 · ESC 关闭</span>
+        <span id="cmdStat" class="num"></span>
+      </div>
+    </div>`;
+  document.body.appendChild(mask);
+
+  let pool = null, cat = "all", activeIdx = 0, visibleItems = [];
+  function buildPool(){
+    if(pool) return pool;
+    const out = [
+      { cat:"tool", ic:"coins",  t:"01 · 月薪发薪日分账 & 公积金/个税测算器", s:"输入月薪与公积金，算清个税、个人养老金与自动分账", go:"#/dojo/calc", tag:"工具" },
+      { cat:"tool", ic:"check",  t:"职场人 30 天发薪日财务落地清单", s:"4 周 12 项可勾选执行路线，按步跑通个人财务系统", go:"#/dojo/roadmap", tag:"工具" },
+      { cat:"tool", ic:"globe",  t:"金融史案例与危机复盘馆（12 场）", s:"2023 硅谷银行 / 2022 股债双杀 / 2008 次贷 / 黄金周期", go:"#/cases", tag:"案例馆" },
+      { cat:"tool", ic:"award",  t:"个人投资宪法（7 问书面铁律）", s:"把仓位上限、止损与再平衡规则白纸黑字锁死", go:"#/dojo/constitution", tag:"工具" },
+      { cat:"tool", ic:"trend",  t:"实操训练：K 线盘面 / 财报拆解 / 美林时钟", s:"交互式看盘与财报排雷实训", go:"#/practice/pattern", tag:"实操" },
+      { cat:"tool", ic:"target", t:"每日一卷（5 题综合防遗忘混测）", s:"跨章节高频检错，强化长期留存", go:"#/daily", tag:"测验" }
+    ];
+    (window.CURRICULUM || []).forEach(st => {
+      (st.lessons || []).forEach(l => {
+        out.push({ cat:"lesson", ic:"book", t:l.title, s:`${st.title} · ${l.hook || ""}`, go:`#/lesson/${l.id}`, tag:"课程" });
+        (l.points || []).forEach(p => {
+          out.push({ cat:"term", ic:"search", t:p.t, s:p.d, go:`#/glossary/${encodeURIComponent(p.t)}`, tag:"词典" });
+        });
+      });
+    });
+    (window.CASEBOOK_DATA || []).forEach(c => {
+      out.push({ cat:"case", ic:"globe", t:c.title, s:`${c.era} · ${c.summary}`, go:`#/cases/${c.id}`, tag:"案例" });
+    });
+    (window.PLAYBOOK || []).forEach(p => {
+      out.push({ cat:"playbook", ic:"compass", t:p.scene, s:`${p.tag} · ${p.brief}`, go:"#/playbook", tag:"路由" });
+    });
+    pool = out;
+    return pool;
+  }
+
+  const inp = $("#cmdInp", mask), listEl = $("#cmdList", mask), statEl = $("#cmdStat", mask);
+  function renderList(){
+    const all = buildPool();
+    const kw = (inp.value || "").trim().toLowerCase();
+    let matched = all.filter(it => (cat === "all" || it.cat === cat) && (!kw || (it.t + " " + it.s + " " + it.tag).toLowerCase().includes(kw)));
+    const totalMatched = matched.length;
+    visibleItems = matched.slice(0, 14);
+    activeIdx = Math.min(activeIdx, Math.max(0, visibleItems.length - 1));
+    statEl.textContent = `匹配 ${totalMatched} 项`;
+    if(!visibleItems.length){
+      listEl.innerHTML = `<div class="empty" style="padding:28px 16px">${icon("search")}<p>未找到「${esc(inp.value)}」，换个关键词如：个税、公积金、黄金、房贷、硅谷银行</p></div>`;
+      return;
+    }
+    listEl.innerHTML = visibleItems.map((it, i) => `
+      <button type="button" class="cmd-item ${i===activeIdx?"act":""}" data-ci="${i}">
+        <span class="cmd-ic">${icon(it.ic)}</span>
+        <span class="cmd-txt"><b>${esc(it.t)}</b><span>${esc(it.s)}</span></span>
+        <span class="tag gray">${esc(it.tag)}</span>
+      </button>`).join("");
+    $$("[data-ci]", listEl).forEach(btn => {
+      btn.addEventListener("mouseenter", () => {
+        activeIdx = +btn.dataset.ci;
+        $$("[data-ci]", listEl).forEach(x => x.classList.toggle("act", +x.dataset.ci === activeIdx));
+      });
+      btn.addEventListener("click", () => pick(visibleItems[+btn.dataset.ci]));
+    });
+  }
+  function pick(item){
+    if(!item) return;
+    close();
+    go(item.go);
+  }
+  function open(){
+    mask.classList.add("open");
+    document.body.classList.add("lock");
+    activeIdx = 0;
+    renderList();
+    setTimeout(() => { inp.focus(); inp.select(); }, 20);
+  }
+  function close(){
+    mask.classList.remove("open");
+    document.body.classList.remove("lock");
+  }
+
+  const trigger = $("#cmdBtn");
+  if(trigger) trigger.addEventListener("click", open);
+  $("#cmdClose", mask).addEventListener("click", close);
+  mask.addEventListener("click", e => { if(e.target === mask) close(); });
+  $$("#cmdCats button", mask).forEach(b => b.addEventListener("click", () => {
+    cat = b.dataset.c;
+    $$("#cmdCats button", mask).forEach(x => x.classList.toggle("on", x === b));
+    activeIdx = 0;
+    renderList();
+    inp.focus();
+  }));
+  inp.addEventListener("input", () => { activeIdx = 0; renderList(); });
+  document.addEventListener("keydown", e => {
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      mask.classList.contains("open") ? close() : open();
+      return;
+    }
+    if(!mask.classList.contains("open")) return;
+    if(e.key === "Escape"){ e.preventDefault(); close(); }
+    else if(e.key === "ArrowDown"){
+      e.preventDefault();
+      if(visibleItems.length){ activeIdx = (activeIdx + 1) % visibleItems.length; renderList(); const cur = $(`[data-ci="${activeIdx}"]`, listEl); if(cur) cur.scrollIntoView({block:"nearest"}); }
+    } else if(e.key === "ArrowUp"){
+      e.preventDefault();
+      if(visibleItems.length){ activeIdx = (activeIdx - 1 + visibleItems.length) % visibleItems.length; renderList(); const cur = $(`[data-ci="${activeIdx}"]`, listEl); if(cur) cur.scrollIntoView({block:"nearest"}); }
+    } else if(e.key === "Enter" && visibleItems[activeIdx]){
+      e.preventDefault(); pick(visibleItems[activeIdx]);
+    }
+  });
+  window.openQuickSearch = open;
+}
+
+/* ---------- 滚动微交互：顶栏阴影层次 + 返回顶部鎏金悬浮按钮 ---------- */
+function initScrollUX(){
+  const nav = $(".topnav"), bt = $("#backTop");
+  if(bt){
+    bt.innerHTML = icon("chevR");
+    bt.addEventListener("click", () => window.scrollTo({ top:0, behavior:"smooth" }));
+  }
+  const onScroll = () => {
+    const y = window.scrollY || 0;
+    if(nav) nav.classList.toggle("scrolled", y > 18);
+    if(bt) bt.classList.toggle("show", y > 420);
+  };
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
 }

@@ -137,9 +137,15 @@ VIEWS.dojo = function(tab){
       <div class="glass glass-pad lab-card payday-card" id="lab-payday">
         <div class="between" style="flex-wrap:wrap;gap:8px;margin-bottom:6px">
           <div class="card-title" style="margin:0">${icon("coins")} 01 · 月薪发薪日一键分账 &amp; 公积金/个税测算器</div>
-          <span class="tag gold-foil">上班族专属</span>
+          <span class="tag gold-foil">参数自动保存</span>
         </div>
-        <p class="small muted" style="margin-bottom:14px">输入月薪与公积金，一键算出税后真实到手、个税边际档位、个人养老金是否值得买、年终奖怎么计税更省钱，以及发薪日次日精确分账方案。</p>
+        <p class="small muted" style="margin-bottom:10px">输入月薪与公积金，一键算出税后真实到手、个税边际档位、个人养老金是否值得买、年终奖怎么计税更省钱，以及发薪日次日精确分账方案。</p>
+        <div class="row" style="gap:7px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="tiny" style="color:var(--gold-deep);font-weight:600">快速套用画像：</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-paypreset="gross,14000,4000,2500,3000,1500,20000,none">1.4 万 + 4 千公积金</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-paypreset="gross,10000,2000,2000,2600,1500,12000,none">1 万职场起步</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-paypreset="gross,25000,6000,4500,4000,3000,50000,buy">2.5 万高税档攒首付</button>
+        </div>
         <div class="grid g3" style="gap:12px">
           <div>
             <label class="fld">月工资口径</label>
@@ -397,6 +403,10 @@ VIEWS.dojo = function(tab){
       const lAu = Math.round(longMon * 0.10);
       const lCs = Math.max(0, longMon - lEq - lBd - lAu);
 
+      /* 自动保存用户的个人工资参数，刷新不丢失 */
+      S.payday = { mode, sal, hpf:hpfTotal, rent, live, ded:dedMon, bonus, plan };
+      save();
+
       $("#paydayOut", body).innerHTML = `
         <div class="calc-kpis">
           <div class="calc-kpi"><b>${fmtY(netMon)}</b><span>${mode==="gross"?"估算月税后到手（月均个税 "+fmtY(iitMon)+"）":"当前月到手现金"}</span></div>
@@ -405,16 +415,16 @@ VIEWS.dojo = function(tab){
         </div>
 
         <div class="bucket-bars" style="margin:12px 0 10px" title="发薪日自动分账结构">
-          <div style="width:${pRigid.toFixed(1)}%;background:#C7C0D6" title="必要开支"></div>
-          <div style="width:${pIns.toFixed(1)}%;background:#8B5CF6" title="保障预算"></div>
-          <div style="width:${pSteady.toFixed(1)}%;background:#4C1D95" title="1~3年稳钱"></div>
+          <div style="width:${pRigid.toFixed(1)}%;background:#D8D0C2" title="必要开支"></div>
+          <div style="width:${pIns.toFixed(1)}%;background:#9A8B78" title="保障预算"></div>
+          <div style="width:${pSteady.toFixed(1)}%;background:#1E1A16" title="1~3年稳钱"></div>
           <div style="width:${pLong.toFixed(1)}%;background:linear-gradient(90deg,#A67B26,#DFC072)" title="长钱定投"></div>
         </div>
 
         <div class="bucket-legend">
           <div class="bl-item">
             <b>① 日常消费账户：${fmtY(rigidMon)} / 月</b>
-            <span class="muted">含住 ${fmtY(rent)} + 生活 ${fmtY(live)}；应急活钱目标须先攒满 <b style="display:inline;color:var(--purple)">${fmtW(emergTarget)}</b>（6 个月刚性开支）</span>
+            <span class="muted">含住 ${fmtY(rent)} + 生活 ${fmtY(live)}；应急活钱目标须先攒满 <b style="display:inline;color:var(--obsidian)">${fmtW(emergTarget)}</b>（6 个月刚性开支）</span>
           </div>
           <div class="bl-item">
             <b>② 纯消费保障预留：${fmtY(insMon)} / 月（约 ${fmtY(insMon*12)}/年）</b>
@@ -440,7 +450,28 @@ VIEWS.dojo = function(tab){
             <span class="tag">公积金支配策略</span>
             <p>${hpfAdvice}</p>
           </div>
-        </div>`;
+        </div>
+
+        ${longMon >= 500 ? `
+        <div class="row" style="margin-top:12px;justify-content:flex-end;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn btn-gold btn-sm" id="syncToComp">${icon("trend")} 一键带入每月 ${fmtY(longMon)} 到 03 复利模拟器</button>
+        </div>` : ""}`;
+
+      const syncBtn = $("#syncToComp", body);
+      if(syncBtn){
+        syncBtn.addEventListener("click", () => {
+          const rounded = Math.min(20000, Math.max(500, Math.round(longMon / 500) * 500));
+          $("#cMon", body).value = rounded;
+          calcComp();
+          const compCard = $("#lab-comp", body);
+          if(compCard){
+            compCard.scrollIntoView({ behavior:"smooth", block:"start" });
+            compCard.classList.add("pulse");
+            setTimeout(() => compCard.classList.remove("pulse"), 1400);
+          }
+          toast(`已将每月 ${rounded.toLocaleString()} 元同步至复利模拟器`, "gold");
+        });
+      }
     }
 
     function calcBucket(){
@@ -460,8 +491,8 @@ VIEWS.dojo = function(tab){
       $("#bucketOut", body).innerHTML = `
         <div class="bucket-bars">
           <div style="width:${p1.toFixed(1)}%;background:linear-gradient(90deg,#B38728,#DFC072)" title="活钱"></div>
-          <div style="width:${p2.toFixed(1)}%;background:#7C3AED" title="稳钱"></div>
-          <div style="width:${p3.toFixed(1)}%;background:#4C1D95" title="长钱"></div>
+          <div style="width:${p2.toFixed(1)}%;background:#6F6457" title="稳钱"></div>
+          <div style="width:${p3.toFixed(1)}%;background:#1E1A16" title="长钱"></div>
         </div>
         <div class="bucket-legend">
           <div class="bl-item"><b>01 · 应急活钱：${fmtW(liveAlloc)}</b><span class="muted">建议留足 6 个月刚性支出 ${fmtW(liveNeed)}${gap>0?`（当前还差 ${fmtW(gap)}，先补满再重仓权益）`:"（已达安全垫标准 ✓）"}</span></div>
@@ -524,10 +555,10 @@ VIEWS.dojo = function(tab){
             <path d="${areaLow}" fill="url(#compFill)"/>
             <path d="${pathOf(prinPts)}" fill="none" stroke="#89849B" stroke-width="1.6" stroke-dasharray="4 4"/>
             <path d="${pathOf(highPts)}" fill="none" stroke="#B38728" stroke-width="2.2"/>
-            <path d="${pathOf(lowPts)}" fill="none" stroke="#4C1D95" stroke-width="2.8"/>
+            <path d="${pathOf(lowPts)}" fill="none" stroke="#1E1A16" stroke-width="2.8"/>
           </svg>
           <div class="row tiny" style="justify-content:center;gap:16px;margin-top:4px">
-            <span><b style="color:#4C1D95">━</b> 低费率 0.2%</span>
+            <span><b style="color:#1E1A16">━</b> 低费率 0.2%</span>
             <span><b style="color:#B38728">━</b> 高费率 ${(feeHigh*100).toFixed(1)}%</span>
             <span><b style="color:#89849B">┅</b> 累计纯本金</span>
           </div>
@@ -613,8 +644,8 @@ VIEWS.dojo = function(tab){
       const sleepTag = worst > -15 ? "安睡防御级（回撤极温和）" : worst > -26 ? "稳健均衡级（多数人拿得住）" : "高波进取级（须做好腰斩级心理准备）";
       $("#stressOut", body).innerHTML = `
         <div class="bucket-bars" style="margin:6px 0 12px">
-          <div style="width:${(wE*100).toFixed(1)}%;background:#4C1D95"></div>
-          <div style="width:${(wB*100).toFixed(1)}%;background:#7C3AED"></div>
+          <div style="width:${(wE*100).toFixed(1)}%;background:#1E1A16"></div>
+          <div style="width:${(wB*100).toFixed(1)}%;background:#6F6457"></div>
           <div style="width:${(wA*100).toFixed(1)}%;background:#C4A259"></div>
           <div style="width:${(wC*100).toFixed(1)}%;background:#D6D3E3"></div>
         </div>
@@ -654,6 +685,27 @@ VIEWS.dojo = function(tab){
         </div>`;
     }
 
+    /* 回填上次保存的个人发薪参数 */
+    if(S.payday && typeof S.payday === "object"){
+      const p = S.payday;
+      if(p.mode) $("#pMode", body).value = p.mode;
+      if(p.sal != null) $("#pSal", body).value = p.sal;
+      if(p.hpf != null) $("#pHpf", body).value = p.hpf;
+      if(p.rent != null) $("#pRent", body).value = p.rent;
+      if(p.live != null) $("#pLive", body).value = p.live;
+      if(p.ded != null) $("#pDed", body).value = p.ded;
+      if(p.bonus != null) $("#pBonus", body).value = p.bonus;
+      if(p.plan) $("#pPlan", body).value = p.plan;
+    }
+    $$("[data-paypreset]", body).forEach(btn => btn.addEventListener("click", () => {
+      const [mode, sal, hpf, rent, live, ded, bonus, plan] = btn.dataset.paypreset.split(",");
+      $("#pMode", body).value = mode; $("#pSal", body).value = sal; $("#pHpf", body).value = hpf;
+      $("#pRent", body).value = rent; $("#pLive", body).value = live; $("#pDed", body).value = ded;
+      $("#pBonus", body).value = bonus; $("#pPlan", body).value = plan;
+      calcPayday();
+      toast(`已套用画像：${btn.textContent}`, "gold");
+    }));
+
     ["pSal","pHpf","pRent","pLive","pDed","pBonus"].forEach(id => $("#"+id, body).addEventListener("input", calcPayday));
     ["pMode","pPlan"].forEach(id => $("#"+id, body).addEventListener("change", calcPayday));
     ["bExp","bCash","bShort","bInc"].forEach(id => $("#"+id, body).addEventListener("input", calcBucket));
@@ -685,7 +737,7 @@ VIEWS.dojo = function(tab){
           <div style="flex:1;min-width:240px">
             <div class="kicker" style="margin-bottom:6px">SALARIED 30-DAY EXECUTION</div>
             <h2 style="font-size:22px;font-weight:600;color:var(--ink)">职场人 30 天发薪日财务落地清单</h2>
-            <p class="small muted" style="margin-top:6px;max-width:64ch;line-height:1.72">专为拿固定月薪 + 公积金的普通上班族设计：每周只干 3 件小事，用 30 天把个税止血、发薪日自动分账、安全垫、低费定投与投资宪法全部跑通。</p>
+            <p class="small muted" style="margin-top:6px;max-width:64ch;line-height:1.72">专为拿固定月薪 + 公积金的普通上班族设计：每周只干 3 件小事，点击整行即可勾选打卡，用 30 天把个税止血、发薪日自动分账、安全垫、低费定投与投资宪法全部跑通。</p>
             <div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center">
               <div class="bar gold" style="width:200px"><i data-w="${pct}"></i></div>
               <span class="tag gold-foil num">已完成 ${doneN} / ${totalN} 项（${pct}%）</span>
@@ -703,7 +755,7 @@ VIEWS.dojo = function(tab){
             <div class="rm-week-head">
               <div class="row" style="gap:10px;flex-wrap:wrap">
                 <span class="tag ${wDone===wk.items.length?"gold-foil":""}">${esc(wk.wk)}</span>
-                <b style="font-size:16.5px;color:var(--purple)">${esc(wk.tag)}</b>
+                <b style="font-size:16.5px;color:var(--obsidian)">${esc(wk.tag)}</b>
               </div>
               <span class="tiny num" style="color:var(--gold-deep);font-weight:600">${wDone}/${wk.items.length} 完成</span>
               <p class="small muted" style="width:100%;margin-top:4px">${esc(wk.sub)}</p>
@@ -730,8 +782,7 @@ VIEWS.dojo = function(tab){
         }).join("")}
       </div>`;
 
-      $$("[data-rm]", body).forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.dataset.rm;
+      const toggleItem = (id) => {
         if(S.roadmap[id]){
           delete S.roadmap[id];
           save();
@@ -743,6 +794,10 @@ VIEWS.dojo = function(tab){
           if(nowDone === totalN){ toast("恭喜！30 天职场财务落地清单全部通关！", "gold"); confetti(28); }
         }
         renderRoadmap();
+      };
+      $$("[data-rm-row]", body).forEach(row => row.addEventListener("click", e => {
+        if(e.target.closest("a.rm-go")) return;
+        toggleItem(row.dataset.rmRow);
       }));
       const rst = $("#rmReset", body);
       if(rst) rst.addEventListener("click", () => { S.roadmap = {}; save(); toast("已重置 30 天清单进度"); renderRoadmap(); });

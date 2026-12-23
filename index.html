@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="知行金融学院 · Aurum Academy — 先保底防坑、再稳健配置、再进阶研究的个人金融知识与实战训练系统">
-<meta name="theme-color" content="#4C1D95">
+<meta name="theme-color" content="#1A1714">
 <meta name="application-name" content="知行金融">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="知行金融">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234C1D95'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23E6D3A3' stroke-width='2.6'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1814'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23E7CC88' stroke-width='2.6'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2.5' fill='none' stroke='%23FFFBF0' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <title>知行金融学院 · Aurum Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,11 @@
       <a href="#/stats" data-nav="stats">数据</a>
     </div>
     <div class="nav-right">
+      <button class="nav-search-btn" id="cmdBtn" type="button" aria-label="全局搜索" title="全局快捷检索（Ctrl+K / ⌘K）">
+        <span class="icn" data-ic="search"></span>
+        <span class="sr-txt">搜全站</span>
+        <kbd>⌘K</kbd>
+      </button>
       <span class="streak-chip" title="连续学习打卡"><span class="fl"></span><span id="streakN">0</span> 天</span>
       <span class="lv-chip" id="lvChip">见习研究员</span>
       <button class="nav-menu-btn" id="menuBtn" aria-label="更多功能" title="更多功能"></button>
@@ -62,11 +67,12 @@
     <button class="m-drawer-close" id="drawerClose" aria-label="关闭"></button>
   </div>
   <div class="m-drawer-links">
+    <a href="#/dojo/roadmap" data-nav="dojo"><span class="icn" data-ic="check"></span>职场人 30 天落地清单</a>
     <a href="#/cases" data-nav="cases"><span class="icn" data-ic="globe"></span>金融史案例馆（12 场复盘）</a>
     <a href="#/daily" data-nav="daily"><span class="icn" data-ic="target"></span>每日一卷（5 题混测）</a>
     <a href="#/wrong" data-nav="wrong"><span class="icn" data-ic="book"></span>错题本与薄弱诊断</a>
     <a href="#/playbook" data-nav="playbook"><span class="icn" data-ic="compass"></span>实战路由 · 32 个场景反查</a>
-    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（160+ 词详解）</a>
+    <a href="#/glossary" data-nav="glossary"><span class="icn" data-ic="search"></span>金融词典（158 词详解）</a>
     <a href="#/stats" data-nav="stats"><span class="icn" data-ic="chart"></span>学习数据与云端同步</a>
   </div>
   <div class="m-drawer-foot">
@@ -84,6 +90,7 @@
 </nav>
 
 <main id="app" tabindex="-1"></main>
+<button id="backTop" type="button" aria-label="返回顶部" title="返回顶部"></button>
 <div id="toasts"></div>
 
 <footer class="footer-note">
@@ -156,7 +163,7 @@
 <script src="js/fx.js"></script>
 <script>
 document.querySelector(".streak-chip .fl").innerHTML = ICONS.flame;
-document.querySelectorAll(".botnav .icn, .m-drawer .icn").forEach(n => {
+document.querySelectorAll(".botnav .icn, .m-drawer .icn, .nav-search-btn .icn").forEach(n => {
   n.innerHTML = ICONS[n.dataset.ic] || "";
   n.classList.add("ic");
 });
@@ -164,6 +171,8 @@ document.querySelector(".coin-mark").innerHTML = coinEmblem();
 document.getElementById("menuBtn").innerHTML = icon("menu");
 document.getElementById("drawerClose").innerHTML = icon("x");
 document.body.insertAdjacentHTML("afterbegin", GOLD_DEFS);
+initCommandPalette();
+initScrollUX();
 
 /* 移动端抽屉开关 */
 const toggleDrawer = on => document.body.classList.toggle("drawer-open", on);
