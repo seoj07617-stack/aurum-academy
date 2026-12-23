@@ -60,17 +60,32 @@ const COIN_EMBLEM = `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
 </svg>`;
 function coinEmblem(){ return COIN_EMBLEM; }
 
-/* 极简现代香槟金环形进度 */
-function ring(pct, size=112, label="", sub="", sw=7.5){
-  const r = (size - sw)/2, c = 2*Math.PI*r;
+/* 极简精工表盘环形进度（dial=true 时渲染 12 刻度日内瓦表盘纹） */
+function ring(pct, size=112, label="", sub="", sw=6.5, dial=false){
+  const r = (size - sw)/2 - (dial ? 6 : 0), c = 2*Math.PI*r;
   const clamped = Math.max(0, Math.min(100, pct));
   const off = c * (1 - clamped/100);
   const cx = size/2;
-  const fs = Math.max(18, Math.round(size * 0.22));
+  const fs = Math.max(18, Math.round(size * 0.23));
+  let ticks = "";
+  if(dial){
+    const rOut = cx - 1.5, rIn = cx - 5.5, rInner = r - 7;
+    const pts = [];
+    for(let i = 0; i < 12; i++){
+      const ang = (i * 30) * Math.PI / 180;
+      const major = i % 3 === 0;
+      const ri = major ? rIn - 1.5 : rIn;
+      const x1 = (cx + Math.cos(ang) * rOut).toFixed(1), y1 = (cx + Math.sin(ang) * rOut).toFixed(1);
+      const x2 = (cx + Math.cos(ang) * ri).toFixed(1),   y2 = (cx + Math.sin(ang) * ri).toFixed(1);
+      pts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${major?"rgba(232,204,132,.62)":"rgba(232,204,132,.26)"}" stroke-width="${major?1.3:0.9}" stroke-linecap="round"/>`);
+    }
+    ticks = `<circle cx="${cx}" cy="${cx}" r="${rInner.toFixed(1)}" fill="none" stroke="rgba(232,204,132,.16)" stroke-width="0.9" stroke-dasharray="1.5 5"/>${pts.join("")}`;
+  }
   return `
   <div class="ring-block">
     <div class="ring-wrap" style="width:${size}px;height:${size}px">
       <svg width="${size}" height="${size}">
+        ${ticks}
         <circle class="ring-track" cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke-width="${sw}"/>
         <circle class="ring-val" cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke-width="${sw}"
           stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}"/>
@@ -97,15 +112,16 @@ function mountAnimations(root=document){
     el.style.width = "0%"; requestAnimationFrame(()=>requestAnimationFrame(()=> el.style.width = w+"%")); });
 }
 
-/* Toast */
+/* Toast（克制单行胶囊，最多同时展示 2 条不堆叠遮挡） */
 function toast(msg, type=""){
   const host = $("#toasts"); if(!host) return;
+  while(host.children.length >= 2) host.firstElementChild.remove();
   const t = document.createElement("div");
   t.className = "toast "+type;
   t.innerHTML = `${icon(type==="gold"?"star":"check")}<span>${msg}</span>`;
   host.appendChild(t);
-  setTimeout(()=>{ t.style.transition="all .35s"; t.style.opacity="0"; t.style.transform="translateY(8px)";
-    setTimeout(()=>t.remove(), 380); }, 2400);
+  setTimeout(()=>{ t.style.transition="all .32s"; t.style.opacity="0"; t.style.transform="translateY(6px)";
+    setTimeout(()=>t.remove(), 340); }, 2200);
 }
 const UI = { toast };
 
